@@ -7,21 +7,24 @@ import {
   User,
   Mail,
   Phone,
-  MapPin,
   ChevronRight,
-  CreditCard,
   Banknote,
   Smartphone,
+  DollarSign,
+  Bitcoin,
   ArrowLeft,
   ShoppingBag,
   ChevronDown,
+  Zap,
+  Gift,
 } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import ScrollBackground from '@/components/ScrollBackground';
 import { useCart } from '@/store/cart-context';
 import { useCheckout, generateOrderNumber, type PaymentMethod } from '@/store/checkout-context';
-import { formatPrice } from '@/store/products';
+import { formatPrice } from '@/data/giftCards';
+import GiftCardVisual from '@/components/GiftCardVisual';
 
 // =========================================
 // TYPES & DATA
@@ -29,28 +32,35 @@ import { formatPrice } from '@/store/products';
 
 const PAYMENT_METHODS: { value: PaymentMethod; label: string; detail: string; icon: React.ElementType }[] = [
   {
-    value: 'transferencia',
-    label: 'Transferencia Bancaria',
-    detail: 'Te enviamos los datos bancarios de Colombia y Venezuela',
-    icon: Banknote,
-  },
-  {
     value: 'pago_movil',
-    label: 'Pago Móvil / WhatsApp',
-    detail: 'Confirma tu pago por WhatsApp con comprobante',
+    label: 'Pago Móvil',
+    detail: 'Bolívares a tasa del día · Venezuela',
     icon: Smartphone,
   },
   {
-    value: 'efectivo',
-    label: 'Efectivo / Contraentrega',
-    detail: 'Disponible en ciudades principales',
-    icon: CreditCard,
+    value: 'transferencia',
+    label: 'Transferencia Bancaria',
+    detail: 'Bancos de Venezuela y Colombia',
+    icon: Banknote,
+  },
+  {
+    value: 'zelle',
+    label: 'Zelle',
+    detail: 'Pago en dólares desde EE. UU.',
+    icon: DollarSign,
+  },
+  {
+    value: 'binance',
+    label: 'Binance Pay / USDT',
+    detail: 'Criptomonedas · Red TRC20 o Binance Pay',
+    icon: Bitcoin,
   },
 ];
 
 const COUNTRIES = [
-  { value: 'colombia', label: 'Colombia' },
   { value: 'venezuela', label: 'Venezuela' },
+  { value: 'colombia', label: 'Colombia' },
+  { value: 'otro', label: 'Otro país' },
 ];
 
 // =========================================
@@ -110,7 +120,7 @@ function Field({
 }
 
 // =========================================
-// STEP 1: PERSONAL & SHIPPING DATA
+// STEP 1: BUYER & DIGITAL DELIVERY DATA
 // =========================================
 
 function StepPersonal({
@@ -124,9 +134,7 @@ function StepPersonal({
     data.fullName.trim().length > 1 &&
     data.email.includes('@') &&
     data.whatsapp.trim().length > 5 &&
-    data.country !== '' &&
-    data.city.trim().length > 0 &&
-    data.address.trim().length > 0;
+    data.country !== '';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     updateData({ [e.target.name]: e.target.value } as Parameters<typeof updateData>[0]);
@@ -135,8 +143,8 @@ function StepPersonal({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-semibold text-[#f4f4f4] mb-1">Datos de envío</h2>
-        <p className="text-zinc-500 text-sm">¿A dónde enviamos tu pedido?</p>
+        <h2 className="text-xl font-semibold text-[#f4f4f4] mb-1">Datos de entrega</h2>
+        <p className="text-zinc-500 text-sm">Enviaremos tus códigos digitales a este correo y WhatsApp.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -204,32 +212,19 @@ function StepPersonal({
         </Field>
       </div>
 
-      <Field label="Ciudad *" htmlFor="city" index={4}>
-        <div className="relative">
-          <MapPin size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600 pointer-events-none" />
-          <input
-            id="city"
-            name="city"
-            type="text"
-            placeholder="Ej. Bogotá, Medellín, Caracas..."
-            value={data.city}
-            onChange={handleChange}
-            className={`${inputClass} pl-10`}
-          />
-        </div>
-      </Field>
-
-      <Field label="Dirección de entrega *" htmlFor="address" index={5}>
-        <input
-          id="address"
-          name="address"
-          type="text"
-          placeholder="Calle, carrera, barrio, número..."
-          value={data.address}
-          onChange={handleChange}
-          className={inputClass}
-        />
-      </Field>
+      <motion.div
+        custom={4}
+        variants={fieldVariants}
+        initial="hidden"
+        animate="visible"
+        className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/15"
+      >
+        <Zap size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+        <p className="text-xs text-zinc-400 leading-relaxed">
+          <span className="text-white font-medium">Sin envío físico.</span> Tus tarjetas son 100% digitales: recibirás
+          los códigos por correo y WhatsApp en cuanto verifiquemos tu pago.
+        </p>
+      </motion.div>
 
       <motion.button
         onClick={onNext}
@@ -264,8 +259,7 @@ function StepPayment({
   const { items, totalPrice } = useCart();
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const shipping = 0; // Free / TBD
-  const total = totalPrice + shipping;
+  const total = totalPrice; // Digital delivery has no shipping cost
 
   const handleConfirm = async () => {
     setIsProcessing(true);
@@ -344,13 +338,23 @@ function StepPayment({
       >
         <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-3">Resumen del pedido</p>
         {items.map((item) => (
-          <div key={item.product.id} className="flex items-center justify-between text-sm">
-            <span className="text-zinc-300 truncate mr-4">
-              {item.product.name}
-              <span className="text-zinc-600 ml-1">×{item.quantity}</span>
-            </span>
+          <div key={item.lineId} className="flex items-center gap-3 text-sm">
+            <div className="w-14 shrink-0">
+              <GiftCardVisual card={item.card} amount={item.amount} size="xs" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-zinc-300 truncate">
+                {item.card.name} · {formatPrice(item.amount)}
+                <span className="text-zinc-600 ml-1">×{item.quantity}</span>
+              </p>
+              {item.recipient && (
+                <p className="flex items-center gap-1 text-[11px] text-violet-300 truncate">
+                  <Gift size={10} /> Para {item.recipient.name} · {item.recipient.email}
+                </p>
+              )}
+            </div>
             <span className="text-white font-medium shrink-0">
-              {formatPrice(item.product.price * item.quantity)}
+              {formatPrice(item.unitPrice * item.quantity)}
             </span>
           </div>
         ))}
@@ -360,8 +364,8 @@ function StepPayment({
           <span className="text-zinc-300">{formatPrice(totalPrice)}</span>
         </div>
         <div className="flex justify-between text-sm">
-          <span className="text-zinc-500">Envío</span>
-          <span className="text-zinc-500">A coordinar</span>
+          <span className="text-zinc-500">Entrega digital</span>
+          <span className="text-emerald-400">Gratis</span>
         </div>
         <div className="flex justify-between font-semibold">
           <span className="text-[#f4f4f4]">Total</span>
@@ -394,7 +398,7 @@ function StepPayment({
       </motion.button>
 
       <p className="text-[11px] text-zinc-600 text-center">
-        Al confirmar, aceptas nuestros términos. Te contactaremos por WhatsApp para coordinar el pago y la entrega.
+        Al confirmar, aceptas nuestros términos. Te enviaremos los datos de pago por WhatsApp y, al verificarlo, recibirás tus códigos. Los productos digitales no admiten devolución una vez entregados.
       </p>
     </div>
   );
@@ -405,7 +409,7 @@ function StepPayment({
 // =========================================
 
 export default function CheckoutPage() {
-  const { items, totalItems } = useCart();
+  const { totalItems } = useCart();
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -440,12 +444,12 @@ export default function CheckoutPage() {
               <ShoppingBag size={32} className="text-zinc-600" />
             </div>
             <h1 className="text-2xl font-semibold text-[#f4f4f4] mb-2">Tu bolsa está vacía</h1>
-            <p className="text-zinc-500 text-sm mb-8">Agrega productos antes de continuar al checkout.</p>
+            <p className="text-zinc-500 text-sm mb-8">Agrega tarjetas de regalo antes de continuar al pago.</p>
             <Link
               href="/catalogo"
               className="px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-100 transition-colors"
             >
-              Explorar Catálogo
+              Explorar Tarjetas
             </Link>
           </motion.div>
         </main>
@@ -472,7 +476,7 @@ export default function CheckoutPage() {
               <Link href="/" className="hover:text-zinc-300 transition-colors">Inicio</Link>
               <ChevronRight size={12} />
               <span className={step === 0 ? 'text-white' : 'hover:text-zinc-300 cursor-pointer transition-colors'} onClick={() => step > 0 && goBack()}>
-                Datos de envío
+                Datos de entrega
               </span>
               <ChevronRight size={12} />
               <span className={step === 1 ? 'text-white' : 'text-zinc-600'}>Pago</span>

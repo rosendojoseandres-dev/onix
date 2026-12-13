@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Printer, Home, CheckCircle, Package } from 'lucide-react';
+import { Printer, Home, CheckCircle, Zap, Gift, Mail, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
-import { useCart } from '@/store/cart-context';
+import { useCart, type CartItem } from '@/store/cart-context';
 import { useCheckout, getPaymentMethodLabel, getCountryLabel } from '@/store/checkout-context';
-import { formatPrice, getDiscountPercentage } from '@/store/products';
+import { formatPrice, getCategoryLabel } from '@/data/giftCards';
+import GiftCardVisual from '@/components/GiftCardVisual';
 
 // =========================================
 // MAIN PAGE
@@ -15,29 +15,17 @@ import { formatPrice, getDiscountPercentage } from '@/store/products';
 export default function ConfirmacionPage() {
   const { items, totalPrice, clearCart } = useCart();
   const { data, resetCheckout } = useCheckout();
-  const hasClearedRef = useRef(false);
-
-  // Clear cart after mount (once)
-  useEffect(() => {
-    if (!hasClearedRef.current && items.length > 0) {
-      hasClearedRef.current = true;
-      // Small delay so invoice renders with items first
-      const t = setTimeout(() => {
-        // We intentionally DON'T clear here — we keep items for printing
-      }, 0);
-      return () => clearTimeout(t);
-    }
-  }, [items.length]);
 
   const subtotal = totalPrice;
-  const shipping = 0; // Coordinated separately
-  const total = subtotal + shipping;
+  const total = subtotal;
 
-  const today = data.orderDate || new Date().toLocaleDateString('es-CO', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  });
+  const today =
+    data.orderDate ||
+    new Date().toLocaleDateString('es-CO', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    });
 
   const handlePrint = () => {
     window.print();
@@ -76,18 +64,19 @@ export default function ConfirmacionPage() {
       `}</style>
 
       {/* ── SCREEN: Animated Success Banner ── */}
-      <main className="min-h-screen bg-zinc-950 text-white flex flex-col relative no-print">
+      <main className="min-h-screen bg-zinc-950 text-white flex flex-col relative">
         {/* Ambient glow */}
-        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/[0.04] blur-[120px] pointer-events-none" />
+        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/[0.04] blur-[120px] pointer-events-none no-print" />
 
         {/* Top bar */}
         <div className="border-b border-white/[0.06] px-4 sm:px-8 py-4 flex items-center justify-between shrink-0 no-print">
-          <Link href="/" className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">
-            ONIX
+          <Link href="/" onClick={handleGoHome} className="flex items-center gap-3">
+            <span className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-zinc-500">Gift Cards</span>
           </Link>
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs text-zinc-500">Pedido confirmado</span>
+            <span className="text-xs text-zinc-500">Orden digital registrada</span>
           </div>
         </div>
 
@@ -107,22 +96,23 @@ export default function ConfirmacionPage() {
             transition={{ delay: 0.2 }}
             className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] mb-2"
           >
-            ¡Pedido Confirmado!
+            ¡Orden Confirmada!
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28 }}
-            className="text-zinc-400 text-sm max-w-sm mx-auto"
+            className="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed"
           >
-            Revisa tu factura a continuación. Te contactaremos al{' '}
-            <span className="text-white">{data.whatsapp || 'WhatsApp registrado'}</span> para
-            coordinar el pago y la entrega.
+            Te contactaremos al WhatsApp{' '}
+            <span className="text-white font-medium">{data.whatsapp || 'registrado'}</span> para
+            verificar tu pago y enviarte tus códigos digitales de inmediato a{' '}
+            <span className="text-white font-medium">{data.email || 'tu correo'}</span>.
           </motion.p>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-center gap-3 px-4 mb-8 no-print">
+        <div className="flex items-center justify-center gap-3 px-4 mb-8 no-print flex-wrap">
           <motion.button
             onClick={handlePrint}
             whileHover={{ scale: 1.02 }}
@@ -166,13 +156,10 @@ export default function ConfirmacionPage() {
               email: data.email,
               whatsapp: data.whatsapp,
               country: getCountryLabel(data.country),
-              city: data.city,
-              address: data.address,
             }}
             paymentMethod={getPaymentMethodLabel(data.paymentMethod)}
             items={items}
             subtotal={subtotal}
-            shipping={shipping}
             total={total}
           />
         </motion.div>
@@ -193,17 +180,14 @@ interface InvoiceProps {
     email: string;
     whatsapp: string;
     country: string;
-    city: string;
-    address: string;
   };
   paymentMethod: string;
-  items: Array<{ product: { id: string; name: string; price: number; originalPrice?: number; image: string }; quantity: number }>;
+  items: CartItem[];
   subtotal: number;
-  shipping: number;
   total: number;
 }
 
-function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subtotal, shipping, total }: InvoiceProps) {
+function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subtotal, total }: InvoiceProps) {
   return (
     <div
       className="print-page bg-zinc-900/60 border border-white/[0.07] rounded-3xl overflow-hidden backdrop-blur-sm"
@@ -216,13 +200,13 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
             ONIX
           </p>
           <p className="text-xs text-zinc-500 print-text-muted">
-            Importación Premium · Colombia & Venezuela
+            Tarjetas de Regalo Digitales · Entrega Instantánea
           </p>
         </div>
         <div className="text-right">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2 print-badge">
-            <Package size={11} />
-            FACTURA
+            <Zap size={11} />
+            COMPROBANTE DIGITAL
           </div>
           <p className="text-xs text-zinc-500 print-text-muted">N° Orden</p>
           <p className="text-sm font-bold text-white print-text-dark tracking-wide">
@@ -232,33 +216,42 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
         </div>
       </div>
 
-      {/* Bill To */}
+      {/* Buyer & Digital Delivery */}
       <div className="px-8 py-6 border-b border-white/[0.06] print-divider grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label mb-3">
-            Facturado a
+            Comprador
           </p>
           <p className="text-sm font-semibold text-[#f4f4f4] print-text-dark mb-0.5">
             {customer.name || '—'}
           </p>
-          <p className="text-xs text-zinc-400 print-text-muted">{customer.email}</p>
-          {customer.whatsapp && (
-            <p className="text-xs text-zinc-400 print-text-muted">{customer.whatsapp}</p>
+          {customer.country && (
+            <p className="text-xs text-zinc-400 print-text-muted">{customer.country}</p>
           )}
+          <p className="text-xs text-zinc-500 print-text-muted mt-2">
+            Método de pago:{' '}
+            <span className="text-zinc-300 print-text-dark font-medium">{paymentMethod}</span>
+          </p>
         </div>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label mb-3">
-            Envío a
+            Entrega Digital
           </p>
-          <p className="text-sm font-semibold text-[#f4f4f4] print-text-dark mb-0.5">
-            {customer.city}{customer.country ? `, ${customer.country}` : ''}
-          </p>
-          {customer.address && (
-            <p className="text-xs text-zinc-400 print-text-muted">{customer.address}</p>
-          )}
-          <p className="text-xs text-zinc-500 print-text-muted mt-2">
-            Método de pago: <span className="text-zinc-300 print-text-dark font-medium">{paymentMethod}</span>
-          </p>
+          <div className="space-y-1.5">
+            <p className="flex items-center gap-2 text-xs text-zinc-300 print-text-dark">
+              <Mail size={13} className="text-zinc-500 shrink-0" />
+              <span className="truncate">{customer.email || '—'}</span>
+            </p>
+            {customer.whatsapp && (
+              <p className="flex items-center gap-2 text-xs text-zinc-300 print-text-dark">
+                <MessageCircle size={13} className="text-zinc-500 shrink-0" />
+                <span>{customer.whatsapp}</span>
+              </p>
+            )}
+            <p className="text-[11px] text-emerald-400 print-text-muted pt-1">
+              Envío de código PIN al verificar el pago
+            </p>
+          </div>
         </div>
       </div>
 
@@ -266,8 +259,11 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
       <div className="px-8 py-6">
         {/* Table Header */}
         <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 pb-3 border-b border-white/[0.06] print-divider">
-          {['Producto', 'Precio', 'Cant.', 'Subtotal'].map((h) => (
-            <p key={h} className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label last:text-right">
+          {['Tarjeta', 'Monto', 'Cant.', 'Subtotal'].map((h) => (
+            <p
+              key={h}
+              className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label last:text-right"
+            >
               {h}
             </p>
           ))}
@@ -275,49 +271,46 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
 
         {/* Items */}
         {items.length > 0 ? (
-          items.map((item, i) => {
-            const discount = getDiscountPercentage(item.product.price, item.product.originalPrice);
-            return (
-              <div
-                key={item.product.id}
-                className={`grid grid-cols-[1fr_auto_auto_auto] gap-4 py-4 border-b border-white/[0.04] print-divider items-center ${
-                  i % 2 === 1 ? 'print-row-alt' : ''
-                }`}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-zinc-800/60 overflow-hidden border border-white/[0.05] shrink-0">
-                    <img
-                      src={item.product.image}
-                      alt={item.product.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#f4f4f4] print-text-dark truncate">
-                      {item.product.name}
-                    </p>
-                    {discount && (
-                      <span className="inline-block text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full mt-0.5">
-                        -{discount}% OFF
-                      </span>
-                    )}
-                  </div>
+          items.map((item, i) => (
+            <div
+              key={item.lineId}
+              className={`grid grid-cols-[1fr_auto_auto_auto] gap-4 py-4 border-b border-white/[0.04] print-divider items-center ${
+                i % 2 === 1 ? 'print-row-alt' : ''
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-16 shrink-0 no-print">
+                  <GiftCardVisual card={item.card} amount={item.amount} size="xs" />
                 </div>
-                <p className="text-sm text-zinc-300 print-text-muted text-right">
-                  {formatPrice(item.product.price)}
-                </p>
-                <p className="text-sm text-zinc-300 print-text-muted text-center">
-                  {item.quantity}
-                </p>
-                <p className="text-sm font-semibold text-white print-text-dark text-right">
-                  {formatPrice(item.product.price * item.quantity)}
-                </p>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-[#f4f4f4] print-text-dark truncate">
+                    {item.card.name} ({formatPrice(item.amount)})
+                  </p>
+                  <p className="text-[11px] text-zinc-500 print-text-muted">
+                    {getCategoryLabel(item.card.category)} · Región {item.card.region}
+                  </p>
+                  {item.recipient && (
+                    <p className="flex items-center gap-1 text-[11px] text-violet-300 print-text-muted mt-0.5 truncate">
+                      <Gift size={11} className="shrink-0" />
+                      Regalo para {item.recipient.name} ({item.recipient.email})
+                    </p>
+                  )}
+                </div>
               </div>
-            );
-          })
+              <p className="text-sm text-zinc-300 print-text-muted text-right tabular-nums">
+                {formatPrice(item.unitPrice)}
+              </p>
+              <p className="text-sm text-zinc-300 print-text-muted text-center tabular-nums">
+                {item.quantity}
+              </p>
+              <p className="text-sm font-semibold text-white print-text-dark text-right tabular-nums">
+                {formatPrice(item.unitPrice * item.quantity)}
+              </p>
+            </div>
+          ))
         ) : (
           <div className="py-10 text-center text-zinc-500 text-sm">
-            Sin productos registrados.
+            Sin tarjetas registradas.
           </div>
         )}
 
@@ -325,16 +318,18 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
         <div className="pt-5 space-y-2">
           <div className="flex items-center justify-between text-sm">
             <span className="text-zinc-500 print-text-muted">Subtotal</span>
-            <span className="text-zinc-300 print-text-muted">{formatPrice(subtotal)}</span>
+            <span className="text-zinc-300 print-text-muted tabular-nums">{formatPrice(subtotal)}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-zinc-500 print-text-muted">Envío</span>
-            <span className="text-zinc-500 print-text-muted text-xs">A coordinar por WhatsApp</span>
+            <span className="text-zinc-500 print-text-muted">Entrega digital</span>
+            <span className="text-emerald-400 print-text-muted text-xs font-medium">
+              Gratis · Correo & WhatsApp
+            </span>
           </div>
           <div className="h-px bg-white/[0.08] print-divider my-2" />
           <div className="flex items-center justify-between print-total-row pt-1">
             <span className="text-base font-semibold text-[#f4f4f4] print-text-dark">Total</span>
-            <span className="text-2xl font-bold text-white print-text-dark tracking-tight">
+            <span className="text-2xl font-bold text-white print-text-dark tracking-tight tabular-nums">
               {formatPrice(total)}
             </span>
           </div>
@@ -344,7 +339,7 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
       {/* Footer Note */}
       <div className="px-8 py-6 border-t border-white/[0.06] print-divider bg-white/[0.02]">
         <p className="text-xs text-zinc-500 print-text-muted text-center leading-relaxed">
-          Gracias por tu compra en ONIX · Un asesor se comunicará contigo en las próximas horas ·
+          Gracias por tu compra en ONIX · Tus códigos digitales son 100% originales ·
           contacto@onixtienda.com
         </p>
       </div>

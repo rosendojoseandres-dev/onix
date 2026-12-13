@@ -1,11 +1,20 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ShoppingBag, ArrowRight, Sparkles } from 'lucide-react';
-import { PRODUCTS, CATEGORIES, searchProducts, formatPrice, getDiscountPercentage, getCategoryLabel } from '@/store/products';
-import type { Product, ProductCategory } from '@/store/products';
+import { Search, X, ShoppingBag, Check } from 'lucide-react';
+import Link from 'next/link';
+import {
+  CATEGORIES,
+  searchGiftCards,
+  formatPrice,
+  getCategoryLabel,
+  getMinDenomination,
+  type GiftCard,
+  type GiftCardCategory,
+} from '@/data/giftCards';
 import { useCart } from '@/store/cart-context';
+import GiftCardVisual from './GiftCardVisual';
 
 // =========================================
 // ANIMATION VARIANTS
@@ -56,7 +65,7 @@ function CategoryChip({
   isActive,
   onClick,
 }: {
-  category: { id: ProductCategory | 'all'; label: string };
+  category: { id: GiftCardCategory | 'all'; label: string };
   isActive: boolean;
   onClick: () => void;
 }) {
@@ -76,22 +85,22 @@ function CategoryChip({
   );
 }
 
-function ProductResult({
-  product,
+function GiftCardResult({
+  card,
   index,
   onAddToCart,
   onClose,
 }: {
-  product: Product;
+  card: GiftCard;
   index: number;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (card: GiftCard, amount: number) => void;
   onClose: () => void;
 }) {
-  const discount = getDiscountPercentage(product.price, product.originalPrice);
   const [added, setAdded] = useState(false);
+  const quickAmount = card.denominations[Math.min(1, card.denominations.length - 1)];
 
   const handleAdd = () => {
-    onAddToCart(product);
+    onAddToCart(card, quickAmount);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   };
@@ -102,67 +111,45 @@ function ProductResult({
       initial="hidden"
       animate="visible"
       custom={index}
-      className="group relative flex items-center gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04] hover:border-white/[0.1] hover:bg-zinc-900/60 transition-all duration-300 cursor-pointer"
+      className="group relative flex items-center gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04] hover:border-white/[0.1] hover:bg-zinc-900/60 transition-all duration-300"
     >
-      {/* Image */}
-      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-zinc-800/60 overflow-hidden shrink-0 border border-white/[0.04]">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-          loading="lazy"
-        />
-      </div>
-
-      {/* Info */}
-      <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-500 mb-1">
-          {getCategoryLabel(product.category)}
-        </p>
-        <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">
-          {product.name}
-        </h4>
-        <div className="flex items-center gap-2 mt-1">
-          <span className="text-sm font-bold text-white">{formatPrice(product.price)}</span>
-          {product.originalPrice && (
-            <span className="text-xs text-zinc-600 line-through">
-              {formatPrice(product.originalPrice)}
-            </span>
-          )}
-          {discount && (
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">
-              -{discount}%
-            </span>
-          )}
+      <Link href={`/catalogo/${card.id}`} onClick={onClose} className="flex flex-1 min-w-0 items-center gap-4">
+        {/* Card thumbnail */}
+        <div className="w-24 sm:w-28 shrink-0 transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-105">
+          <GiftCardVisual card={card} size="xs" />
         </div>
-      </div>
 
-      {/* Add to cart button */}
+        {/* Info */}
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-500 mb-1">
+            {getCategoryLabel(card.category)} · {card.region}
+          </p>
+          <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
+          <p className="text-xs text-zinc-500 mt-1">
+            Desde <span className="text-white font-semibold">{formatPrice(getMinDenomination(card))}</span>
+            {!card.inStock && <span className="ml-2 text-red-400">Agotado</span>}
+          </p>
+        </div>
+      </Link>
+
+      {/* Quick add */}
       <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={card.inStock ? { scale: 1.05 } : undefined}
+        whileTap={card.inStock ? { scale: 0.95 } : undefined}
         onClick={(e) => {
           e.stopPropagation();
           handleAdd();
         }}
-        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+        disabled={!card.inStock}
+        className={`h-10 sm:h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold tabular-nums transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed ${
           added
             ? 'bg-emerald-500/20 border border-emerald-500/30 text-emerald-400'
-            : 'bg-white/[0.04] border border-white/[0.06] text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.12]'
+            : 'bg-white/[0.04] border border-white/[0.06] text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.12]'
         }`}
-        aria-label={`Agregar ${product.name} a la bolsa`}
+        aria-label={`Agregar ${card.name} de ${formatPrice(quickAmount)} a la bolsa`}
       >
-        {added ? (
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring' as const, stiffness: 400, damping: 15 }}
-          >
-            <Sparkles size={16} />
-          </motion.div>
-        ) : (
-          <ShoppingBag size={16} />
-        )}
+        {added ? <Check size={15} strokeWidth={3} /> : <ShoppingBag size={15} />}
+        {formatPrice(quickAmount)}
       </motion.button>
     </motion.div>
   );
@@ -200,9 +187,15 @@ interface SearchOverlayProps {
 
 export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
+  const [activeCategory, setActiveCategory] = useState<GiftCardCategory | 'all'>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const { addItem } = useCart();
+
+  const handleClose = useCallback(() => {
+    setQuery('');
+    setActiveCategory('all');
+    onClose();
+  }, [onClose]);
 
   // Focus input on open
   useEffect(() => {
@@ -210,21 +203,17 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       // Small delay so the animation starts first
       const timer = setTimeout(() => inputRef.current?.focus(), 150);
       return () => clearTimeout(timer);
-    } else {
-      // Reset state on close
-      setQuery('');
-      setActiveCategory('all');
     }
   }, [isOpen]);
 
   // Close on Escape
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) onClose();
+      if (e.key === 'Escape' && isOpen) handleClose();
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   // Prevent body scroll when open
   useEffect(() => {
@@ -241,17 +230,17 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   // Filtered results
   const results = useMemo(() => {
     const cat = activeCategory === 'all' ? undefined : activeCategory;
-    return searchProducts(query, cat);
+    return searchGiftCards(query, cat);
   }, [query, activeCategory]);
 
   const hasQuery = query.trim().length > 0;
   const allCategories = [
-    { id: 'all' as const, label: 'Todos' },
+    { id: 'all' as const, label: 'Todas' },
     ...CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
   ];
 
-  const handleAddToCart = (product: Product) => {
-    addItem(product);
+  const handleAddToCart = (card: GiftCard, amount: number) => {
+    addItem({ card, amount });
   };
 
   return (
@@ -264,7 +253,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             initial="hidden"
             animate="visible"
             exit="exit"
-            onClick={onClose}
+            onClick={handleClose}
             className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-md"
           />
 
@@ -282,7 +271,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="w-10 h-10 rounded-full bg-zinc-900/60 border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/[0.12] transition-all"
                   aria-label="Cerrar búsqueda"
                 >
@@ -301,7 +290,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Buscar productos..."
+                  placeholder="Buscar tarjetas: PlayStation, Netflix, Amazon..."
                   className="w-full pl-14 pr-5 py-4 sm:py-5 rounded-2xl bg-zinc-900/60 backdrop-blur-xl border border-white/[0.06] focus:border-white/[0.15] text-white text-base sm:text-lg placeholder:text-zinc-600 outline-none transition-all duration-300 shadow-lg focus:shadow-xl"
                   id="search-input"
                 />
@@ -336,13 +325,13 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                       {results.length} {results.length === 1 ? 'resultado' : 'resultados'}
                       {hasQuery && <> para &ldquo;{query}&rdquo;</>}
                     </p>
-                    {results.map((product, index) => (
-                      <ProductResult
-                        key={product.id}
-                        product={product}
+                    {results.map((card, index) => (
+                      <GiftCardResult
+                        key={card.id}
+                        card={card}
                         index={index}
                         onAddToCart={handleAddToCart}
-                        onClose={onClose}
+                        onClose={handleClose}
                       />
                     ))}
                   </>
@@ -351,7 +340,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 ) : (
                   <div className="text-center py-10">
                     <p className="text-zinc-500 text-sm">
-                      Escribe para buscar entre nuestros productos
+                      Escribe para buscar entre nuestras tarjetas de regalo
                     </p>
                   </div>
                 )}

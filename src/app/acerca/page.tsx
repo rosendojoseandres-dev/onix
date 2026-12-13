@@ -3,16 +3,15 @@
 import { motion } from 'framer-motion';
 import {
   Globe,
-  Shield,
+  ShieldCheck,
   Zap,
   Users,
-  TrendingUp,
-  PackageCheck,
+  Gift,
+  KeyRound,
   Headphones,
-  MapPin,
+  Wallet,
   ArrowRight,
   Briefcase,
-  Package,
   MessageCircle,
   MessageSquare,
   Rocket,
@@ -27,36 +26,36 @@ import ScrollBackground from '@/components/ScrollBackground';
 // =========================================
 
 const STATS = [
-  { value: '2020', label: 'Año de fundación', icon: TrendingUp },
-  { value: '+500', label: 'Clientes satisfechos', icon: Users },
-  { value: '2',    label: 'Países de cobertura', icon: Globe },
-  { value: '100%', label: 'Productos verificados', icon: Shield },
+  { value: '12+', label: 'Plataformas globales', icon: Globe },
+  { value: '+1.500', label: 'Códigos entregados', icon: Users },
+  { value: '<5 min', label: 'Entrega promedio', icon: Zap },
+  { value: '100%', label: 'PINes originales', icon: ShieldCheck },
 ];
 
 const VALUES = [
   {
-    icon: PackageCheck,
-    title: 'Calidad Garantizada',
+    icon: KeyRound,
+    title: 'Códigos 100% Oficiales',
     description:
-      'Cada artículo que importamos pasa por un proceso de verificación riguroso. Solo productos originales, sin imitaciones.',
+      'Cada tarjeta proviene de distribuidores autorizados. Garantizamos que tu código PIN sea auténtico y esté listo para canjear.',
   },
   {
     icon: Zap,
-    title: 'Precios Imbatibles',
+    title: 'Entrega Instantánea',
     description:
-      'Al importar directamente, eliminamos los intermediarios y te ofrecemos precios muy por debajo del mercado local.',
+      'Olvídate de esperar envíos físicos. Apenas verificamos tu pago, recibes tu código digital en tu correo y WhatsApp.',
+  },
+  {
+    icon: Wallet,
+    title: 'Pagos sin Fronteras',
+    description:
+      'Aceptamos Pago Móvil, Transferencia Bancaria, Zelle y Binance Pay / USDT para que compres sin necesitar tarjeta internacional.',
   },
   {
     icon: Headphones,
-    title: 'Asesoría Personalizada',
+    title: 'Soporte en Cada Canje',
     description:
-      'Nuestro equipo te guía en cada paso: desde elegir el producto hasta coordinar la entrega. Somos tu aliado de confianza.',
-  },
-  {
-    icon: Shield,
-    title: 'Compra Segura',
-    description:
-      'Operamos con transparencia total. Antes de pagar, te confirmamos la disponibilidad y el precio definitivo.',
+      'Te acompañamos paso a paso si tienes dudas sobre la región de tu cuenta o sobre cómo redimir tu saldo.',
   },
 ];
 
@@ -65,42 +64,42 @@ const TEAM = [
     name: 'Andrés Rosendo',
     role: 'Fundador & CEO',
     icon: Briefcase,
-    bio: 'Con más de 5 años en importación y logística internacional, Andrés creó ONIX para democratizar el acceso a productos premium en Latinoamérica.',
+    bio: 'Impulsó la transformación digital de ONIX para acercar el entretenimiento, los videojuegos y las apps globales a toda Latinoamérica.',
   },
   {
-    name: 'Equipo de Logística',
-    role: 'Operaciones & Envíos',
-    icon: Package,
-    bio: 'Coordinamos con operadores en Bogotá y Caracas para garantizar que tu pedido llegue en perfecto estado y a tiempo.',
+    name: 'Operaciones Digitales',
+    role: 'Verificación & Entrega',
+    icon: KeyRound,
+    bio: 'Supervisamos la validación de pagos y el despacho inmediato de códigos digitales para que nunca pierdas tiempo.',
   },
   {
     name: 'Soporte al Cliente',
     role: 'Atención 7/7',
     icon: MessageCircle,
-    bio: 'Disponibles por WhatsApp, correo y formulario de contacto. Respondemos en menos de 24 horas, siempre.',
+    bio: 'Disponibles por WhatsApp y correo electrónico para ayudarte a elegir la región correcta y canjear tus tarjetas.',
   },
 ];
 
 const HOW_WE_WORK = [
   {
     step: '01',
-    title: 'Seleccionas tu producto',
-    description: 'Explora nuestro catálogo o escríbenos si quieres algo específico que no esté listado.',
+    title: 'Eliges tarjeta y monto',
+    description: 'Selecciona la plataforma y la denominación en dólares, para ti o con dedicatoria de regalo.',
   },
   {
     step: '02',
-    title: 'Confirmamos disponibilidad',
-    description: 'Verificamos stock con nuestros proveedores y te enviamos el precio final con envío incluido, sin sorpresas.',
+    title: 'Pagas en tu método favorito',
+    description: 'Pago Móvil, Transferencia Bancaria, Zelle o Binance Pay / USDT con total transparencia.',
   },
   {
     step: '03',
-    title: 'Realizas el pago',
-    description: 'Transferencia, pago móvil o efectivo. Flexible para Colombia y Venezuela.',
+    title: 'Verificamos al instante',
+    description: 'Confirmamos tu comprobante por WhatsApp en cuestión de minutos dentro del horario de atención.',
   },
   {
     step: '04',
-    title: 'Recibas en tu puerta',
-    description: 'Tu pedido llega a tu ciudad en Colombia o Venezuela. Seguimiento en tiempo real por WhatsApp.',
+    title: 'Recibes y canjeas tu PIN',
+    description: 'El código llega a tu correo y WhatsApp (o al correo de quien recibe tu regalo) listo para usar.',
   },
 ];
 
@@ -115,7 +114,7 @@ export default function AcercaDePage() {
       <main className="min-h-screen flex flex-col relative overflow-x-hidden">
         <Navbar />
 
-        {/* ── HERO ── animate-only on first load, no scroll trigger */}
+        {/* ── HERO ── */}
         <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 text-center overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-white/[0.03] blur-[120px] pointer-events-none rounded-full" />
 
@@ -126,9 +125,9 @@ export default function AcercaDePage() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight text-[#f4f4f4] mb-6"
             >
-              Somos{' '}
+              La nueva era{' '}
               <span className="font-semibold bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
-                ONIX
+                digital de ONIX
               </span>
             </motion.h1>
 
@@ -138,14 +137,12 @@ export default function AcercaDePage() {
               transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               className="text-zinc-400 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto"
             >
-              Nacimos con una misión clara: acercar los mejores productos del mundo a Colombia y
-              Venezuela, con precios justos, transparencia total y la confianza de un equipo que
-              entiende lo que necesitas.
+              Conectamos a jugadores, creadores y amantes del entretenimiento con saldo oficial de las mejores plataformas del mundo: rápido, seguro y 100% digital.
             </motion.p>
           </div>
         </section>
 
-        {/* ── STATS — fully visible, no animation ── */}
+        {/* ── STATS ── */}
         <section className="px-4 pb-24 max-w-[95%] mx-auto w-full">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {STATS.map((stat) => (
@@ -166,33 +163,28 @@ export default function AcercaDePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4] mb-6 leading-snug">
-                Comenzamos porque también{' '}
-                <span className="font-semibold">éramos clientes frustrados</span>
+                Recargar y regalar saldo digital{' '}
+                <span className="font-semibold">tenía que ser así de simple</span>
               </h2>
               <div className="space-y-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
                 <p>
-                  En 2020, como consumidores latinoamericanos, enfrentábamos el mismo problema:
-                  productos de calidad a precios inflados, sin garantía real y con procesos de
-                  compra confusos o poco transparentes.
+                  Comprar un juego en estreno, pagar una suscripción de streaming o enviar un regalo especial a distancia solía requerir tarjetas internacionales, comisiones confusas o intermediarios poco confiables.
                 </p>
                 <p>
-                  Decidimos cambiar eso. Establecimos conexiones directas con proveedores,
-                  construimos un sistema de logística propio y creamos ONIX — una tienda donde
-                  comprar en el exterior es tan fácil como escribir un mensaje de WhatsApp.
+                  Por eso evolucionamos ONIX hacia un ecosistema 100% digital especializado en tarjetas de regalo oficiales: PlayStation, Xbox, Steam, Nintendo, Apple, Google Play, Netflix, Spotify, Amazon y más.
                 </p>
                 <p>
-                  Hoy operamos en Colombia y Venezuela, con cientos de clientes que confían en
-                  nosotros para traer lo que quieren, cuando lo necesitan.
+                  Hoy puedes elegir el monto exacto que necesitas, pagar con métodos locales en Venezuela, Colombia o desde cualquier país, y recibir tu código en minutos.
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: PackageCheck, label: 'Productos Originales', sub: 'Calidad garantizada' },
-                { icon: MapPin,        label: 'Colombia',            sub: 'Entregas a todo el país' },
-                { icon: MapPin,        label: 'Venezuela',           sub: 'Entregas a todo el país' },
-                { icon: PackageCheck, label: '+500 pedidos',         sub: 'Completados con éxito' },
+                { icon: ShieldCheck, label: 'PINes Verificados', sub: '100% originales' },
+                { icon: Zap, label: 'Cero Esperas', sub: 'Sin envíos físicos' },
+                { icon: Gift, label: 'Modo Regalo', sub: 'Dedicatoria por correo' },
+                { icon: Wallet, label: 'Pago Flexible', sub: 'Bs, COP, USD y USDT' },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -210,7 +202,7 @@ export default function AcercaDePage() {
         {/* ── VALUES ── */}
         <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Nuestros valores</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Nuestros pilares</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -232,7 +224,7 @@ export default function AcercaDePage() {
         {/* ── HOW WE WORK ── */}
         <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Así trabajamos</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Así funciona tu compra</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -276,23 +268,23 @@ export default function AcercaDePage() {
           </div>
         </section>
 
-        {/* ── LOCATIONS ── */}
+        {/* ── DIGITAL COVERAGE ── */}
         <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
           <div className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-8 sm:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-3xl font-light text-[#f4f4f4] mb-4">
-                  Presencia en dos países
+                  Cobertura digital sin fronteras
                 </h2>
                 <div className="space-y-4">
                   {[
-                    { icon: MapPin, city: 'Bogotá, Colombia',   detail: 'Operaciones y distribución local' },
-                    { icon: MapPin, city: 'Caracas, Venezuela',  detail: 'Operaciones y distribución local' },
+                    { icon: Globe, title: 'Venezuela & Colombia', detail: 'Pagos en moneda local con Pago Móvil y Transferencia' },
+                    { icon: Zap, title: 'Internacional', detail: 'Pagos con Zelle o Binance Pay / USDT y entrega global por correo' },
                   ].map((loc) => (
-                    <div key={loc.city} className="flex items-start gap-3">
+                    <div key={loc.title} className="flex items-start gap-3">
                       <loc.icon size={20} className="text-zinc-400 mt-0.5 shrink-0" />
                       <div>
-                        <p className="text-sm font-semibold text-[#f4f4f4]">{loc.city}</p>
+                        <p className="text-sm font-semibold text-[#f4f4f4]">{loc.title}</p>
                         <p className="text-xs text-zinc-500">{loc.detail}</p>
                       </div>
                     </div>
@@ -302,7 +294,7 @@ export default function AcercaDePage() {
 
               <div>
                 <a
-                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20saber%20si%20hacen%20env%C3%ADos%20a%20mi%20ciudad"
+                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20tarjetas%20de%20regalo%20digitales"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -320,7 +312,7 @@ export default function AcercaDePage() {
                       </span>
                     </div>
                     <p className="text-xs text-zinc-500">
-                      Respuesta inmediata en horario de atención. El canal más rápido para consultas urgentes.
+                      ¿Dudas con la región de tu cuenta? Te asesoramos al instante antes de comprar.
                     </p>
                   </motion.div>
                 </a>
@@ -338,10 +330,10 @@ export default function AcercaDePage() {
                 <Rocket size={32} />
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] mb-3">
-                ¿Listo para comprar?
+                ¿Listo para recargar o regalar?
               </h2>
               <p className="text-zinc-400 text-sm sm:text-base mb-8 max-w-md mx-auto">
-                Explora nuestro catálogo o contáctanos directamente. Estamos a un mensaje de distancia.
+                Explora todas nuestras tarjetas digitales y recibe tu código en minutos.
               </p>
               <div className="flex items-center justify-center gap-3 flex-wrap">
                 <Link href="/catalogo">
@@ -350,7 +342,7 @@ export default function AcercaDePage() {
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-100 transition-colors shadow-lg cursor-pointer"
                   >
-                    Ver Catálogo
+                    Ver Tarjetas
                     <ArrowRight size={16} />
                   </motion.span>
                 </Link>

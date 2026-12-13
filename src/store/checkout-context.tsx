@@ -6,17 +6,16 @@ import { createContext, useContext, useState, useCallback, type ReactNode } from
 // TYPES
 // =========================================
 
-export type PaymentMethod = 'transferencia' | 'efectivo' | 'pago_movil';
+export type PaymentMethod = 'pago_movil' | 'transferencia' | 'zelle' | 'binance';
+
+export type Country = 'venezuela' | 'colombia' | 'otro' | '';
 
 export interface CheckoutData {
-  // Personal info
+  // Buyer & digital delivery
   fullName: string;
   email: string;
   whatsapp: string;
-  // Shipping
-  country: 'colombia' | 'venezuela' | '';
-  city: string;
-  address: string;
+  country: Country;
   // Payment
   paymentMethod: PaymentMethod;
   // Order metadata (set at confirmation)
@@ -39,9 +38,7 @@ const defaultData: CheckoutData = {
   email: '',
   whatsapp: '',
   country: '',
-  city: '',
-  address: '',
-  paymentMethod: 'transferencia',
+  paymentMethod: 'pago_movil',
   orderNumber: '',
   orderDate: '',
 };
@@ -91,15 +88,17 @@ export function generateOrderNumber(): string {
 
 export function getPaymentMethodLabel(method: PaymentMethod): string {
   const labels: Record<PaymentMethod, string> = {
+    pago_movil: 'Pago Móvil',
     transferencia: 'Transferencia Bancaria',
-    efectivo: 'Efectivo / Contraentrega',
-    pago_movil: 'Pago Móvil / WhatsApp',
+    zelle: 'Zelle',
+    binance: 'Binance Pay / USDT',
   };
   return labels[method];
 }
 
-export function getCountryLabel(country: CheckoutData['country']): string {
+export function getCountryLabel(country: Country): string {
   if (country === 'colombia') return 'Colombia';
   if (country === 'venezuela') return 'Venezuela';
+  if (country === 'otro') return 'Otro país';
   return '';
 }

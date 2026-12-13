@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Mail, Phone, MessageSquare, Send, CheckCircle, Clock, Globe, ChevronDown, Map } from 'lucide-react';
+import { MapPin, Mail, Phone, MessageSquare, Send, CheckCircle, Clock, Globe, ChevronDown } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollBackground from '@/components/ScrollBackground';
@@ -11,7 +11,7 @@ import ScrollBackground from '@/components/ScrollBackground';
 // TYPES
 // =========================================
 
-type InquiryType = 'compra' | 'envio' | 'devolucion' | 'otro';
+type InquiryType = 'compra' | 'entrega' | 'canje' | 'otro';
 
 interface FormState {
   name: string;
@@ -26,9 +26,9 @@ interface FormState {
 // =========================================
 
 const INQUIRY_TYPES: { value: InquiryType; label: string }[] = [
-  { value: 'compra', label: 'Información de compra' },
-  { value: 'envio', label: 'Estado de envío / entrega' },
-  { value: 'devolucion', label: 'Devoluciones / garantía' },
+  { value: 'compra', label: 'Información sobre tarjetas y pagos' },
+  { value: 'entrega', label: 'Entrega de código digital' },
+  { value: 'canje', label: 'Ayuda para canjear una tarjeta' },
   { value: 'otro', label: 'Otra consulta' },
 ];
 
@@ -61,15 +61,15 @@ const CONTACT_ITEMS = [
 
 const OFFICES = [
   {
-    country: 'Colombia',
-    city: 'Bogotá',
-    detail: 'Envíos a todo el país',
+    country: 'Venezuela',
+    city: 'Pagos en Bs y USD',
+    detail: 'Pago Móvil, Transferencia, Zelle y USDT · Entrega digital inmediata',
     icon: MapPin,
   },
   {
-    country: 'Venezuela',
-    city: 'Caracas',
-    detail: 'Envíos a todo el país',
+    country: 'Colombia',
+    city: 'Pagos en COP y USD',
+    detail: 'Transferencia Bancaria, Zelle y USDT · Entrega digital inmediata',
     icon: MapPin,
   },
 ];
@@ -154,8 +154,8 @@ export default function ContactPage() {
               transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto"
             >
-              Resuelve tus dudas sobre importación, envíos o cualquier producto. 
-              Respondemos en menos de 24 horas.
+              Resuelve tus dudas sobre regiones, métodos de pago o cómo canjear tus tarjetas de regalo digitales.
+              Respondemos en minutos por WhatsApp.
             </motion.p>
           </div>
         </section>
@@ -380,7 +380,7 @@ export default function ContactPage() {
                 className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-6 backdrop-blur-sm"
               >
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-5">
-                  Nuestras sedes
+                  Cobertura digital
                 </h3>
                 <div className="space-y-4">
                   {OFFICES.map((office) => (
@@ -388,7 +388,7 @@ export default function ContactPage() {
                       <office.icon size={20} className="text-zinc-400 mt-0.5 shrink-0" />
                       <div>
                         <p className="text-sm font-semibold text-[#f4f4f4]">
-                          {office.city}, {office.country}
+                          {office.country} · {office.city}
                         </p>
                         <p className="text-xs text-zinc-500 mt-0.5">{office.detail}</p>
                       </div>
@@ -400,7 +400,7 @@ export default function ContactPage() {
               {/* WhatsApp CTA */}
               <motion.div variants={itemVariants}>
                 <a
-                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20información%20sobre%20sus%20productos"
+                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20tarjetas%20de%20regalo%20digitales"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

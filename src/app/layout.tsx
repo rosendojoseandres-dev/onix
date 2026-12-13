@@ -9,9 +9,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "ONIX | Importación Premium de Artículos",
+  title: "ONIX | Tarjetas de Regalo Digitales",
   description:
-    "Importamos artículos electrónicos, hogar y moda a precios por debajo de mercado. Entrega puerta a puerta en Colombia y Venezuela.",
+    "Compra tarjetas de regalo digitales de PlayStation, Xbox, Steam, Apple, Netflix, Amazon y más. Códigos 100% originales con entrega instantánea por correo y WhatsApp.",
 };
 
 export default function RootLayout({

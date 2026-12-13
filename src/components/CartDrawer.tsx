@@ -3,10 +3,11 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Package } from 'lucide-react';
-import { useCart } from '@/store/cart-context';
-import { formatPrice, getDiscountPercentage, getCategoryLabel } from '@/store/products';
+import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Gift, Zap } from 'lucide-react';
+import { useCart, MAX_QUANTITY } from '@/store/cart-context';
+import { formatPrice, getCategoryLabel } from '@/data/giftCards';
 import type { CartItem } from '@/store/cart-context';
+import GiftCardVisual from './GiftCardVisual';
 
 // =========================================
 // ANIMATION VARIANTS
@@ -78,7 +79,8 @@ function QuantityControl({
       </motion.span>
       <button
         onClick={() => onUpdate(quantity + 1)}
-        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all"
+        disabled={quantity >= MAX_QUANTITY}
+        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-40 disabled:hover:bg-transparent"
         aria-label="Aumentar cantidad"
       >
         <Plus size={14} />
@@ -95,11 +97,9 @@ function CartItemRow({
 }: {
   item: CartItem;
   index: number;
-  onUpdateQuantity: (productId: string, quantity: number) => void;
-  onRemove: (productId: string) => void;
+  onUpdateQuantity: (lineId: string, quantity: number) => void;
+  onRemove: (lineId: string) => void;
 }) {
-  const discount = getDiscountPercentage(item.product.price, item.product.originalPrice);
-
   return (
     <motion.div
       layout
@@ -110,47 +110,44 @@ function CartItemRow({
       custom={index}
       className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04] hover:border-white/[0.08] transition-all duration-300"
     >
-      {/* Image */}
-      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-zinc-800/60 overflow-hidden shrink-0 border border-white/[0.04]">
-        <img
-          src={item.product.image}
-          alt={item.product.name}
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+      {/* Card thumbnail */}
+      <div className="w-24 sm:w-28 shrink-0 self-start">
+        <GiftCardVisual card={item.card} amount={item.amount} size="xs" />
       </div>
 
       {/* Details */}
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 mb-0.5">
-            {getCategoryLabel(item.product.category)}
+            {getCategoryLabel(item.card.category)} · {item.card.region}
           </p>
           <h4 className="text-sm font-semibold text-[#f4f4f4] truncate pr-2">
-            {item.product.name}
+            {item.card.name} · {formatPrice(item.amount)}
           </h4>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="text-sm font-bold text-white">
-              {formatPrice(item.product.price)}
-            </span>
-            {discount && (
-              <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">
-                -{discount}%
-              </span>
-            )}
-          </div>
+          {item.recipient ? (
+            <p className="flex items-center gap-1 text-[11px] text-violet-300 mt-1 truncate">
+              <Gift size={11} className="shrink-0" /> Para {item.recipient.name}
+            </p>
+          ) : (
+            <p className="flex items-center gap-1 text-[11px] text-emerald-400/80 mt-1">
+              <Zap size={11} className="shrink-0" /> Entrega digital
+            </p>
+          )}
+          <span className="block text-sm font-bold text-white mt-1">
+            {formatPrice(item.unitPrice * item.quantity)}
+          </span>
         </div>
 
         {/* Bottom row: quantity + remove */}
         <div className="flex items-center justify-between mt-2 sm:mt-3">
           <QuantityControl
             quantity={item.quantity}
-            onUpdate={(qty) => onUpdateQuantity(item.product.id, qty)}
+            onUpdate={(qty) => onUpdateQuantity(item.lineId, qty)}
           />
           <button
-            onClick={() => onRemove(item.product.id)}
+            onClick={() => onRemove(item.lineId)}
             className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-red-400 hover:bg-red-500/10 transition-all duration-200"
-            aria-label={`Eliminar ${item.product.name}`}
+            aria-label={`Eliminar ${item.card.name}`}
           >
             <Trash2 size={14} />
           </button>
@@ -185,7 +182,7 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         Tu bolsa está vacía
       </h3>
       <p className="text-zinc-500 text-sm mb-8 max-w-[220px]">
-        Explora nuestro catálogo y agrega los productos que más te gusten
+        Explora nuestras tarjetas de regalo y agrega las que más te gusten
       </p>
 
       <motion.button
@@ -194,8 +191,8 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         onClick={onClose}
         className="px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] hover:border-white/[0.15] transition-all duration-300 flex items-center gap-2"
       >
-        <Package size={16} />
-        Explorar Productos
+        <Gift size={16} />
+        Explorar Tarjetas
       </motion.button>
     </motion.div>
   );
@@ -269,7 +266,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     transition={{ type: 'spring' as const, stiffness: 400, damping: 15 }}
                     className="text-[11px] font-bold bg-white/10 text-white border border-white/10 px-2.5 py-0.5 rounded-full"
                   >
-                    {totalItems} {totalItems === 1 ? 'item' : 'items'}
+                    {totalItems} {totalItems === 1 ? 'tarjeta' : 'tarjetas'}
                   </motion.span>
                 )}
               </div>
@@ -300,7 +297,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 <AnimatePresence mode="popLayout">
                   {items.map((item, index) => (
                     <CartItemRow
-                      key={item.product.id}
+                      key={item.lineId}
                       item={item}
                       index={index}
                       onUpdateQuantity={updateQuantity}
@@ -321,8 +318,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     <span className="text-zinc-300 font-medium">{formatPrice(totalPrice)}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-500">Envío</span>
-                    <span className="text-zinc-500 text-xs">Calculado al continuar</span>
+                    <span className="text-zinc-500">Entrega digital</span>
+                    <span className="text-emerald-400 text-xs font-medium">Gratis · Instantánea</span>
                   </div>
                   <div className="h-px bg-white/[0.06] my-1" />
                   <div className="flex items-center justify-between">
@@ -351,7 +348,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
                 {/* Security note */}
                 <p className="text-[10px] text-zinc-600 text-center">
-                  Pago seguro • Envío asegurado • Garantía GROC
+                  Pago seguro • Códigos originales • Entrega por correo y WhatsApp
                 </p>
               </div>
             )}

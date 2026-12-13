@@ -1,134 +1,159 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, KeyRound, Zap, Gamepad2, Wallet } from 'lucide-react';
+import { ArrowRight, KeyRound, Clock, Gamepad2, Wallet } from 'lucide-react';
 import Link from 'next/link';
-import { getGiftCardById } from '@/data/giftCards';
+import { GIFT_CARDS, getGiftCardById } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
+const HIGHLIGHTS = [
+  { icon: KeyRound, title: 'PIN 100% oficial', detail: 'Códigos verificados' },
+  { icon: Clock, title: 'Entrega inmediata', detail: 'En pocos minutos' },
+  { icon: Gamepad2, title: 'Consola, PC y móvil', detail: 'Juegos, DLC y pases' },
+  { icon: Wallet, title: 'Pagos en tu moneda', detail: 'Pago Móvil, Zelle y USDT' },
+];
+
 export default function GamingShowcase() {
+  const psCard = getGiftCardById('playstation-store')!;
   const steamCard = getGiftCardById('steam')!;
   const xboxCard = getGiftCardById('xbox')!;
+  const gamingBrands = GIFT_CARDS.filter((c) => c.category === 'gaming');
 
   return (
-    <section className="relative w-full min-h-[70vh] md:min-h-[85vh] flex items-center justify-center overflow-hidden">
-      {/* Immersive Animated Background */}
-      <div className="absolute inset-0 z-0 bg-black overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
+    <section className="relative w-full py-16 sm:py-24 px-4">
+      <div className="max-w-[95%] mx-auto">
+        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 lg:p-14 overflow-hidden backdrop-blur-2xl">
+          {/* Subtle integrated ambient light */}
+          <div
+            className="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full blur-[150px] opacity-25 pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%)' }}
+          />
+          <div
+            className="absolute -bottom-40 right-0 w-[30rem] h-[30rem] rounded-full blur-[150px] opacity-15 pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%)' }}
+          />
 
-        {/* Dynamic Light Orbs */}
-        <motion.div
-          animate={{
-            x: [0, 60, 0],
-            y: [0, -40, 0],
-            scale: [1, 1.2, 1],
-            opacity: [0.22, 0.45, 0.22],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-32 left-1/4 w-[40rem] h-[40rem] bg-indigo-500/25 rounded-full blur-[130px] mix-blend-screen pointer-events-none"
-        />
-        <motion.div
-          animate={{
-            x: [0, -60, 0],
-            y: [0, 60, 0],
-            scale: [1, 1.3, 1],
-            opacity: [0.14, 0.35, 0.14],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute bottom-0 right-1/4 w-[35rem] h-[35rem] bg-emerald-500/20 rounded-full blur-[130px] mix-blend-screen pointer-events-none"
-        />
-
-        {/* Cinematic Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black pointer-events-none" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-24 flex flex-col md:flex-row-reverse items-center gap-12">
-        {/* Floating Text Content */}
-        <div className="w-full md:w-1/2 md:pl-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <span className="text-indigo-400 text-xs sm:text-sm font-bold uppercase tracking-[0.25em] drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]">
-                Gaming Oficial
-              </span>
-              <div className="h-px w-16 bg-indigo-500/40" />
-            </div>
-
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-semibold text-white mb-6 tracking-tighter leading-[1.05]">
-              Juega sin
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-400 drop-shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-                Fronteras
-              </span>
-            </h2>
-
-            <p className="text-zinc-300 text-lg sm:text-xl mb-10 max-w-lg leading-relaxed font-light">
-              Recarga PlayStation, Xbox, Steam, Nintendo, Roblox y Razer Gold en minutos. Estrenos, pases de batalla y suscripciones listos para canjear.
-            </p>
-
-            {/* Stacked Floating Cards on Mobile/Desktop */}
-            <div className="grid grid-cols-2 gap-3 max-w-md mb-10">
-              <div className="-rotate-2 hover:rotate-0 transition-transform duration-300">
-                <GiftCardVisual card={steamCard} amount={20} size="sm" />
-              </div>
-              <div className="rotate-2 hover:rotate-0 transition-transform duration-300">
-                <GiftCardVisual card={xboxCard} amount={25} size="sm" />
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
-              <Link
-                href="/catalogo?categoria=gaming"
-                className="group flex items-center justify-center gap-3 bg-indigo-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-indigo-500 transition-all duration-300 shadow-[0_0_25px_rgba(99,102,241,0.3)] hover:shadow-[0_0_35px_rgba(99,102,241,0.5)] border border-indigo-400/20"
-              >
-                Explorar Gaming
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-
-              <div className="flex flex-col">
-                <span className="text-sm text-zinc-500 tracking-wider">Tarjetas desde</span>
-                <span className="text-3xl font-bold text-white">$5 USD</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Floating Specs on Desktop */}
-        <div className="hidden md:flex w-1/2 flex-col gap-6 items-start justify-center">
-          {[
-            { icon: KeyRound, label: 'Autenticidad', value: 'PIN 100% Oficial', offset: '' },
-            { icon: Zap, label: 'Entrega Digital', value: 'En minutos', offset: 'translate-x-6' },
-            { icon: Gamepad2, label: 'Plataformas', value: 'Consola, PC & Móvil', offset: '' },
-            { icon: Wallet, label: 'Pagos Locales', value: 'Pago Móvil, Zelle & USDT', offset: 'translate-x-4' },
-          ].map((item, idx) => (
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left: 3D Layered Card Stage */}
             <motion.div
-              key={item.label}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 + idx * 0.15 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
-              className={`flex items-center gap-4 bg-zinc-950/50 backdrop-blur-xl border border-white/10 px-6 py-5 rounded-2xl w-80 ${item.offset} shadow-[0_0_25px_rgba(255,255,255,0.04)] hover:border-white/30 transition-colors`}
+              className="lg:col-span-7"
             >
-              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
-                <item.icon className="text-white" size={22} />
-              </div>
-              <div>
-                <p className="text-xs text-zinc-400 uppercase tracking-wider font-bold mb-0.5">{item.label}</p>
-                <p className="text-white font-medium">{item.value}</p>
+              <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.04] to-black/40 border border-white/[0.07] p-6 sm:p-10 overflow-hidden">
+                {/* Fine dot grid */}
+                <div
+                  className="absolute inset-0 opacity-[0.06] pointer-events-none"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                />
+
+                {/* Layered 3-card fan */}
+                <div className="relative py-6 sm:py-10 flex items-center justify-center">
+                  {/* Back left card */}
+                  <motion.div
+                    whileHover={{ y: -8, rotate: -6 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                    className="hidden sm:block w-[46%] -mr-16 -rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:z-30 transition-opacity"
+                  >
+                    <Link href={`/catalogo/${steamCard.id}`} aria-label={steamCard.name}>
+                      <GiftCardVisual card={steamCard} amount={20} size="sm" shine />
+                    </Link>
+                  </motion.div>
+
+                  {/* Center hero card */}
+                  <motion.div
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                    className="relative z-20 w-full max-w-[340px] sm:w-[56%] shadow-[0_30px_80px_rgba(0,0,0,0.85)] rounded-2xl"
+                  >
+                    <Link href={`/catalogo/${psCard.id}`} aria-label={psCard.name}>
+                      <GiftCardVisual card={psCard} amount={50} size="md" shine />
+                    </Link>
+                  </motion.div>
+
+                  {/* Back right card */}
+                  <motion.div
+                    whileHover={{ y: -8, rotate: 6 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                    className="hidden sm:block w-[46%] -ml-16 rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:z-30 transition-opacity"
+                  >
+                    <Link href={`/catalogo/${xboxCard.id}`} aria-label={xboxCard.name}>
+                      <GiftCardVisual card={xboxCard} amount={25} size="sm" shine />
+                    </Link>
+                  </motion.div>
+                </div>
+
+                {/* Quick platform pills */}
+                <div className="relative z-10 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-2">
+                  {gamingBrands.map((brand) => (
+                    <Link
+                      key={brand.id}
+                      href={`/catalogo/${brand.id}`}
+                      className="px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all"
+                    >
+                      {brand.brand}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </motion.div>
-          ))}
+
+            {/* Right: Editorial Copy & Bento Highlights */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="lg:col-span-5 flex flex-col"
+            >
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#f4f4f4] tracking-tight leading-[1.05] mb-5">
+                Juega sin
+                <br />
+                <span className="text-zinc-500">fronteras.</span>
+              </h2>
+
+              <p className="text-zinc-400 text-base sm:text-lg leading-relaxed mb-8">
+                Recarga PlayStation, Xbox, Steam, Nintendo, Roblox y Razer Gold en minutos. Estrenos, monedas virtuales y suscripciones listos para canjear en tu cuenta.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                {HIGHLIGHTS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.025] border border-white/[0.06] hover:border-white/[0.14] transition-colors"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.07] flex items-center justify-center shrink-0">
+                      <item.icon size={16} className="text-zinc-300" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-[#f4f4f4] leading-snug">{item.title}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">{item.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6">
+                <Link
+                  href="/catalogo?categoria=gaming"
+                  className="group inline-flex items-center justify-center gap-2.5 bg-white text-black px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-all shadow-lg"
+                >
+                  Explorar gaming
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <div>
+                  <p className="text-xs text-zinc-500">Denominaciones</p>
+                  <p className="text-lg font-semibold text-white tabular-nums">Desde $5 USD</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

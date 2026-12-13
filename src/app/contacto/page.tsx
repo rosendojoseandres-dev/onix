@@ -63,13 +63,13 @@ const OFFICES = [
   {
     country: 'Venezuela',
     city: 'Pagos en Bs y USD',
-    detail: 'Pago Móvil, Transferencia, Zelle y USDT · Entrega digital inmediata',
+    detail: 'Pago Móvil, transferencia, Zelle y USDT · Entrega digital inmediata',
     icon: MapPin,
   },
   {
     country: 'Colombia',
     city: 'Pagos en COP y USD',
-    detail: 'Transferencia Bancaria, Zelle y USDT · Entrega digital inmediata',
+    detail: 'Transferencia bancaria, Zelle y USDT · Entrega digital inmediata',
     icon: MapPin,
   },
 ];
@@ -317,7 +317,7 @@ export default function ContactPage() {
                         ) : (
                           <>
                             <Send size={18} />
-                            Enviar Mensaje
+                            Enviar mensaje
                           </>
                         )}
                       </motion.button>

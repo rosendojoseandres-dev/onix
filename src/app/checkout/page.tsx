@@ -15,7 +15,6 @@ import {
   ArrowLeft,
   ShoppingBag,
   ChevronDown,
-  Zap,
   Gift,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -39,7 +38,7 @@ const PAYMENT_METHODS: { value: PaymentMethod; label: string; detail: string; ic
   },
   {
     value: 'transferencia',
-    label: 'Transferencia Bancaria',
+    label: 'Transferencia bancaria',
     detail: 'Bancos de Venezuela y Colombia',
     icon: Banknote,
   },
@@ -217,9 +216,9 @@ function StepPersonal({
         variants={fieldVariants}
         initial="hidden"
         animate="visible"
-        className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/15"
+        className="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]"
       >
-        <Zap size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+        <Mail size={16} className="text-zinc-300 shrink-0 mt-0.5" />
         <p className="text-xs text-zinc-400 leading-relaxed">
           <span className="text-white font-medium">Sin envío físico.</span> Tus tarjetas son 100% digitales: recibirás
           los códigos por correo y WhatsApp en cuanto verifiquemos tu pago.
@@ -336,7 +335,7 @@ function StepPayment({
         transition={{ delay: 0.2 }}
         className="bg-zinc-900/60 border border-white/[0.06] rounded-2xl p-5 space-y-3"
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-3">Resumen del pedido</p>
+        <p className="text-xs font-semibold text-zinc-400 mb-3">Resumen del pedido</p>
         {items.map((item) => (
           <div key={item.lineId} className="flex items-center gap-3 text-sm">
             <div className="w-14 shrink-0">
@@ -365,7 +364,7 @@ function StepPayment({
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-zinc-500">Entrega digital</span>
-          <span className="text-emerald-400">Gratis</span>
+          <span className="text-zinc-200">Gratis</span>
         </div>
         <div className="flex justify-between font-semibold">
           <span className="text-[#f4f4f4]">Total</span>
@@ -391,7 +390,7 @@ function StepPayment({
           </>
         ) : (
           <>
-            Confirmar Pedido
+            Confirmar pedido
             <ChevronRight size={18} />
           </>
         )}
@@ -449,7 +448,7 @@ export default function CheckoutPage() {
               href="/catalogo"
               className="px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-100 transition-colors"
             >
-              Explorar Tarjetas
+              Explorar tarjetas
             </Link>
           </motion.div>
         </main>

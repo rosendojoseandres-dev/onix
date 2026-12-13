@@ -89,7 +89,7 @@ export function generateOrderNumber(): string {
 export function getPaymentMethodLabel(method: PaymentMethod): string {
   const labels: Record<PaymentMethod, string> = {
     pago_movil: 'Pago Móvil',
-    transferencia: 'Transferencia Bancaria',
+    transferencia: 'Transferencia bancaria',
     zelle: 'Zelle',
     binance: 'Binance Pay / USDT',
   };

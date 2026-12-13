@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Printer, Home, CheckCircle, Zap, Gift, Mail, MessageCircle } from 'lucide-react';
+import { Printer, Home, CheckCircle, Gift, Mail, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useCart, type CartItem } from '@/store/cart-context';
 import { useCheckout, getPaymentMethodLabel, getCountryLabel } from '@/store/checkout-context';
@@ -70,12 +70,11 @@ export default function ConfirmacionPage() {
 
         {/* Top bar */}
         <div className="border-b border-white/[0.06] px-4 sm:px-8 py-4 flex items-center justify-between shrink-0 no-print">
-          <Link href="/" onClick={handleGoHome} className="flex items-center gap-3">
-            <span className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-zinc-500">Gift Cards</span>
+          <Link href="/" onClick={handleGoHome} className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">
+            ONIX
           </Link>
           <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-white/80 animate-pulse" />
             <span className="text-xs text-zinc-500">Orden digital registrada</span>
           </div>
         </div>
@@ -86,9 +85,9 @@ export default function ConfirmacionPage() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
-            className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4"
+            className="w-16 h-16 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center mx-auto mb-4"
           >
-            <CheckCircle size={32} className="text-emerald-400" />
+            <CheckCircle size={32} className="text-white" />
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
@@ -96,7 +95,7 @@ export default function ConfirmacionPage() {
             transition={{ delay: 0.2 }}
             className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] mb-2"
           >
-            ¡Orden Confirmada!
+            ¡Orden confirmada!
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -200,13 +199,13 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
             ONIX
           </p>
           <p className="text-xs text-zinc-500 print-text-muted">
-            Tarjetas de Regalo Digitales · Entrega Instantánea
+            Tarjetas de regalo digitales · Entrega inmediata
           </p>
         </div>
         <div className="text-right">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2 print-badge">
-            <Zap size={11} />
-            COMPROBANTE DIGITAL
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-200 text-xs font-medium mb-2 print-badge">
+            <CheckCircle size={11} />
+            Comprobante digital
           </div>
           <p className="text-xs text-zinc-500 print-text-muted">N° Orden</p>
           <p className="text-sm font-bold text-white print-text-dark tracking-wide">
@@ -219,7 +218,7 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
       {/* Buyer & Digital Delivery */}
       <div className="px-8 py-6 border-b border-white/[0.06] print-divider grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label mb-3">
+          <p className="text-xs font-medium text-zinc-500 print-label mb-3">
             Comprador
           </p>
           <p className="text-sm font-semibold text-[#f4f4f4] print-text-dark mb-0.5">
@@ -234,8 +233,8 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
           </p>
         </div>
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 print-label mb-3">
-            Entrega Digital
+          <p className="text-xs font-medium text-zinc-500 print-label mb-3">
+            Entrega digital
           </p>
           <div className="space-y-1.5">
             <p className="flex items-center gap-2 text-xs text-zinc-300 print-text-dark">
@@ -248,7 +247,7 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
                 <span>{customer.whatsapp}</span>
               </p>
             )}
-            <p className="text-[11px] text-emerald-400 print-text-muted pt-1">
+            <p className="text-[11px] text-zinc-400 print-text-muted pt-1">
               Envío de código PIN al verificar el pago
             </p>
           </div>
@@ -322,8 +321,8 @@ function Invoice({ orderNumber, orderDate, customer, paymentMethod, items, subto
           </div>
           <div className="flex items-center justify-between text-sm">
             <span className="text-zinc-500 print-text-muted">Entrega digital</span>
-            <span className="text-emerald-400 print-text-muted text-xs font-medium">
-              Gratis · Correo & WhatsApp
+            <span className="text-zinc-300 print-text-muted text-xs font-medium">
+              Gratis · Correo y WhatsApp
             </span>
           </div>
           <div className="h-px bg-white/[0.08] print-divider my-2" />

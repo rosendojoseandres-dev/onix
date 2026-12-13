@@ -3,7 +3,7 @@
 import { Suspense, useState, useMemo } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ChevronDown, Zap, ShieldCheck, MessageCircle, Gift } from 'lucide-react';
+import { Search, ChevronDown, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollBackground from '@/components/ScrollBackground';
@@ -35,7 +35,7 @@ const AMOUNT_FILTERS = [
 ];
 
 const TRUST_ITEMS = [
-  { icon: Zap, label: 'Entrega instantánea' },
+  { icon: Clock, label: 'Entrega inmediata' },
   { icon: ShieldCheck, label: 'Códigos 100% originales' },
   { icon: MessageCircle, label: 'Soporte por WhatsApp' },
 ];
@@ -116,9 +116,6 @@ function CatalogContent() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 mb-6">
-            <Gift size={13} /> Tarjetas de regalo digitales
-          </span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#f4f4f4] mb-5 leading-[1.05]">
             Regala lo que quieran.
             <br />
@@ -132,7 +129,7 @@ function CatalogContent() {
           <div className="flex flex-wrap gap-x-6 gap-y-3 mt-8">
             {TRUST_ITEMS.map((item) => (
               <div key={item.label} className="flex items-center gap-2 text-sm text-zinc-400">
-                <item.icon size={16} className="text-white" />
+                <item.icon size={16} className="text-zinc-400" />
                 {item.label}
               </div>
             ))}

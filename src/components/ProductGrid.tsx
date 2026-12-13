@@ -16,7 +16,7 @@ export default function ProductGrid() {
             viewport={{ once: true }}
             className="text-3xl sm:text-4xl font-semibold text-white tracking-tight"
           >
-            Todas las Plataformas
+            Todas las plataformas
           </motion.h2>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -50,13 +50,13 @@ export default function ProductGrid() {
                   </div>
 
                   <div className="ml-4 flex flex-col justify-center flex-1 min-w-0">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-0.5">
-                      {getCategoryLabel(card.category)} · {card.region}
-                    </span>
-                    <h3 className="text-sm md:text-base font-medium text-zinc-200 leading-tight mb-1 group-hover:text-white transition-colors truncate">
+                    <h3 className="text-sm md:text-base font-medium text-zinc-200 leading-tight mb-0.5 group-hover:text-white transition-colors truncate">
                       {card.name}
                     </h3>
-                    <p className="text-sm font-bold text-emerald-400 tabular-nums">
+                    <span className="text-xs text-zinc-500 mb-1 truncate">
+                      {getCategoryLabel(card.category)} · {card.region}
+                    </span>
+                    <p className="text-sm font-semibold text-white tabular-nums">
                       {formatPrice(min)} – {formatPrice(max)}
                     </p>
                   </div>

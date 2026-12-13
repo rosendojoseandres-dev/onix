@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Menu, Search, X, ChevronDown, Zap, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Menu, Search, X, ChevronDown, LayoutGrid, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useCart } from '@/store/cart-context';
 import { CATEGORIES } from '@/data/giftCards';
@@ -12,7 +12,6 @@ import CartDrawer from './CartDrawer';
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
   { href: '/catalogo', label: 'Tarjetas', hasMenu: true },
-  { href: '/#como-funciona', label: 'Cómo funciona' },
   { href: '/acerca', label: 'Acerca de' },
   { href: '/contacto', label: 'Contacto' },
 ];
@@ -23,7 +22,6 @@ const menuOverlay = {
   exit: { opacity: 0, transition: { duration: 0.2, delay: 0.05 } },
 };
 
-// Slides in from the LEFT — mirrors CartDrawer which slides from right
 const menuPanel = {
   hidden: { x: '-100%' },
   visible: {
@@ -68,7 +66,6 @@ export default function Navbar() {
     prevTotalItemsRef.current = totalItems;
   }, [totalItems]);
 
-  // Glass background once the user scrolls
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -79,7 +76,6 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
   };
 
-  // Escape key + body scroll lock — same behaviour as CartDrawer
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isMobileMenuOpen) setIsMobileMenuOpen(false);
@@ -117,12 +113,8 @@ export default function Navbar() {
           >
             <Menu size={24} />
           </button>
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center">
             <span className="text-xl sm:text-2xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
-            <span className="hidden sm:inline-block h-4 w-px bg-white/15" />
-            <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.25em] text-zinc-500">
-              Gift Cards
-            </span>
           </Link>
         </div>
 
@@ -176,10 +168,10 @@ export default function Navbar() {
                         <Link
                           href="/catalogo"
                           onClick={() => setIsCardsMenuOpen(false)}
-                          className="mt-1 flex items-center justify-between px-3 py-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+                          className="mt-1 flex items-center justify-between px-3 py-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors group"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <Zap size={14} className="text-emerald-400 fill-emerald-400" />
+                            <LayoutGrid size={14} className="text-zinc-400 group-hover:text-white transition-colors" />
                             Ver todas las tarjetas
                           </span>
                           <ArrowRight size={14} />
@@ -253,7 +245,6 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            {/* Overlay */}
             <motion.div
               variants={menuOverlay}
               initial="hidden"
@@ -263,7 +254,6 @@ export default function Navbar() {
               className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm md:hidden"
             />
 
-            {/* Panel — slides from LEFT, mirrors CartDrawer style */}
             <motion.div
               variants={menuPanel}
               initial="hidden"
@@ -271,12 +261,8 @@ export default function Navbar() {
               exit="exit"
               className="fixed top-0 left-0 bottom-0 z-[70] w-full sm:w-[380px] bg-zinc-950/95 backdrop-blur-xl border-r border-white/[0.06] flex flex-col md:hidden"
             >
-              {/* Header — logo left, close button right */}
               <div className="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-white/[0.06] shrink-0">
-                <div className="flex items-center gap-3">
-                  <span className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-zinc-500">Gift Cards</span>
-                </div>
+                <span className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-all"
@@ -286,7 +272,6 @@ export default function Navbar() {
                 </button>
               </div>
 
-              {/* Nav links */}
               <nav className="flex-1 px-4 sm:px-5 py-4 overflow-y-auto">
                 <ul className="space-y-1">
                   {NAV_LINKS.map((link, i) => (
@@ -309,18 +294,14 @@ export default function Navbar() {
                   ))}
                 </ul>
 
-                {/* Category shortcuts */}
                 <motion.div
                   variants={menuLinkVariants}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
                   custom={NAV_LINKS.length}
-                  className="mt-6"
+                  className="mt-6 pt-5 border-t border-white/[0.06]"
                 >
-                  <p className="px-4 mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
-                    Categorías
-                  </p>
                   <div className="grid grid-cols-2 gap-2">
                     {CATEGORIES.map((cat) => (
                       <Link
@@ -337,7 +318,6 @@ export default function Navbar() {
                 </motion.div>
               </nav>
 
-              {/* Bottom section */}
               <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-5">
                 <p className="text-xs text-zinc-600 text-center">
                   © {new Date().getFullYear()} ONIX · Tarjetas de regalo digitales
@@ -348,10 +328,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Search Overlay */}
       <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-
-      {/* Cart Drawer */}
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
     </>
   );

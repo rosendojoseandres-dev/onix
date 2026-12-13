@@ -9,7 +9,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   XCircle,
-  Zap,
+  Clock,
   ShieldCheck,
   Mail,
   Gift,
@@ -122,7 +122,7 @@ export default function GiftCardDetailPage() {
         <section className="flex-1 pt-32 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
           <Link href="/catalogo" className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-8 group">
             <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Volver a Tarjetas</span>
+            <span>Volver a tarjetas</span>
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
@@ -157,7 +157,7 @@ export default function GiftCardDetailPage() {
 
               <div className="grid grid-cols-3 gap-3 mt-4">
                 {[
-                  { icon: Zap, label: 'Entrega instantánea' },
+                  { icon: Clock, label: 'Entrega inmediata' },
                   { icon: ShieldCheck, label: 'Código original' },
                   { icon: Mail, label: 'Correo y WhatsApp' },
                 ].map((item) => (
@@ -165,7 +165,7 @@ export default function GiftCardDetailPage() {
                     key={item.label}
                     className="flex flex-col items-center gap-2 text-center p-3 rounded-2xl bg-zinc-900/40 border border-white/[0.06]"
                   >
-                    <item.icon size={18} className="text-white" />
+                    <item.icon size={18} className="text-zinc-300" />
                     <span className="text-[11px] sm:text-xs text-zinc-400 leading-tight">{item.label}</span>
                   </div>
                 ))}
@@ -180,21 +180,21 @@ export default function GiftCardDetailPage() {
               className="flex flex-col"
             >
               <div className="mb-6">
-                <p className="text-sm font-medium text-zinc-400 uppercase tracking-widest mb-2">
-                  {getCategoryLabel(card.category)} · Tarjeta de regalo
-                </p>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#f4f4f4] mb-4">{card.name}</h1>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <div
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
                       card.inStock
-                        ? 'bg-green-500/10 text-green-400 border-green-500/20'
+                        ? 'bg-white/[0.06] text-zinc-200 border-white/15'
                         : 'bg-red-500/10 text-red-400 border-red-500/20'
                     }`}
                   >
-                    {card.inStock ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
+                    {card.inStock ? <CheckCircle2 size={14} className="text-zinc-300" /> : <XCircle size={14} />}
                     {card.inStock ? 'Disponible' : 'Agotado'}
+                  </div>
+                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-white/10 bg-white/[0.04] text-zinc-300">
+                    {getCategoryLabel(card.category)}
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-white/10 bg-white/[0.04] text-zinc-300">
                     <Globe size={13} /> Región: {card.region}
@@ -208,7 +208,7 @@ export default function GiftCardDetailPage() {
 
               {/* Amount */}
               <div className="mb-8">
-                <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-3">Elige el monto</h3>
+                <h3 className="text-sm font-medium text-zinc-400 mb-3">Elige el monto</h3>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3">
                   {card.denominations.map((value) => (
                     <button
@@ -229,7 +229,7 @@ export default function GiftCardDetailPage() {
 
               {/* Delivery mode */}
               <div className="mb-8">
-                <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-3">¿Para quién es?</h3>
+                <h3 className="text-sm font-medium text-zinc-400 mb-3">¿Para quién es?</h3>
                 <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-zinc-900 border border-white/10">
                   {[
                     { value: 'self' as const, label: 'Para mí', icon: User },
@@ -317,7 +317,7 @@ export default function GiftCardDetailPage() {
               {/* Total */}
               <div className="flex items-end justify-between mb-4">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-zinc-500 mb-1">Total a pagar</p>
+                  <p className="text-xs text-zinc-500 mb-1">Total a pagar</p>
                   <motion.p
                     key={unitPrice * quantity}
                     initial={{ opacity: 0, y: 6 }}

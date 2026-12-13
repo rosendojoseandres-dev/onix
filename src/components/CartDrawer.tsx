@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Gift, Zap } from 'lucide-react';
+import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Gift, Mail } from 'lucide-react';
 import { useCart, MAX_QUANTITY } from '@/store/cart-context';
 import { formatPrice, getCategoryLabel } from '@/data/giftCards';
 import type { CartItem } from '@/store/cart-context';
@@ -118,19 +118,19 @@ function CartItemRow({
       {/* Details */}
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-600 mb-0.5">
-            {getCategoryLabel(item.card.category)} · {item.card.region}
-          </p>
           <h4 className="text-sm font-semibold text-[#f4f4f4] truncate pr-2">
             {item.card.name} · {formatPrice(item.amount)}
           </h4>
+          <p className="text-xs text-zinc-500 mt-0.5">
+            {getCategoryLabel(item.card.category)} · {item.card.region}
+          </p>
           {item.recipient ? (
             <p className="flex items-center gap-1 text-[11px] text-violet-300 mt-1 truncate">
               <Gift size={11} className="shrink-0" /> Para {item.recipient.name}
             </p>
           ) : (
-            <p className="flex items-center gap-1 text-[11px] text-emerald-400/80 mt-1">
-              <Zap size={11} className="shrink-0" /> Entrega digital
+            <p className="flex items-center gap-1 text-[11px] text-zinc-400 mt-1">
+              <Mail size={11} className="shrink-0" /> Entrega digital
             </p>
           )}
           <span className="block text-sm font-bold text-white mt-1">
@@ -192,7 +192,7 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         className="px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] hover:border-white/[0.15] transition-all duration-300 flex items-center gap-2"
       >
         <Gift size={16} />
-        Explorar Tarjetas
+        Explorar tarjetas
       </motion.button>
     </motion.div>
   );
@@ -257,7 +257,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             {/* Header */}
             <div className="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-white/[0.06] shrink-0">
               <div className="flex items-center gap-3">
-                <h2 className="text-lg font-semibold text-[#f4f4f4]">Tu Bolsa</h2>
+                <h2 className="text-lg font-semibold text-[#f4f4f4]">Tu bolsa</h2>
                 {totalItems > 0 && (
                   <motion.span
                     key={totalItems}
@@ -319,7 +319,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-zinc-500">Entrega digital</span>
-                    <span className="text-emerald-400 text-xs font-medium">Gratis · Instantánea</span>
+                    <span className="text-zinc-300 text-xs font-medium">Gratis · Inmediata</span>
                   </div>
                   <div className="h-px bg-white/[0.06] my-1" />
                   <div className="flex items-center justify-between">
@@ -342,7 +342,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   onClick={() => { onClose(); router.push('/checkout'); }}
                   className="w-full py-4 rounded-xl bg-white text-black font-semibold text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-white/10 transition-shadow"
                 >
-                  Continuar Compra
+                  Continuar compra
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </motion.button>
 

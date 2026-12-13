@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Zap, Flame, Globe } from 'lucide-react';
+import { Flame, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { useCart } from '@/store/cart-context';
 import { formatPrice, getCategoryLabel, getUnitPrice, type GiftCard } from '@/data/giftCards';
@@ -48,29 +48,24 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
           {/* Badges */}
           <div className="absolute top-6 left-6 z-20 flex gap-1.5">
             {card.isNew && (
-              <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black bg-white rounded-full shadow">
+              <span className="px-2.5 py-1 text-[11px] font-semibold text-black bg-white rounded-full shadow">
                 Nuevo
               </span>
             )}
             {card.isPopular && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full">
-                <Flame size={10} /> Popular
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full">
+                <Flame size={11} /> Popular
               </span>
             )}
           </div>
         </div>
 
-        {/* Title */}
+        {/* Title first (no text above title) */}
         <div className="px-5 pt-5 flex flex-col">
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">{getCategoryLabel(card.category)}</p>
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-              <Zap size={11} className="fill-emerald-400" /> Instantánea
-            </span>
-          </div>
           <h3 className="text-lg font-medium text-[#f4f4f4] line-clamp-1">{card.name}</h3>
-          <p className="flex items-center gap-1 text-xs text-zinc-500 mt-0.5">
-            <Globe size={11} /> {card.region}
+          <p className="flex items-center gap-1.5 text-xs text-zinc-500 mt-1">
+            <Globe size={11} />
+            <span>{getCategoryLabel(card.category)} · {card.region}</span>
           </p>
         </div>
       </Link>
@@ -112,7 +107,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
       {/* Price + Add to bag */}
       <div className="px-5 pb-5 pt-4 mt-auto flex items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-zinc-500 mb-0.5">Pagas</p>
+          <p className="text-xs text-zinc-500 mb-0.5">Pagas</p>
           <p className="text-xl font-bold text-white tabular-nums">{formatPrice(getUnitPrice(amount))}</p>
         </div>
         <AddToBagButton

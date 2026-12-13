@@ -119,10 +119,10 @@ export default function GiftCardVisual({
         />
 
         <div className="flex items-end justify-between gap-2">
-          <div className={`${s.label} uppercase tracking-[0.2em] text-white/70 font-semibold leading-tight`}>
+          <div className={`${s.label} tracking-wide text-white/75 font-medium leading-tight`}>
             Tarjeta de regalo
             <br />
-            <span className="text-white/50 font-medium">Digital · {card.region}</span>
+            <span className="text-white/55 font-normal">Digital · {card.region}</span>
           </div>
           <span className={`${s.amount} font-bold text-white leading-none tabular-nums drop-shadow`}>
             {amount !== undefined ? formatPrice(amount) : card.currency}

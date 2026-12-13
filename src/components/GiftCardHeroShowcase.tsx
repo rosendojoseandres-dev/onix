@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import {
-  Zap,
+  Clock,
   ShieldCheck,
   ChevronRight,
   Globe,
@@ -31,8 +31,6 @@ interface FeatureMetric {
 
 interface ShowcaseItem {
   id: ShowcaseId;
-  badge: string;
-  switcherLabel: string;
   title: string;
   description: string;
   card: GiftCard;
@@ -50,39 +48,35 @@ interface ShowcaseItem {
 const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
   gaming: {
     id: 'gaming',
-    badge: 'Gaming & Consolas',
-    switcherLabel: 'PlayStation',
     title: 'PlayStation Store',
     description:
       'Recarga tu monedero PSN al instante. Compra estrenos de PS5 y PS4, monedas virtuales o activa tu suscripción a PlayStation Plus sin tarjeta de crédito.',
     card: getGiftCardById('playstation-store')!,
     amount: 50,
     colors: {
-      gradient: 'from-blue-600 to-indigo-900',
-      bar: 'left-0 bg-blue-500',
-      ring: 'border-l-blue-500/50',
-      radial: 'radial-gradient(circle at 0% 50%, rgba(59, 130, 246, 0.16), transparent 55%)',
+      gradient: 'from-blue-600/80 to-indigo-950',
+      bar: 'left-0 bg-white/80',
+      ring: 'border-l-blue-400/40',
+      radial: 'radial-gradient(circle at 0% 50%, rgba(59, 130, 246, 0.14), transparent 55%)',
     },
     footerNote: 'Denominaciones de $10 a $100 USD',
     features: [
-      { label: 'Velocidad de entrega', displayValue: 'Inmediata', progress: 98, icon: Zap },
-      { label: 'Código PIN original', displayValue: '100% Oficial', progress: 100, icon: ShieldCheck },
+      { label: 'Velocidad de entrega', displayValue: 'Inmediata', progress: 98, icon: Clock },
+      { label: 'Código PIN original', displayValue: '100% oficial', progress: 100, icon: ShieldCheck },
     ],
   },
   apps: {
     id: 'apps',
-    badge: 'Apps & Entretenimiento',
-    switcherLabel: 'Apple',
     title: 'Apple Gift Card',
     description:
       'Un solo código para todo el universo Apple: App Store, Apple Music, iCloud+, Apple TV+ y tus juegos favoritos en iPhone, iPad y Mac.',
     card: getGiftCardById('apple')!,
     amount: 50,
     colors: {
-      gradient: 'from-fuchsia-600 to-violet-900',
-      bar: 'right-0 bg-fuchsia-500',
-      ring: 'border-r-fuchsia-500/50',
-      radial: 'radial-gradient(circle at 100% 50%, rgba(217, 70, 239, 0.16), transparent 55%)',
+      gradient: 'from-fuchsia-600/70 to-violet-950',
+      bar: 'right-0 bg-white/80',
+      ring: 'border-r-fuchsia-400/40',
+      radial: 'radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.14), transparent 55%)',
     },
     footerNote: 'Disponible para ti o para regalar',
     features: [
@@ -162,20 +156,17 @@ function BackgroundGradient({ radial }: { radial: string }) {
 function CardSpotlightVisual({ data, isLeft }: { data: ShowcaseItem; isLeft: boolean }) {
   return (
     <motion.div layout="position" className="relative group shrink-0">
-      {/* Animated Dashed Orbit Ring */}
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
         className={`absolute inset-[-14%] rounded-full border border-dashed border-white/10 ${data.colors.ring}`}
       />
-      {/* Pulsing Glow */}
       <motion.div
         animate={{ scale: [1, 1.06, 1] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className={`absolute inset-4 rounded-full bg-gradient-to-br ${data.colors.gradient} blur-3xl opacity-40`}
+        className={`absolute inset-4 rounded-full bg-gradient-to-br ${data.colors.gradient} blur-3xl opacity-35`}
       />
 
-      {/* Circular Frame */}
       <div className="relative h-72 w-72 sm:h-96 sm:w-96 md:h-[450px] md:w-[450px] rounded-full border border-white/10 shadow-2xl flex items-center justify-center bg-black/30 backdrop-blur-sm p-6 sm:p-10">
         <motion.div
           animate={{ y: [-8, 8, -8] }}
@@ -212,13 +203,6 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
       exit="exit"
       className={`flex flex-col ${alignClass}`}
     >
-      <motion.span
-        variants={itemVariants}
-        className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-2"
-      >
-        {data.badge}
-      </motion.span>
-
       <motion.h2
         variants={itemVariants}
         className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-[#f4f4f4]"
@@ -233,7 +217,6 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
         {data.description}
       </motion.p>
 
-      {/* Feature Metrics Box */}
       <motion.div
         variants={itemVariants}
         className="w-full space-y-6 bg-zinc-900/40 p-6 rounded-2xl border border-white/5 backdrop-blur-sm"
@@ -242,28 +225,28 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
           <div key={feature.label}>
             <div className={`flex items-center justify-between mb-3 text-sm ${flexDirClass}`}>
               <div className="flex items-center gap-2 text-zinc-200">
-                <feature.icon size={16} /> <span>{feature.label}</span>
+                <feature.icon size={16} className="text-zinc-400" /> <span>{feature.label}</span>
               </div>
               <span className="font-mono text-xs text-zinc-400">{feature.displayValue}</span>
             </div>
-            <div className="relative h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
+            <div className="relative h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${feature.progress}%` }}
                 transition={{ duration: 1, delay: 0.3 + idx * 0.15 }}
-                className={`absolute top-0 bottom-0 ${data.colors.bar} opacity-85`}
+                className={`absolute top-0 bottom-0 ${data.colors.bar}`}
               />
             </div>
           </div>
         ))}
 
-        <div className={`pt-4 flex ${isLeft ? 'justify-start' : 'justify-end'}`}>
+        <div className={`pt-3 flex ${isLeft ? 'justify-start' : 'justify-end'}`}>
           <Link
             href={`/catalogo/${data.card.id}`}
-            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white transition-colors group"
+            className="flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors group"
           >
             Elegir denominación
-            <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </motion.div>
@@ -300,34 +283,8 @@ export default function GiftCardHeroShowcase({ children }: { children?: React.Re
     <div className="relative min-h-screen w-full bg-transparent text-zinc-100 flex flex-col items-center justify-center">
       <BackgroundGradient radial={currentData.colors.radial} />
 
-      <div className="relative z-10 w-full px-4 sm:px-6 pt-28 sm:pt-36 pb-24 sm:pb-36 lg:pb-48 flex flex-col items-center justify-center max-w-7xl mx-auto min-h-screen">
-        {children && <div className="w-full mb-14 sm:mb-20 md:mb-28">{children}</div>}
-
-        {/* Interactive Switcher Pills */}
-        <div className="mb-10 sm:mb-14 inline-flex items-center gap-1 p-1 rounded-full bg-zinc-900/60 border border-white/10 backdrop-blur-md">
-          {(['gaming', 'apps'] as const).map((id) => {
-            const active = activeSide === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveSide(id)}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors ${
-                  active ? 'text-black' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="hero-showcase-pill"
-                    className="absolute inset-0 rounded-full bg-white"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative">{SHOWCASE_DATA[id].switcherLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="relative z-10 w-full px-4 sm:px-6 pt-32 sm:pt-40 pb-24 sm:pb-36 lg:pb-48 flex flex-col items-center justify-center max-w-7xl mx-auto min-h-screen">
+        {children && <div className="w-full mb-16 sm:mb-24 md:mb-32">{children}</div>}
 
         <motion.div
           layout

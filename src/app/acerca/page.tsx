@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Globe,
   ShieldCheck,
-  Zap,
+  Clock,
   Users,
   Gift,
   KeyRound,
@@ -28,32 +28,32 @@ import ScrollBackground from '@/components/ScrollBackground';
 const STATS = [
   { value: '12+', label: 'Plataformas globales', icon: Globe },
   { value: '+1.500', label: 'Códigos entregados', icon: Users },
-  { value: '<5 min', label: 'Entrega promedio', icon: Zap },
+  { value: '<5 min', label: 'Entrega promedio', icon: Clock },
   { value: '100%', label: 'PINes originales', icon: ShieldCheck },
 ];
 
 const VALUES = [
   {
     icon: KeyRound,
-    title: 'Códigos 100% Oficiales',
+    title: 'Códigos 100% oficiales',
     description:
       'Cada tarjeta proviene de distribuidores autorizados. Garantizamos que tu código PIN sea auténtico y esté listo para canjear.',
   },
   {
-    icon: Zap,
-    title: 'Entrega Instantánea',
+    icon: Clock,
+    title: 'Entrega inmediata',
     description:
       'Olvídate de esperar envíos físicos. Apenas verificamos tu pago, recibes tu código digital en tu correo y WhatsApp.',
   },
   {
     icon: Wallet,
-    title: 'Pagos sin Fronteras',
+    title: 'Pagos sin fronteras',
     description:
-      'Aceptamos Pago Móvil, Transferencia Bancaria, Zelle y Binance Pay / USDT para que compres sin necesitar tarjeta internacional.',
+      'Aceptamos Pago Móvil, transferencia bancaria, Zelle y Binance Pay / USDT para que compres sin necesitar tarjeta internacional.',
   },
   {
     icon: Headphones,
-    title: 'Soporte en Cada Canje',
+    title: 'Soporte en cada canje',
     description:
       'Te acompañamos paso a paso si tienes dudas sobre la región de tu cuenta o sobre cómo redimir tu saldo.',
   },
@@ -62,18 +62,18 @@ const VALUES = [
 const TEAM = [
   {
     name: 'Andrés Rosendo',
-    role: 'Fundador & CEO',
+    role: 'Fundador y CEO',
     icon: Briefcase,
     bio: 'Impulsó la transformación digital de ONIX para acercar el entretenimiento, los videojuegos y las apps globales a toda Latinoamérica.',
   },
   {
-    name: 'Operaciones Digitales',
-    role: 'Verificación & Entrega',
+    name: 'Operaciones digitales',
+    role: 'Verificación y entrega',
     icon: KeyRound,
     bio: 'Supervisamos la validación de pagos y el despacho inmediato de códigos digitales para que nunca pierdas tiempo.',
   },
   {
-    name: 'Soporte al Cliente',
+    name: 'Soporte al cliente',
     role: 'Atención 7/7',
     icon: MessageCircle,
     bio: 'Disponibles por WhatsApp y correo electrónico para ayudarte a elegir la región correcta y canjear tus tarjetas.',
@@ -89,7 +89,7 @@ const HOW_WE_WORK = [
   {
     step: '02',
     title: 'Pagas en tu método favorito',
-    description: 'Pago Móvil, Transferencia Bancaria, Zelle o Binance Pay / USDT con total transparencia.',
+    description: 'Pago Móvil, transferencia bancaria, Zelle o Binance Pay / USDT con total transparencia.',
   },
   {
     step: '03',
@@ -181,10 +181,10 @@ export default function AcercaDePage() {
 
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: ShieldCheck, label: 'PINes Verificados', sub: '100% originales' },
-                { icon: Zap, label: 'Cero Esperas', sub: 'Sin envíos físicos' },
-                { icon: Gift, label: 'Modo Regalo', sub: 'Dedicatoria por correo' },
-                { icon: Wallet, label: 'Pago Flexible', sub: 'Bs, COP, USD y USDT' },
+                { icon: ShieldCheck, label: 'PINes verificados', sub: '100% originales' },
+                { icon: Clock, label: 'Cero esperas', sub: 'Sin envíos físicos' },
+                { icon: Gift, label: 'Modo regalo', sub: 'Dedicatoria por correo' },
+                { icon: Wallet, label: 'Pago flexible', sub: 'Bs, COP, USD y USDT' },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -278,8 +278,8 @@ export default function AcercaDePage() {
                 </h2>
                 <div className="space-y-4">
                   {[
-                    { icon: Globe, title: 'Venezuela & Colombia', detail: 'Pagos en moneda local con Pago Móvil y Transferencia' },
-                    { icon: Zap, title: 'Internacional', detail: 'Pagos con Zelle o Binance Pay / USDT y entrega global por correo' },
+                    { icon: Wallet, title: 'Venezuela y Colombia', detail: 'Pagos en moneda local con Pago Móvil y transferencia' },
+                    { icon: Globe, title: 'Internacional', detail: 'Pagos con Zelle o Binance Pay / USDT y entrega global por correo' },
                   ].map((loc) => (
                     <div key={loc.title} className="flex items-start gap-3">
                       <loc.icon size={20} className="text-zinc-400 mt-0.5 shrink-0" />
@@ -342,7 +342,7 @@ export default function AcercaDePage() {
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-100 transition-colors shadow-lg cursor-pointer"
                   >
-                    Ver Tarjetas
+                    Ver tarjetas
                     <ArrowRight size={16} />
                   </motion.span>
                 </Link>

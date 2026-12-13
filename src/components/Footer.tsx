@@ -1,11 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Zap, Mail, Phone } from 'lucide-react';
+import { Globe, Mail, Phone } from 'lucide-react';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-// Custom SVG Icons for Social Media
 const InstagramIcon = ({ size }: { size: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -29,19 +28,17 @@ const TwitterIcon = ({ size }: { size: number }) => (
 export default function Footer() {
   return (
     <footer className="relative bg-zinc-950 border-t border-white/[0.06] overflow-hidden">
-      {/* Background Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-white/[0.03] blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[95%] mx-auto px-4 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="flex flex-col">
-            <Link href="/" className="inline-flex items-center gap-3 mb-3">
+            <Link href="/" className="inline-block mb-3">
               <span className="text-2xl sm:text-3xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-zinc-500">Gift Cards</span>
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mb-6">
-              Tu tienda de tarjetas de regalo y códigos digitales 100% originales. Entrega instantánea por correo electrónico y WhatsApp.
+              Tu tienda de tarjetas de regalo y códigos digitales 100% originales. Entrega inmediata por correo electrónico y WhatsApp.
             </p>
             <div className="flex items-center gap-4">
               <SocialLink href="#" icon={InstagramIcon} ariaLabel="Instagram" />
@@ -54,10 +51,9 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-6">Explorar</h4>
             <ul className="space-y-4">
-              <FooterLink href="/catalogo">Catálogo de Tarjetas</FooterLink>
-              <FooterLink href="/catalogo?categoria=gaming">Gaming & Consolas</FooterLink>
-              <FooterLink href="/catalogo?categoria=streaming">Streaming & Música</FooterLink>
-              <FooterLink href="/#como-funciona">Cómo Funciona</FooterLink>
+              <FooterLink href="/catalogo">Catálogo de tarjetas</FooterLink>
+              <FooterLink href="/catalogo?categoria=gaming">Gaming y consolas</FooterLink>
+              <FooterLink href="/catalogo?categoria=streaming">Streaming y música</FooterLink>
               <FooterLink href="/acerca">Acerca de ONIX</FooterLink>
               <FooterLink href="/contacto">Contacto</FooterLink>
             </ul>
@@ -65,10 +61,10 @@ export default function Footer() {
 
           {/* Contact Column */}
           <div>
-            <h4 className="text-white font-semibold mb-6">Atención Digital</h4>
+            <h4 className="text-white font-semibold mb-6">Atención digital</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-zinc-400 text-sm">
-                <Zap size={18} className="text-emerald-400 shrink-0 mt-0.5" />
+                <Globe size={18} className="text-zinc-400 shrink-0 mt-0.5" />
                 <span>
                   Entrega 100% digital
                   <br />
@@ -114,8 +110,8 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} ONIX · Tarjetas de regalo digitales. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-6 text-xs text-zinc-500">
-            <Link href="#" className="hover:text-zinc-300 transition-colors">Términos de Servicio</Link>
-            <Link href="#" className="hover:text-zinc-300 transition-colors">Política de Privacidad</Link>
+            <Link href="#" className="hover:text-zinc-300 transition-colors">Términos de servicio</Link>
+            <Link href="#" className="hover:text-zinc-300 transition-colors">Política de privacidad</Link>
           </div>
         </div>
       </div>

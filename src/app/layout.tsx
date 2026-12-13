@@ -9,7 +9,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "ONIX | Tarjetas de Regalo Digitales",
+  title: "ONIX | Tarjetas de regalo digitales",
   description:
     "Compra tarjetas de regalo digitales de PlayStation, Xbox, Steam, Apple, Netflix, Amazon y más. Códigos 100% originales con entrega instantánea por correo y WhatsApp.",
 };

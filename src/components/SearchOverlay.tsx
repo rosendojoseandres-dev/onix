@@ -74,7 +74,7 @@ function CategoryChip({
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={onClick}
-      className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border transition-all duration-300 shrink-0 ${
+      className={`px-4 py-2 rounded-full text-xs font-medium border transition-all duration-300 shrink-0 ${
         isActive
           ? 'bg-white/10 border-white/20 text-white'
           : 'bg-transparent border-white/[0.06] text-zinc-500 hover:text-zinc-300 hover:border-white/[0.12]'
@@ -121,10 +121,10 @@ function GiftCardResult({
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-500 mb-1">
+          <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
+          <p className="text-xs text-zinc-500 mt-0.5">
             {getCategoryLabel(card.category)} · {card.region}
           </p>
-          <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
           <p className="text-xs text-zinc-500 mt-1">
             Desde <span className="text-white font-semibold">{formatPrice(getMinDenomination(card))}</span>
             {!card.inStock && <span className="ml-2 text-red-400">Agotado</span>}

@@ -38,7 +38,6 @@ interface ShowcaseItem {
     gradient: string;
     bar: string;
     ring: string;
-    radial: string;
   };
   footerNote: string;
   features: FeatureMetric[];
@@ -56,7 +55,6 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
       gradient: 'from-[#0070D1]/85 to-[#00205B]',
       bar: 'left-0 bg-[#1d7ff2] shadow-[0_0_12px_rgba(29,127,242,0.6)]',
       ring: 'border-l-[#1d7ff2]/55',
-      radial: 'radial-gradient(circle at 0% 50%, rgba(0, 112, 209, 0.2), transparent 55%)',
     },
     footerNote: 'Denominaciones de $10 a $100 USD',
     features: [
@@ -75,7 +73,6 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
       gradient: 'from-[#107C10]/85 to-[#052B05]',
       bar: 'right-0 bg-[#22c55e] shadow-[0_0_12px_rgba(34,197,94,0.55)]',
       ring: 'border-r-[#22c55e]/55',
-      radial: 'radial-gradient(circle at 100% 50%, rgba(16, 124, 16, 0.22), transparent 55%)',
     },
     footerNote: 'Compatible con Xbox Series X|S, One y Windows',
     features: [
@@ -140,14 +137,39 @@ const cardVariants = (isLeft: boolean): Variants => ({
 // 3. SUB-COMPONENTS
 // =========================================
 
-function BackgroundGradient({ radial }: { radial: string }) {
+function BackgroundGradient({ isLeft }: { isLeft: boolean }) {
   return (
-    <div className="absolute inset-0 pointer-events-none z-0">
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+      {/* PSN blue full-height ambient backdrop (reaches top: 0 on mobile & desktop) */}
       <motion.div
-        animate={{ background: radial }}
+        initial={false}
+        animate={{ opacity: isLeft ? 1 : 0 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0"
+        style={{
+          background: [
+            'radial-gradient(ellipse 140% 55% at 30% 0%, rgba(0, 112, 209, 0.28) 0%, rgba(0, 70, 160, 0.11) 52%, transparent 85%)',
+            'radial-gradient(ellipse 105% 60% at 0% 48%, rgba(0, 112, 209, 0.22) 0%, transparent 75%)',
+          ].join(', '),
+        }}
       />
+
+      {/* Xbox green full-height ambient backdrop (reaches top: 0 on mobile & desktop) */}
+      <motion.div
+        initial={false}
+        animate={{ opacity: isLeft ? 0 : 1 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-0"
+        style={{
+          background: [
+            'radial-gradient(ellipse 140% 55% at 70% 0%, rgba(22, 163, 74, 0.26) 0%, rgba(16, 124, 16, 0.11) 52%, transparent 85%)',
+            'radial-gradient(ellipse 105% 60% at 100% 48%, rgba(22, 163, 74, 0.22) 0%, transparent 75%)',
+          ].join(', '),
+        }}
+      />
+
+      {/* Bottom fade into the next black section */}
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" />
     </div>
   );
 }
@@ -280,7 +302,7 @@ export default function GiftCardHeroShowcase({ children }: { children?: React.Re
 
   return (
     <div className="relative min-h-screen w-full bg-transparent text-zinc-100 flex flex-col items-center justify-center">
-      <BackgroundGradient radial={currentData.colors.radial} />
+      <BackgroundGradient isLeft={isLeft} />
 
       <div className="relative z-10 w-full px-4 sm:px-6 pt-32 sm:pt-40 pb-24 sm:pb-36 lg:pb-48 flex flex-col items-center justify-center max-w-7xl mx-auto min-h-screen">
         {children && <div className="w-full mb-16 sm:mb-24 md:mb-32">{children}</div>}

@@ -7,9 +7,8 @@ import {
   ShieldCheck,
   ChevronRight,
   Globe,
-  Gift,
   Gamepad2,
-  Sparkles,
+  Layers,
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -20,7 +19,7 @@ import GiftCardVisual from './GiftCardVisual';
 // 1. CONFIGURATION & DATA TYPES
 // =========================================
 
-type ShowcaseId = 'gaming' | 'apps';
+type ShowcaseId = 'psn' | 'xbox';
 
 interface FeatureMetric {
   label: string;
@@ -46,18 +45,18 @@ interface ShowcaseItem {
 }
 
 const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
-  gaming: {
-    id: 'gaming',
+  psn: {
+    id: 'psn',
     title: 'PlayStation Store',
     description:
       'Recarga tu monedero PSN al instante. Compra estrenos de PS5 y PS4, monedas virtuales o activa tu suscripción a PlayStation Plus sin tarjeta de crédito.',
     card: getGiftCardById('playstation-store')!,
     amount: 50,
     colors: {
-      gradient: 'from-blue-600/80 to-indigo-950',
-      bar: 'left-0 bg-white/80',
-      ring: 'border-l-blue-400/40',
-      radial: 'radial-gradient(circle at 0% 50%, rgba(59, 130, 246, 0.14), transparent 55%)',
+      gradient: 'from-[#0070D1]/85 to-[#00205B]',
+      bar: 'left-0 bg-[#1d7ff2] shadow-[0_0_12px_rgba(29,127,242,0.6)]',
+      ring: 'border-l-[#1d7ff2]/55',
+      radial: 'radial-gradient(circle at 0% 50%, rgba(0, 112, 209, 0.2), transparent 55%)',
     },
     footerNote: 'Denominaciones de $10 a $100 USD',
     features: [
@@ -65,23 +64,23 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
       { label: 'Código PIN original', displayValue: '100% oficial', progress: 100, icon: ShieldCheck },
     ],
   },
-  apps: {
-    id: 'apps',
-    title: 'Apple Gift Card',
+  xbox: {
+    id: 'xbox',
+    title: 'Xbox Gift Card',
     description:
-      'Un solo código para todo el universo Apple: App Store, Apple Music, iCloud+, Apple TV+ y tus juegos favoritos en iPhone, iPad y Mac.',
-    card: getGiftCardById('apple')!,
+      'Saldo oficial para Microsoft Store: descarga juegos completos, complementos, monedas virtuales y activa Xbox Game Pass en Xbox Series X|S, Xbox One y PC.',
+    card: getGiftCardById('xbox')!,
     amount: 50,
     colors: {
-      gradient: 'from-fuchsia-600/70 to-violet-950',
-      bar: 'right-0 bg-white/80',
-      ring: 'border-r-fuchsia-400/40',
-      radial: 'radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.14), transparent 55%)',
+      gradient: 'from-[#107C10]/85 to-[#052B05]',
+      bar: 'right-0 bg-[#22c55e] shadow-[0_0_12px_rgba(34,197,94,0.55)]',
+      ring: 'border-r-[#22c55e]/55',
+      radial: 'radial-gradient(circle at 100% 50%, rgba(16, 124, 16, 0.22), transparent 55%)',
     },
-    footerNote: 'Disponible para ti o para regalar',
+    footerNote: 'Compatible con Xbox Series X|S, One y Windows',
     features: [
       { label: 'Región verificada', displayValue: 'EE. UU. (USD)', progress: 100, icon: Globe },
-      { label: 'Modo regalo digital', displayValue: 'Con dedicatoria', progress: 95, icon: Gift },
+      { label: 'Plataformas', displayValue: 'Consola y PC', progress: 96, icon: Layers },
     ],
   },
 };
@@ -164,7 +163,7 @@ function CardSpotlightVisual({ data, isLeft }: { data: ShowcaseItem; isLeft: boo
       <motion.div
         animate={{ scale: [1, 1.06, 1] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className={`absolute inset-4 rounded-full bg-gradient-to-br ${data.colors.gradient} blur-3xl opacity-35`}
+        className={`absolute inset-4 rounded-full bg-gradient-to-br ${data.colors.gradient} blur-3xl opacity-40`}
       />
 
       <div className="relative h-72 w-72 sm:h-96 sm:w-96 md:h-[450px] md:w-[450px] rounded-full border border-white/10 shadow-2xl flex items-center justify-center bg-black/30 backdrop-blur-sm p-6 sm:p-10">
@@ -229,12 +228,12 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
               </div>
               <span className="font-mono text-xs text-zinc-400">{feature.displayValue}</span>
             </div>
-            <div className="relative h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+            <div className="relative h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${feature.progress}%` }}
                 transition={{ duration: 1, delay: 0.3 + idx * 0.15 }}
-                className={`absolute top-0 bottom-0 ${data.colors.bar}`}
+                className={`absolute top-0 bottom-0 rounded-full ${data.colors.bar}`}
               />
             </div>
           </div>
@@ -255,7 +254,7 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
         variants={itemVariants}
         className={`mt-6 flex items-center gap-2.5 text-zinc-500 ${flexDirClass}`}
       >
-        {isLeft ? <Gamepad2 size={16} /> : <Sparkles size={16} />}
+        <Gamepad2 size={16} />
         <span className="text-sm font-medium">{data.footerNote}</span>
       </motion.div>
     </motion.div>
@@ -267,17 +266,17 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
 // =========================================
 
 export default function GiftCardHeroShowcase({ children }: { children?: React.ReactNode }) {
-  const [activeSide, setActiveSide] = useState<ShowcaseId>('gaming');
+  const [activeSide, setActiveSide] = useState<ShowcaseId>('psn');
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveSide((prev) => (prev === 'gaming' ? 'apps' : 'gaming'));
+      setActiveSide((prev) => (prev === 'psn' ? 'xbox' : 'psn'));
     }, 9000);
     return () => clearInterval(interval);
   }, []);
 
   const currentData = SHOWCASE_DATA[activeSide];
-  const isLeft = activeSide === 'gaming';
+  const isLeft = activeSide === 'psn';
 
   return (
     <div className="relative min-h-screen w-full bg-transparent text-zinc-100 flex flex-col items-center justify-center">

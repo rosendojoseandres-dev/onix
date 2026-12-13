@@ -84,22 +84,22 @@ const HOW_WE_WORK = [
   {
     step: '01',
     title: 'Eliges tarjeta y monto',
-    description: 'Selecciona la plataforma y la denominación en dólares, para ti o con dedicatoria de regalo.',
+    description: 'Selecciona las plataformas y denominaciones en dólares que deseas y agrégalas a tu bolsa.',
   },
   {
     step: '02',
-    title: 'Pagas en tu método favorito',
-    description: 'Pago Móvil, transferencia bancaria, Zelle o Binance Pay / USDT con total transparencia.',
+    title: 'Envías tu pedido por WhatsApp',
+    description: 'Con un clic se genera el mensaje con tus tarjetas y montos para atenderte sin formularios.',
   },
   {
     step: '03',
-    title: 'Verificamos al instante',
-    description: 'Confirmamos tu comprobante por WhatsApp en cuestión de minutos dentro del horario de atención.',
+    title: 'Realizas el pago',
+    description: 'Cancela con Pago Móvil, transferencia bancaria, Zelle o Binance Pay / USDT.',
   },
   {
     step: '04',
     title: 'Recibes y canjeas tu PIN',
-    description: 'El código llega a tu correo y WhatsApp (o al correo de quien recibe tu regalo) listo para usar.',
+    description: 'Te entregamos el código original de inmediato por WhatsApp o correo listo para usar.',
   },
 ];
 
@@ -183,7 +183,7 @@ export default function AcercaDePage() {
               {[
                 { icon: ShieldCheck, label: 'PINes verificados', sub: '100% originales' },
                 { icon: Clock, label: 'Cero esperas', sub: 'Sin envíos físicos' },
-                { icon: Gift, label: 'Modo regalo', sub: 'Dedicatoria por correo' },
+                { icon: Gift, label: 'Ideal para regalar', sub: 'Códigos listos para compartir' },
                 { icon: Wallet, label: 'Pago flexible', sub: 'Bs, COP, USD y USDT' },
               ].map((item) => (
                 <div

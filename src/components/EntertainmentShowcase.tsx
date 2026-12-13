@@ -8,7 +8,7 @@ import GiftCardVisual from './GiftCardVisual';
 
 const HIGHLIGHTS = [
   { icon: CreditCard, title: 'Sin tarjeta internacional', detail: 'Paga en moneda local' },
-  { icon: Gift, title: 'Opción para regalar', detail: 'Envío con dedicatoria' },
+  { icon: Gift, title: 'Ideal para regalar', detail: 'Compártelo al instante' },
   { icon: ShieldCheck, title: 'Códigos verificados', detail: 'Saldo 100% original' },
   { icon: Mail, title: 'Entrega digital', detail: 'Por correo y WhatsApp' },
 ];

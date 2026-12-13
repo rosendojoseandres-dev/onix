@@ -44,9 +44,9 @@ export default function AddToBagButton({
 
   const sizeClass =
     size === 'lg'
-      ? 'h-[60px] sm:h-14 px-6 rounded-2xl text-base sm:text-lg gap-2'
-      : 'h-10 px-4 rounded-full text-sm gap-1.5';
-  const iconSize = size === 'lg' ? 20 : 16;
+      ? 'h-[56px] sm:h-14 px-6 rounded-2xl text-base sm:text-lg gap-2'
+      : 'h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-sm gap-1.5';
+  const iconSize = size === 'lg' ? 20 : 15;
 
   return (
     <motion.button

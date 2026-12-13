@@ -2,7 +2,7 @@
 
 import { formatPrice, type GiftCard } from '@/data/giftCards';
 
-type VisualSize = 'xs' | 'sm' | 'md' | 'lg';
+type VisualSize = 'xs' | 'sm' | 'card' | 'md' | 'lg';
 
 interface GiftCardVisualProps {
   card: GiftCard;
@@ -35,6 +35,15 @@ const SIZE_STYLES: Record<
     label: 'text-[7px]',
     onix: 'text-[7px]',
     chip: 'w-5 h-4',
+  },
+  card: {
+    radius: 'rounded-xl sm:rounded-2xl',
+    pad: 'p-2.5 sm:p-5',
+    wordmark: 'text-xs sm:text-xl',
+    amount: 'text-sm sm:text-2xl',
+    label: 'text-[6.5px] sm:text-[9px]',
+    onix: 'text-[6.5px] sm:text-[9px]',
+    chip: 'w-4 h-3 sm:w-7 sm:h-5',
   },
   md: {
     radius: 'rounded-2xl',

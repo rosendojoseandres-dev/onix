@@ -173,7 +173,7 @@ function CatalogContent() {
       </section>
 
       {/* Filters and Grid */}
-      <section className="flex-1 px-4 pb-24 max-w-[95%] mx-auto w-full relative z-10">
+      <section className="flex-1 px-2.5 sm:px-4 pb-24 max-w-[95%] mx-auto w-full relative z-10">
         {/* Toolbar */}
         <div className="mb-8 z-20 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between bg-zinc-900/40 border border-white/[0.05] p-4 rounded-2xl backdrop-blur-md">
           <div className="relative w-full lg:max-w-xs">
@@ -249,7 +249,7 @@ function CatalogContent() {
         </p>
 
         {/* Grid */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
           <AnimatePresence mode="popLayout">
             {filteredCards.map((card) => (
               <motion.div

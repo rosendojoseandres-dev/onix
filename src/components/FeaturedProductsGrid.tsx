@@ -11,7 +11,7 @@ export default function FeaturedProductsGrid() {
 
   return (
     <section className="w-full py-20 bg-black relative z-10">
-      <div className="max-w-[95%] mx-auto px-4">
+      <div className="max-w-[95%] mx-auto px-2.5 sm:px-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -31,7 +31,7 @@ export default function FeaturedProductsGrid() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
           {featuredCards.map((card) => (
             <ProductCard key={card.id} card={card} />
           ))}

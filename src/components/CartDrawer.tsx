@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Gift, Mail } from 'lucide-react';
-import { useCart, MAX_QUANTITY } from '@/store/cart-context';
+import { X, Minus, Plus, Trash2, ShoppingBag, Gift, MessageCircle } from 'lucide-react';
+import { useCart, MAX_QUANTITY, type CartItem } from '@/store/cart-context';
 import { formatPrice, getCategoryLabel } from '@/data/giftCards';
-import type { CartItem } from '@/store/cart-context';
+import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import GiftCardVisual from './GiftCardVisual';
 
 // =========================================
@@ -73,7 +72,7 @@ function QuantityControl({
         key={quantity}
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="w-8 h-8 flex items-center justify-center text-sm font-semibold text-white"
+        className="w-8 h-8 flex items-center justify-center text-sm font-semibold text-white tabular-nums"
       >
         {quantity}
       </motion.span>
@@ -124,16 +123,7 @@ function CartItemRow({
           <p className="text-xs text-zinc-500 mt-0.5">
             {getCategoryLabel(item.card.category)} · {item.card.region}
           </p>
-          {item.recipient ? (
-            <p className="flex items-center gap-1 text-[11px] text-violet-300 mt-1 truncate">
-              <Gift size={11} className="shrink-0" /> Para {item.recipient.name}
-            </p>
-          ) : (
-            <p className="flex items-center gap-1 text-[11px] text-zinc-400 mt-1">
-              <Mail size={11} className="shrink-0" /> Entrega digital
-            </p>
-          )}
-          <span className="block text-sm font-bold text-white mt-1">
+          <span className="block text-sm font-bold text-white mt-1.5 tabular-nums">
             {formatPrice(item.unitPrice * item.quantity)}
           </span>
         </div>
@@ -165,7 +155,6 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
       transition={{ delay: 0.15, duration: 0.5 }}
       className="flex-1 flex flex-col items-center justify-center px-6 text-center"
     >
-      {/* Animated bag icon */}
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
@@ -174,7 +163,6 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         <div className="w-20 h-20 rounded-full bg-zinc-900/60 border border-white/[0.06] flex items-center justify-center">
           <ShoppingBag size={32} className="text-zinc-600" />
         </div>
-        {/* Subtle glow */}
         <div className="absolute inset-0 rounded-full bg-white/5 blur-xl" />
       </motion.div>
 
@@ -209,9 +197,7 @@ interface CartDrawerProps {
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const { items, totalItems, totalPrice, updateQuantity, removeItem, clearCart } = useCart();
-  const router = useRouter();
 
-  // Close on Escape
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) onClose();
@@ -220,7 +206,6 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
-  // Prevent body scroll when open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -231,6 +216,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       document.body.style.overflow = '';
     };
   }, [isOpen]);
+
+  const whatsappUrl = buildWhatsAppOrderUrl(items, totalPrice);
 
   return (
     <AnimatePresence>
@@ -308,47 +295,43 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </div>
             )}
 
-            {/* Footer with total and CTA */}
+            {/* Footer with total and WhatsApp CTA */}
             {items.length > 0 && (
               <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-5 space-y-4">
-                {/* Price summary */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-500">Subtotal</span>
-                    <span className="text-zinc-300 font-medium">{formatPrice(totalPrice)}</span>
-                  </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-zinc-500">Entrega digital</span>
                     <span className="text-zinc-300 text-xs font-medium">Gratis · Inmediata</span>
                   </div>
                   <div className="h-px bg-white/[0.06] my-1" />
                   <div className="flex items-center justify-between">
-                    <span className="text-base font-semibold text-[#f4f4f4]">Total</span>
+                    <span className="text-base font-semibold text-[#f4f4f4]">Total a pagar</span>
                     <motion.span
                       key={totalPrice}
                       initial={{ scale: 0.9, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="text-xl font-bold text-white"
+                      className="text-xl font-bold text-white tabular-nums"
                     >
                       {formatPrice(totalPrice)}
                     </motion.span>
                   </div>
                 </div>
 
-                {/* CTA Button */}
-                <motion.button
+                {/* Direct WhatsApp Order Button */}
+                <motion.a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => { onClose(); router.push('/checkout'); }}
-                  className="w-full py-4 rounded-xl bg-white text-black font-semibold text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-white/10 transition-shadow"
+                  className="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-base flex items-center justify-center gap-2.5 shadow-lg hover:shadow-xl hover:shadow-[#25D366]/15 transition-all"
                 >
-                  Continuar compra
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </motion.button>
+                  <MessageCircle size={19} className="fill-black/10" />
+                  Pedir por WhatsApp
+                </motion.a>
 
-                {/* Security note */}
-                <p className="text-[10px] text-zinc-600 text-center">
-                  Pago seguro • Códigos originales • Entrega por correo y WhatsApp
+                <p className="text-[11px] text-zinc-500 text-center leading-relaxed">
+                  Se enviará tu pedido con las tarjetas y montos seleccionados para atenderte y finalizar el pago en WhatsApp.
                 </p>
               </div>
             )}

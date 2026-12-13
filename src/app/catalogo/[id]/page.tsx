@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useParams, notFound, useRouter } from 'next/navigation';
+import { useParams, notFound } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Minus,
@@ -11,9 +11,7 @@ import {
   XCircle,
   Clock,
   ShieldCheck,
-  Mail,
-  Gift,
-  User,
+  MessageCircle,
   ChevronDown,
   Globe,
   ArrowRight,
@@ -25,7 +23,8 @@ import ScrollBackground from '@/components/ScrollBackground';
 import GiftCardVisual from '@/components/GiftCardVisual';
 import ProductCard from '@/components/ProductCard';
 import AddToBagButton from '@/components/AddToBagButton';
-import { useCart, MAX_QUANTITY, type GiftRecipient } from '@/store/cart-context';
+import { useCart, MAX_QUANTITY } from '@/store/cart-context';
+import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import {
   GIFT_CARDS,
   getGiftCardById,
@@ -34,14 +33,15 @@ import {
   formatPrice,
 } from '@/data/giftCards';
 
-type DeliveryMode = 'self' | 'gift';
-
-const MESSAGE_LIMIT = 150;
-
-const inputClass =
-  'w-full bg-black/40 border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/25 focus:bg-black/50 transition-all duration-200';
-
-function InfoAccordion({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+function InfoAccordion({
+  title,
+  children,
+  defaultOpen = false,
+}: {
+  title: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className="border-b border-white/[0.06]">
@@ -75,42 +75,29 @@ export default function GiftCardDetailPage() {
   const params = useParams<{ id: string }>();
   const card = getGiftCardById(params?.id ?? '');
   const { addItem } = useCart();
-  const router = useRouter();
 
   const [amount, setAmount] = useState<number>(() =>
     card ? card.denominations[Math.min(1, card.denominations.length - 1)] : 0
   );
   const [quantity, setQuantity] = useState(1);
-  const [mode, setMode] = useState<DeliveryMode>('self');
-  const [recipient, setRecipient] = useState<GiftRecipient>({ name: '', email: '', message: '' });
 
   if (!card) {
     notFound();
   }
 
-  const isGiftValid = recipient.name.trim().length > 1 && /\S+@\S+\.\S+/.test(recipient.email);
-  const canAdd = card.inStock && (mode === 'self' || isGiftValid);
   const unitPrice = getUnitPrice(amount);
+  const totalPrice = unitPrice * quantity;
   const related = GIFT_CARDS.filter((g) => g.category === card.category && g.id !== card.id).slice(0, 4);
 
   const handleAdd = () => {
-    if (!canAdd) return;
-    addItem({
-      card,
-      amount,
-      quantity,
-      recipient:
-        mode === 'gift'
-          ? { name: recipient.name.trim(), email: recipient.email.trim(), message: recipient.message?.trim() || undefined }
-          : undefined,
-    });
+    if (!card.inStock) return;
+    addItem({ card, amount, quantity });
   };
 
-  const handleBuyNow = () => {
-    if (!canAdd) return;
-    handleAdd();
-    router.push('/checkout');
-  };
+  const directWhatsAppUrl = buildWhatsAppOrderUrl(
+    [{ card, amount, unitPrice, quantity }],
+    totalPrice
+  );
 
   return (
     <>
@@ -134,12 +121,10 @@ export default function GiftCardDetailPage() {
               className="lg:sticky lg:top-28 self-start"
             >
               <div className="relative rounded-3xl bg-zinc-900/40 border border-white/10 p-6 sm:p-12 overflow-hidden">
-                {/* Brand glow */}
                 <div
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 rounded-full blur-[100px] opacity-30 pointer-events-none"
                   style={{ background: card.theme.accent }}
                 />
-                {/* Rotating ring */}
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
@@ -159,7 +144,7 @@ export default function GiftCardDetailPage() {
                 {[
                   { icon: Clock, label: 'Entrega inmediata' },
                   { icon: ShieldCheck, label: 'Código original' },
-                  { icon: Mail, label: 'Correo y WhatsApp' },
+                  { icon: MessageCircle, label: 'Atención en WhatsApp' },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -227,104 +212,17 @@ export default function GiftCardDetailPage() {
                 </div>
               </div>
 
-              {/* Delivery mode */}
-              <div className="mb-8">
-                <h3 className="text-sm font-medium text-zinc-400 mb-3">¿Para quién es?</h3>
-                <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-zinc-900 border border-white/10">
-                  {[
-                    { value: 'self' as const, label: 'Para mí', icon: User },
-                    { value: 'gift' as const, label: 'Para regalar', icon: Gift },
-                  ].map((opt) => (
-                    <button
-                      key={opt.value}
-                      onClick={() => setMode(opt.value)}
-                      className={`relative flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                        mode === opt.value ? 'text-black' : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {mode === opt.value && (
-                        <motion.span
-                          layoutId="delivery-mode"
-                          className="absolute inset-0 rounded-xl bg-white"
-                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        />
-                      )}
-                      <opt.icon size={16} className="relative" />
-                      <span className="relative">{opt.label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <AnimatePresence initial={false} mode="wait">
-                  {mode === 'self' ? (
-                    <motion.p
-                      key="self"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      className="text-xs text-zinc-500 mt-3"
-                    >
-                      Recibirás el código en el correo y WhatsApp que indiques al pagar.
-                    </motion.p>
-                  ) : (
-                    <motion.div
-                      key="gift"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="space-y-3 pt-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <input
-                            type="text"
-                            placeholder="Nombre de quien recibe *"
-                            value={recipient.name}
-                            onChange={(e) => setRecipient((r) => ({ ...r, name: e.target.value }))}
-                            className={inputClass}
-                          />
-                          <input
-                            type="email"
-                            placeholder="Correo de quien recibe *"
-                            value={recipient.email}
-                            onChange={(e) => setRecipient((r) => ({ ...r, email: e.target.value }))}
-                            className={inputClass}
-                          />
-                        </div>
-                        <div className="relative">
-                          <textarea
-                            rows={3}
-                            maxLength={MESSAGE_LIMIT}
-                            placeholder="Mensaje personalizado (opcional)"
-                            value={recipient.message}
-                            onChange={(e) => setRecipient((r) => ({ ...r, message: e.target.value }))}
-                            className={`${inputClass} resize-none`}
-                          />
-                          <span className="absolute bottom-3 right-3 text-[10px] text-zinc-600 tabular-nums">
-                            {recipient.message?.length ?? 0}/{MESSAGE_LIMIT}
-                          </span>
-                        </div>
-                        <p className="text-xs text-zinc-500">
-                          Enviaremos la tarjeta con tu mensaje directamente a su correo.
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
               {/* Total */}
               <div className="flex items-end justify-between mb-4">
                 <div>
                   <p className="text-xs text-zinc-500 mb-1">Total a pagar</p>
                   <motion.p
-                    key={unitPrice * quantity}
+                    key={totalPrice}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="text-3xl font-bold text-white tabular-nums"
                   >
-                    {formatPrice(unitPrice * quantity)}
+                    {formatPrice(totalPrice)}
                   </motion.p>
                 </div>
                 <p className="text-xs text-zinc-500 text-right">
@@ -334,7 +232,7 @@ export default function GiftCardDetailPage() {
 
               {/* Actions */}
               <div className="flex flex-row gap-3 sm:gap-4">
-                <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-2xl px-2 w-[110px] sm:w-36 h-[60px] sm:h-14 shrink-0">
+                <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-2xl px-2 w-[110px] sm:w-36 h-[56px] sm:h-14 shrink-0">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1 || !card.inStock}
@@ -358,25 +256,21 @@ export default function GiftCardDetailPage() {
                   size="lg"
                   className="flex-1"
                   label="Agregar a la bolsa"
-                  disabledLabel={card.inStock ? 'Agregar a la bolsa' : 'Agotado'}
-                  disabled={!canAdd}
+                  disabled={!card.inStock}
                   onAdd={handleAdd}
                 />
               </div>
 
-              <button
-                onClick={handleBuyNow}
-                disabled={!canAdd}
-                className="mt-3 w-full h-12 rounded-2xl border border-white/15 text-white font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.06] transition-colors disabled:opacity-40 disabled:cursor-not-allowed group"
-              >
-                Comprar ahora
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              {mode === 'gift' && !isGiftValid && card.inStock && (
-                <p className="text-xs text-amber-400/80 mt-3">
-                  Completa el nombre y correo de quien recibe para continuar.
-                </p>
+              {card.inStock && (
+                <a
+                  href={directWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 w-full h-12 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
+                >
+                  <MessageCircle size={18} />
+                  Pedir directo por WhatsApp
+                </a>
               )}
 
               {/* Info */}
@@ -393,9 +287,8 @@ export default function GiftCardDetailPage() {
                     ))}
                   </ol>
                 </InfoAccordion>
-                <InfoAccordion title="Entrega digital">
-                  Una vez verificado tu pago, enviamos el código por correo electrónico y WhatsApp. La mayoría de los
-                  pedidos se entregan en minutos dentro de nuestro horario de atención. No hay envío físico.
+                <InfoAccordion title="Cómo comprar">
+                  Elige el monto que deseas y pulsa «Pedir directo por WhatsApp» (o agrega varias tarjetas a tu bolsa y envíalas juntas). Se abrirá un chat con el resumen de tu pedido para atenderte de inmediato, procesar el pago y entregarte tu código PIN digital.
                 </InfoAccordion>
                 <InfoAccordion title="Condiciones">
                   Esta tarjeta solo puede canjearse en cuentas de la región <strong className="text-zinc-200">{card.region}</strong>.
@@ -409,8 +302,8 @@ export default function GiftCardDetailPage() {
 
         {/* Related */}
         {related.length > 0 && (
-          <section className="px-4 sm:px-6 md:px-12 pb-24 max-w-7xl mx-auto w-full relative z-10">
-            <div className="flex items-end justify-between mb-8">
+          <section className="px-2.5 sm:px-6 md:px-12 pb-24 max-w-7xl mx-auto w-full relative z-10">
+            <div className="flex items-end justify-between mb-8 px-1.5 sm:px-0">
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 Más en {getCategoryLabel(card.category)}
               </h2>
@@ -421,7 +314,7 @@ export default function GiftCardDetailPage() {
                 Ver todas <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {related.map((g) => (
                 <ProductCard key={g.id} card={g} />
               ))}

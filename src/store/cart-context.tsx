@@ -7,14 +7,8 @@ import { getUnitPrice, type GiftCard } from '@/data/giftCards';
 // TYPES
 // =========================================
 
-export interface GiftRecipient {
-  name: string;
-  email: string;
-  message?: string;
-}
-
 export interface CartItem {
-  /** Unique line id: card + amount (+ recipient when it's a gift) */
+  /** Unique line id: card + denomination amount */
   lineId: string;
   card: GiftCard;
   /** Face value of the gift card in USD */
@@ -22,14 +16,12 @@ export interface CartItem {
   /** Price the customer pays per unit */
   unitPrice: number;
   quantity: number;
-  recipient?: GiftRecipient;
 }
 
 export interface AddItemInput {
   card: GiftCard;
   amount: number;
   quantity?: number;
-  recipient?: GiftRecipient;
 }
 
 interface CartState {
@@ -57,13 +49,11 @@ interface CartContextValue {
 // HELPERS
 // =========================================
 
-export function buildLineId(cardId: string, amount: number, recipient?: GiftRecipient): string {
-  const base = `${cardId}-${amount}`;
-  return recipient?.email ? `${base}-gift-${recipient.email.toLowerCase().trim()}` : base;
+export function buildLineId(cardId: string, amount: number): string {
+  return `${cardId}-${amount}`;
 }
 
-// Max units per line — digital codes are delivered individually
-const MAX_QUANTITY = 10;
+export const MAX_QUANTITY = 10;
 
 // =========================================
 // REDUCER
@@ -72,9 +62,9 @@ const MAX_QUANTITY = 10;
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD_ITEM': {
-      const { card, amount, recipient } = action.input;
+      const { card, amount } = action.input;
       const quantity = action.input.quantity ?? 1;
-      const lineId = buildLineId(card.id, amount, recipient);
+      const lineId = buildLineId(card.id, amount);
       const existingIndex = state.items.findIndex((item) => item.lineId === lineId);
 
       if (existingIndex >= 0) {
@@ -83,7 +73,6 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         updated[existingIndex] = {
           ...current,
           quantity: Math.min(MAX_QUANTITY, current.quantity + quantity),
-          recipient: recipient ?? current.recipient,
         };
         return { ...state, items: updated };
       }
@@ -98,7 +87,6 @@ function cartReducer(state: CartState, action: CartAction): CartState {
             amount,
             unitPrice: getUnitPrice(amount),
             quantity: Math.min(MAX_QUANTITY, quantity),
-            recipient,
           },
         ],
       };
@@ -183,5 +171,3 @@ export function useCart(): CartContextValue {
   }
   return context;
 }
-
-export { MAX_QUANTITY };

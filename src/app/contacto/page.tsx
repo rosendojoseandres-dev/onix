@@ -2,133 +2,161 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Mail, Phone, MessageSquare, Send, CheckCircle, Clock, Globe, ChevronDown } from 'lucide-react';
+import {
+  Mail,
+  MessageCircle,
+  Clock,
+  ArrowUpRight,
+  ChevronDown,
+  Send,
+  CheckCircle2,
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollBackground from '@/components/ScrollBackground';
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
-// =========================================
-// TYPES
-// =========================================
+const TOPICS = [
+  'Compra y métodos de pago',
+  'Región de mi cuenta',
+  'Ayuda para canjear un código',
+  'Otra consulta',
+];
 
-type InquiryType = 'compra' | 'entrega' | 'canje' | 'otro';
+const CHANNELS = [
+  {
+    title: 'WhatsApp principal',
+    value: '+57 300 123 4567',
+    detail: 'Pedidos, tasas del día y entrega inmediata de códigos.',
+    href: 'https://wa.me/573001234567?text=Hola%20ONIX%2C%20tengo%20una%20consulta%20sobre%20sus%20tarjetas%20de%20regalo',
+    icon: MessageCircle,
+    external: true,
+  },
+  {
+    title: 'WhatsApp Venezuela',
+    value: '+58 412 123 4567',
+    detail: 'Atención directa para Pago Móvil, transferencias, Zelle y USDT.',
+    href: 'https://wa.me/584121234567?text=Hola%20ONIX%2C%20tengo%20una%20consulta%20sobre%20sus%20tarjetas%20de%20regalo',
+    icon: MessageCircle,
+    external: true,
+  },
+  {
+    title: 'Correo electrónico',
+    value: 'contacto@onixtienda.com',
+    detail: 'Lunes a sábado · 8:00 a. m. – 8:00 p. m. (COT / VET)',
+    href: 'mailto:contacto@onixtienda.com',
+    icon: Mail,
+    external: false,
+  },
+];
 
-interface FormState {
-  name: string;
-  email: string;
-  whatsapp: string;
-  inquiryType: InquiryType | '';
-  message: string;
+const FAQS = [
+  {
+    question: '¿Cuánto tarda en llegar mi tarjeta de regalo?',
+    answer:
+      'Una vez confirmado tu pago por WhatsApp, enviamos tu código PIN digital en pocos minutos dentro de nuestro horario de atención.',
+  },
+  {
+    question: '¿Qué métodos de pago aceptan?',
+    answer:
+      'Aceptamos Pago Móvil, transferencia bancaria en Venezuela y Colombia, Zelle y Binance Pay / USDT.',
+  },
+  {
+    question: '¿Cómo funciona la compra sin checkout?',
+    answer:
+      'Eliges tus tarjetas y denominaciones en la web, las agregas a tu bolsa y pulsas «Pedir por WhatsApp». Se abre un chat con el resumen exacto de tu pedido para atenderte al instante sin llenar formularios.',
+  },
+  {
+    question: '¿Cómo sé qué región elegir para mi cuenta?',
+    answer:
+      'Cada tarjeta indica su región (por ejemplo, Estados Unidos o Global). Si no estás seguro de la región configurada en tu cuenta, escríbenos antes de pagar y te ayudamos a verificarla en segundos.',
+  },
+  {
+    question: '¿Puedo comprar una tarjeta para regalarla a otra persona?',
+    answer:
+      'Sí. Recibirás el código PIN original listo para compartirlo con quien quieras en cualquier parte del mundo.',
+  },
+];
+
+const inputClass =
+  'w-full bg-white/[0.025] border border-white/[0.08] rounded-2xl px-4 py-3.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/25 focus:bg-white/[0.04] transition-all duration-200';
+
+function FaqItem({
+  question,
+  answer,
+  isOpen,
+  onToggle,
+}: {
+  question: string;
+  answer: string;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="border-b border-white/[0.06] last:border-b-0">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="w-full py-5 flex items-center justify-between gap-4 text-left"
+      >
+        <span className="text-sm sm:text-base font-medium text-[#f4f4f4]">{question}</span>
+        <ChevronDown
+          size={17}
+          className={`text-zinc-500 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-white' : ''}`}
+        />
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="pb-5 text-sm text-zinc-400 leading-relaxed">{answer}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
-// =========================================
-// DATA
-// =========================================
-
-const INQUIRY_TYPES: { value: InquiryType; label: string }[] = [
-  { value: 'compra', label: 'Información sobre tarjetas y pagos' },
-  { value: 'entrega', label: 'Entrega de código digital' },
-  { value: 'canje', label: 'Ayuda para canjear una tarjeta' },
-  { value: 'otro', label: 'Otra consulta' },
-];
-
-const CONTACT_ITEMS = [
-  {
-    icon: Phone,
-    label: 'WhatsApp Colombia',
-    value: '+57 300 123 4567',
-    href: 'https://wa.me/573001234567',
-  },
-  {
-    icon: Phone,
-    label: 'WhatsApp Venezuela',
-    value: '+58 412 123 4567',
-    href: 'https://wa.me/584121234567',
-  },
-  {
-    icon: Mail,
-    label: 'Correo electrónico',
-    value: 'contacto@onixtienda.com',
-    href: 'mailto:contacto@onixtienda.com',
-  },
-  {
-    icon: Globe,
-    label: 'Horario de atención',
-    value: 'Lun – Sáb · 8am – 8pm (COT/VET)',
-    href: null,
-  },
-];
-
-const OFFICES = [
-  {
-    country: 'Venezuela',
-    city: 'Pagos en Bs y USD',
-    detail: 'Pago Móvil, transferencia, Zelle y USDT · Entrega digital inmediata',
-    icon: MapPin,
-  },
-  {
-    country: 'Colombia',
-    city: 'Pagos en COP y USD',
-    detail: 'Transferencia bancaria, Zelle y USDT · Entrega digital inmediata',
-    icon: MapPin,
-  },
-];
-
-// =========================================
-// ANIMATION VARIANTS
-// =========================================
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-  },
-};
-
-// =========================================
-// MAIN COMPONENT
-// =========================================
-
 export default function ContactPage() {
-  const [form, setForm] = useState<FormState>({
-    name: '',
-    email: '',
-    whatsapp: '',
-    inquiryType: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [topic, setTopic] = useState(TOPICS[0]);
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+  const [message, setMessage] = useState('');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [sentInline, setSentInline] = useState(false);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const canSend = name.trim().length > 0 && message.trim().length > 0;
+
+  const buildCustomWhatsAppUrl = () => {
+    const lines = [
+      `Hola ONIX, soy ${name.trim()}.`,
+      `Motivo: ${topic}`,
+      contact.trim() ? `Contacto: ${contact.trim()}` : null,
+      '',
+      message.trim(),
+    ].filter((line): line is string => line !== null);
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
-  const isValid =
-    form.name.trim().length > 0 &&
-    form.email.trim().length > 0 &&
-    form.inquiryType !== '' &&
-    form.message.trim().length > 0;
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleInlineSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isValid) return;
-    setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 1400));
-    setIsSubmitting(false);
-    setSubmitted(true);
+    if (!canSend) return;
+    setSentInline(true);
+  };
+
+  const resetForm = () => {
+    setSentInline(false);
+    setName('');
+    setContact('');
+    setMessage('');
+    setTopic(TOPICS[0]);
   };
 
   return (
@@ -137,324 +165,270 @@ export default function ContactPage() {
       <main className="min-h-screen flex flex-col relative overflow-x-hidden">
         <Navbar />
 
-        {/* ── Hero ── */}
-        <section className="relative pt-32 pb-12 sm:pt-40 sm:pb-16 px-4">
-          <div className="max-w-[95%] mx-auto text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+        {/* Hero */}
+        <section className="relative pt-32 pb-12 sm:pt-44 sm:pb-16 px-4">
+          <div className="max-w-[95%] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#f4f4f4] mb-5"
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-3xl"
             >
-              Contáctanos
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto"
-            >
-              Resuelve tus dudas sobre regiones, métodos de pago o cómo canjear tus tarjetas de regalo digitales.
-              Respondemos en minutos por WhatsApp.
-            </motion.p>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-[#f4f4f4] leading-[1.04] mb-6">
+                Atención directa,
+                <br />
+                <span className="text-zinc-500">en tiempo real.</span>
+              </h1>
+              <p className="text-zinc-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl">
+                Resolvemos tus dudas sobre regiones, métodos de pago o canje de tarjetas en minutos. Elige un canal directo o envíanos tu consulta.
+              </p>
+            </motion.div>
           </div>
         </section>
 
-        {/* ── Main Grid ── */}
-        <section className="flex-1 px-4 pb-24 max-w-[95%] mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8 lg:gap-12">
+        {/* Direct Channel Cards */}
+        <section className="px-4 pb-6 max-w-[95%] mx-auto w-full">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {CHANNELS.map((channel, i) => (
+              <motion.a
+                key={channel.title}
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noopener noreferrer' : undefined}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                whileHover={{ y: -3 }}
+                className="group relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] hover:border-white/20 p-6 sm:p-8 backdrop-blur-2xl transition-colors flex flex-col justify-between"
+              >
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:bg-white group-hover:text-black text-zinc-200 transition-colors">
+                    <channel.icon size={19} />
+                  </div>
+                  <ArrowUpRight
+                    size={18}
+                    className="text-zinc-600 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  />
+                </div>
 
-            {/* ── LEFT: Form ── */}
-            <div className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-6 sm:p-8 backdrop-blur-sm">
-              <AnimatePresence mode="wait">
-                {submitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex flex-col items-center justify-center text-center py-16 gap-6"
-                  >
+                <div>
+                  <h2 className="text-base font-medium text-zinc-400 mb-1">{channel.title}</h2>
+                  <p className="text-lg sm:text-xl font-semibold text-[#f4f4f4] mb-2">{channel.value}</p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">{channel.detail}</p>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </section>
+
+        {/* Main Split Container: Message Composer + FAQ */}
+        <section className="flex-1 px-4 pt-2 pb-28 max-w-[95%] mx-auto w-full">
+          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 lg:p-14 overflow-hidden backdrop-blur-2xl">
+            <div
+              className="absolute -top-40 left-1/3 w-[32rem] h-[32rem] rounded-full blur-[150px] opacity-15 pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%)' }}
+            />
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+              {/* Left: Modern Message Composer (7 cols) */}
+              <div className="lg:col-span-7">
+                <AnimatePresence mode="wait">
+                  {sentInline ? (
                     <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
-                      className="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"
+                      key="sent"
+                      initial={{ opacity: 0, scale: 0.97 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full min-h-[360px] flex flex-col items-start justify-center py-8"
                     >
-                      <CheckCircle size={40} className="text-emerald-400" />
-                    </motion.div>
-                    <div>
-                      <h2 className="text-2xl font-semibold text-[#f4f4f4] mb-2">
-                        ¡Mensaje enviado!
+                      <div className="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center mb-6">
+                        <CheckCircle2 size={26} className="text-white" />
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] mb-2">
+                        Consulta registrada
                       </h2>
-                      <p className="text-zinc-400 text-sm max-w-xs mx-auto">
-                        Recibimos tu consulta. Nos pondremos en contacto contigo en las próximas 24 horas.
+                      <p className="text-zinc-400 text-sm sm:text-base max-w-md leading-relaxed mb-8">
+                        Recibimos tu mensaje. Si deseas atención inmediata en este momento, también puedes enviarlo directamente a nuestro chat de WhatsApp.
                       </p>
-                    </div>
-                    <button
-                      onClick={() => { setSubmitted(false); setForm({ name: '', email: '', whatsapp: '', inquiryType: '', message: '' }); }}
-                      className="mt-2 px-6 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.1] transition-all"
+                      <div className="flex flex-wrap gap-3">
+                        <a
+                          href={buildCustomWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors"
+                        >
+                          <MessageCircle size={16} />
+                          Abrir en WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={resetForm}
+                          className="px-6 py-3 rounded-full bg-white/[0.05] border border-white/10 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.09] transition-colors"
+                        >
+                          Escribir otro mensaje
+                        </button>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="form"
+                      onSubmit={handleInlineSubmit}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="space-y-6"
                     >
-                      Enviar otro mensaje
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit={{ opacity: 0, y: -20, transition: { duration: 0.3 } }}
-                    className="space-y-5"
-                  >
-                    <motion.div variants={itemVariants}>
-                      <h2 className="text-xl font-semibold text-[#f4f4f4] mb-1">Envíanos un mensaje</h2>
-                      <p className="text-zinc-500 text-sm">Todos los campos marcados con * son obligatorios</p>
-                    </motion.div>
+                      <div>
+                        <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] tracking-tight mb-2">
+                          Envíanos tu consulta
+                        </h2>
+                        <p className="text-sm text-zinc-500">
+                          Selecciona el motivo y continúa por WhatsApp para respuesta inmediata o déjanos tu mensaje.
+                        </p>
+                      </div>
 
-                    {/* Name + Email */}
-                    <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <FormField label="Nombre completo *" htmlFor="name">
-                        <input
-                          id="name"
-                          name="name"
-                          type="text"
-                          placeholder="Ej. Carlos Rodríguez"
-                          value={form.name}
-                          onChange={handleChange}
-                          required
-                          className={inputClass}
-                        />
-                      </FormField>
-                      <FormField label="Correo electrónico *" htmlFor="email">
-                        <input
-                          id="email"
-                          name="email"
-                          type="email"
-                          placeholder="correo@ejemplo.com"
-                          value={form.email}
-                          onChange={handleChange}
-                          required
-                          className={inputClass}
-                        />
-                      </FormField>
-                    </motion.div>
-
-                    {/* WhatsApp + Inquiry type */}
-                    <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <FormField label="WhatsApp (opcional)" htmlFor="whatsapp">
-                        <input
-                          id="whatsapp"
-                          name="whatsapp"
-                          type="tel"
-                          placeholder="+57 300 000 0000"
-                          value={form.whatsapp}
-                          onChange={handleChange}
-                          className={inputClass}
-                        />
-                      </FormField>
-                      <FormField label="Tipo de consulta *" htmlFor="inquiryType">
-                        <div className="relative">
-                          <select
-                            id="inquiryType"
-                            name="inquiryType"
-                            value={form.inquiryType}
-                            onChange={handleChange}
-                            required
-                            className={`${inputClass} appearance-none pr-10`}
-                          >
-                            <option value="" disabled>Selecciona...</option>
-                            {INQUIRY_TYPES.map((t) => (
-                              <option key={t.value} value={t.value} className="bg-zinc-900 text-white">
-                                {t.label}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
+                      {/* Topic Pills */}
+                      <div>
+                        <label className="text-xs font-medium text-zinc-400 block mb-2.5">
+                          ¿Sobre qué necesitas ayuda?
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {TOPICS.map((item) => {
+                            const active = topic === item;
+                            return (
+                              <button
+                                key={item}
+                                type="button"
+                                onClick={() => setTopic(item)}
+                                className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all ${
+                                  active
+                                    ? 'bg-white text-black border-white'
+                                    : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white hover:border-white/20'
+                                }`}
+                              >
+                                {item}
+                              </button>
+                            );
+                          })}
                         </div>
-                      </FormField>
-                    </motion.div>
+                      </div>
 
-                    {/* Message */}
-                    <motion.div variants={itemVariants}>
-                      <FormField label="Mensaje *" htmlFor="message">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label htmlFor="name" className="text-xs font-medium text-zinc-400 block">
+                            Tu nombre *
+                          </label>
+                          <input
+                            id="name"
+                            type="text"
+                            required
+                            placeholder="Ej. Andrés"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            className={inputClass}
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="contact" className="text-xs font-medium text-zinc-400 block">
+                            Correo o WhatsApp (opcional)
+                          </label>
+                          <input
+                            id="contact"
+                            type="text"
+                            placeholder="correo@ejemplo.com o +58..."
+                            value={contact}
+                            onChange={(e) => setContact(e.target.value)}
+                            className={inputClass}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="message" className="text-xs font-medium text-zinc-400 block">
+                          Mensaje *
+                        </label>
                         <textarea
                           id="message"
-                          name="message"
-                          placeholder="Escribe tu consulta aquí con todos los detalles..."
-                          value={form.message}
-                          onChange={handleChange}
                           required
-                          rows={5}
+                          rows={4}
+                          placeholder="Cuéntanos qué tarjeta buscas o en qué podemos ayudarte..."
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
                           className={`${inputClass} resize-none`}
                         />
-                      </FormField>
-                    </motion.div>
+                      </div>
 
-                    {/* Submit */}
-                    <motion.div variants={itemVariants}>
-                      <motion.button
-                        type="submit"
-                        disabled={!isValid || isSubmitting}
-                        whileHover={isValid && !isSubmitting ? { scale: 1.02 } : {}}
-                        whileTap={isValid && !isSubmitting ? { scale: 0.98 } : {}}
-                        className={`w-full py-4 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all duration-300 ${
-                          isValid && !isSubmitting
-                            ? 'bg-white text-black hover:bg-zinc-100 shadow-lg'
-                            : 'bg-white/10 text-zinc-500 cursor-not-allowed'
-                        }`}
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <motion.div
-                              animate={{ rotate: 360 }}
-                              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                              className="w-5 h-5 border-2 border-zinc-400 border-t-transparent rounded-full"
-                            />
-                            Enviando...
-                          </>
-                        ) : (
-                          <>
-                            <Send size={18} />
-                            Enviar mensaje
-                          </>
-                        )}
-                      </motion.button>
-                    </motion.div>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <a
+                          href={canSend ? buildCustomWhatsAppUrl() : undefined}
+                          target={canSend ? '_blank' : undefined}
+                          rel={canSend ? 'noopener noreferrer' : undefined}
+                          aria-disabled={!canSend}
+                          onClick={(e) => {
+                            if (!canSend) e.preventDefault();
+                          }}
+                          className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-all ${
+                            canSend
+                              ? 'bg-white text-black hover:bg-zinc-200 shadow-lg cursor-pointer'
+                              : 'bg-white/10 text-zinc-500 cursor-not-allowed'
+                          }`}
+                        >
+                          <MessageCircle size={17} />
+                          Continuar en WhatsApp
+                        </a>
+
+                        <button
+                          type="submit"
+                          disabled={!canSend}
+                          className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border transition-all ${
+                            canSend
+                              ? 'bg-white/[0.04] border-white/15 text-zinc-200 hover:bg-white/[0.09] hover:text-white'
+                              : 'bg-transparent border-white/[0.06] text-zinc-600 cursor-not-allowed'
+                          }`}
+                        >
+                          <Send size={15} />
+                          Dejar mensaje aquí
+                        </button>
+                      </div>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Right: Frequently Asked Questions (5 cols) */}
+              <div className="lg:col-span-5 lg:border-l lg:border-white/[0.06] lg:pl-12 flex flex-col justify-between">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] tracking-tight mb-2">
+                    Preguntas frecuentes
+                  </h2>
+                  <p className="text-sm text-zinc-500 mb-6">
+                    Respuestas rápidas a las dudas más comunes antes de pedir.
+                  </p>
+
+                  <div>
+                    {FAQS.map((faq, idx) => (
+                      <FaqItem
+                        key={faq.question}
+                        question={faq.question}
+                        answer={faq.answer}
+                        isOpen={openFaq === idx}
+                        onToggle={() => setOpenFaq((prev) => (prev === idx ? null : idx))}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-white/[0.06] flex items-center gap-2.5 text-xs text-zinc-500">
+                  <Clock size={15} className="text-zinc-400 shrink-0" />
+                  <span>Horario de atención en vivo: lunes a sábado de 8:00 a. m. a 8:00 p. m.</span>
+                </div>
+              </div>
             </div>
-
-            {/* ── RIGHT: Info ── */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              className="space-y-5"
-            >
-              {/* Contact Methods */}
-              <motion.div
-                variants={itemVariants}
-                className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-6 backdrop-blur-sm"
-              >
-                <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-5">
-                  Canales de contacto
-                </h3>
-                <div className="space-y-4">
-                  {CONTACT_ITEMS.map((item) => (
-                    <div key={item.label} className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0 mt-0.5">
-                        <item.icon size={16} className="text-zinc-400" />
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-600 mb-0.5">
-                          {item.label}
-                        </p>
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            target={item.href.startsWith('http') ? '_blank' : undefined}
-                            rel="noopener noreferrer"
-                            className="text-sm text-zinc-300 hover:text-white transition-colors"
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <p className="text-sm text-zinc-300 flex items-center gap-1.5">
-                            <Clock size={12} className="text-zinc-600" />
-                            {item.value}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Locations */}
-              <motion.div
-                variants={itemVariants}
-                className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-6 backdrop-blur-sm"
-              >
-                <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-5">
-                  Cobertura digital
-                </h3>
-                <div className="space-y-4">
-                  {OFFICES.map((office) => (
-                    <div key={office.country} className="flex items-start gap-3">
-                      <office.icon size={20} className="text-zinc-400 mt-0.5 shrink-0" />
-                      <div>
-                        <p className="text-sm font-semibold text-[#f4f4f4]">
-                          {office.country} · {office.city}
-                        </p>
-                        <p className="text-xs text-zinc-500 mt-0.5">{office.detail}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* WhatsApp CTA */}
-              <motion.div variants={itemVariants}>
-                <a
-                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20tarjetas%20de%20regalo%20digitales"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="rounded-3xl p-6 border border-emerald-500/20 bg-emerald-500/[0.05] hover:bg-emerald-500/[0.08] hover:border-emerald-500/30 transition-all duration-300 cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                        <MessageSquare size={16} className="text-emerald-400" />
-                      </div>
-                      <span className="text-sm font-semibold text-emerald-400">
-                        Escríbenos por WhatsApp
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-500">
-                      Respuesta inmediata en horario de atención. El canal más rápido para consultas urgentes.
-                    </p>
-                  </motion.div>
-                </a>
-              </motion.div>
-            </motion.div>
           </div>
         </section>
 
         <Footer />
       </main>
     </>
-  );
-}
-
-// =========================================
-// HELPERS
-// =========================================
-
-const inputClass =
-  'w-full bg-black/40 border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/25 focus:bg-black/60 transition-all duration-200';
-
-function FormField({
-  label,
-  htmlFor,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="text-xs font-medium text-zinc-400 block">
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }

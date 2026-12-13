@@ -12,6 +12,8 @@ interface GiftCardVisualProps {
   className?: string;
   /** Adds the moving shine effect on hover (requires a `group` parent). */
   shine?: boolean;
+  /** Hides the top-right ONIX mark when an external badge sits in that corner. */
+  hideCornerMark?: boolean;
 }
 
 const SIZE_STYLES: Record<
@@ -71,6 +73,7 @@ export default function GiftCardVisual({
   size = 'md',
   className = '',
   shine = false,
+  hideCornerMark = false,
 }: GiftCardVisualProps) {
   const s = SIZE_STYLES[size];
   const { from, to, accent } = card.theme;
@@ -118,7 +121,9 @@ export default function GiftCardVisual({
           >
             {card.wordmark}
           </span>
-          <span className={`${s.onix} font-light tracking-[0.3em] text-white/70 leading-none`}>ONIX</span>
+          {!hideCornerMark && (
+            <span className={`${s.onix} font-light tracking-[0.3em] text-white/70 leading-none`}>ONIX</span>
+          )}
         </div>
 
         {/* Chip */}

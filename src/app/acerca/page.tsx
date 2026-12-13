@@ -2,359 +2,317 @@
 
 import { motion } from 'framer-motion';
 import {
-  Globe,
   ShieldCheck,
   Clock,
-  Users,
-  Gift,
-  KeyRound,
-  Headphones,
   Wallet,
-  ArrowRight,
-  Briefcase,
+  KeyRound,
   MessageCircle,
-  MessageSquare,
-  Rocket,
+  Globe,
+  ArrowRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollBackground from '@/components/ScrollBackground';
+import GiftCardVisual from '@/components/GiftCardVisual';
+import { getGiftCardById } from '@/data/giftCards';
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
-// =========================================
-// DATA
-// =========================================
-
-const STATS = [
-  { value: '12+', label: 'Plataformas globales', icon: Globe },
-  { value: '+1.500', label: 'Códigos entregados', icon: Users },
-  { value: '<5 min', label: 'Entrega promedio', icon: Clock },
-  { value: '100%', label: 'PINes originales', icon: ShieldCheck },
+const METRICS = [
+  { value: '12+', label: 'Plataformas oficiales disponibles' },
+  { value: '100%', label: 'Códigos PIN originales y verificados' },
+  { value: '< 5 min', label: 'Tiempo promedio de entrega digital' },
+  { value: '0', label: 'Formularios largos o registros' },
 ];
 
-const VALUES = [
+const PAYMENT_PILLS = ['Pago Móvil', 'Transferencia bancaria', 'Zelle', 'Binance Pay / USDT'];
+
+const STEPS = [
   {
-    icon: KeyRound,
-    title: 'Códigos 100% oficiales',
+    number: '01',
+    title: 'Elige tu tarjeta y monto',
     description:
-      'Cada tarjeta proviene de distribuidores autorizados. Garantizamos que tu código PIN sea auténtico y esté listo para canjear.',
+      'Explora el catálogo, selecciona la denominación exacta en dólares que necesitas y agrégala a tu bolsa.',
   },
   {
-    icon: Clock,
-    title: 'Entrega inmediata',
+    number: '02',
+    title: 'Envía tu pedido con un clic',
     description:
-      'Olvídate de esperar envíos físicos. Apenas verificamos tu pago, recibes tu código digital en tu correo y WhatsApp.',
+      'Pulsa el botón de WhatsApp: tu selección y el total a pagar se envían listos sin llenar formularios.',
   },
   {
-    icon: Wallet,
-    title: 'Pagos sin fronteras',
+    number: '03',
+    title: 'Paga y recibe tu código',
     description:
-      'Aceptamos Pago Móvil, transferencia bancaria, Zelle y Binance Pay / USDT para que compres sin necesitar tarjeta internacional.',
-  },
-  {
-    icon: Headphones,
-    title: 'Soporte en cada canje',
-    description:
-      'Te acompañamos paso a paso si tienes dudas sobre la región de tu cuenta o sobre cómo redimir tu saldo.',
+      'Te confirmamos los datos de pago al instante y, al verificarlo, recibes tu PIN original listo para canjear.',
   },
 ];
-
-const TEAM = [
-  {
-    name: 'Andrés Rosendo',
-    role: 'Fundador y CEO',
-    icon: Briefcase,
-    bio: 'Impulsó la transformación digital de ONIX para acercar el entretenimiento, los videojuegos y las apps globales a toda Latinoamérica.',
-  },
-  {
-    name: 'Operaciones digitales',
-    role: 'Verificación y entrega',
-    icon: KeyRound,
-    bio: 'Supervisamos la validación de pagos y el despacho inmediato de códigos digitales para que nunca pierdas tiempo.',
-  },
-  {
-    name: 'Soporte al cliente',
-    role: 'Atención 7/7',
-    icon: MessageCircle,
-    bio: 'Disponibles por WhatsApp y correo electrónico para ayudarte a elegir la región correcta y canjear tus tarjetas.',
-  },
-];
-
-const HOW_WE_WORK = [
-  {
-    step: '01',
-    title: 'Eliges tarjeta y monto',
-    description: 'Selecciona las plataformas y denominaciones en dólares que deseas y agrégalas a tu bolsa.',
-  },
-  {
-    step: '02',
-    title: 'Envías tu pedido por WhatsApp',
-    description: 'Con un clic se genera el mensaje con tus tarjetas y montos para atenderte sin formularios.',
-  },
-  {
-    step: '03',
-    title: 'Realizas el pago',
-    description: 'Cancela con Pago Móvil, transferencia bancaria, Zelle o Binance Pay / USDT.',
-  },
-  {
-    step: '04',
-    title: 'Recibes y canjeas tu PIN',
-    description: 'Te entregamos el código original de inmediato por WhatsApp o correo listo para usar.',
-  },
-];
-
-// =========================================
-// MAIN PAGE
-// =========================================
 
 export default function AcercaDePage() {
+  const psCard = getGiftCardById('playstation-store')!;
+  const netflixCard = getGiftCardById('netflix')!;
+  const xboxCard = getGiftCardById('xbox')!;
+
+  const whatsappContactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    'Hola ONIX, quiero conocer más sobre sus tarjetas de regalo digitales.'
+  )}`;
+
   return (
     <>
       <ScrollBackground />
       <main className="min-h-screen flex flex-col relative overflow-x-hidden">
         <Navbar />
 
-        {/* ── HERO ── */}
-        <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 text-center overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-white/[0.03] blur-[120px] pointer-events-none rounded-full" />
-
-          <div className="relative max-w-[95%] mx-auto">
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+        {/* Hero */}
+        <section className="relative pt-32 pb-12 sm:pt-44 sm:pb-16 px-4">
+          <div className="max-w-[95%] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight text-[#f4f4f4] mb-6"
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-3xl"
             >
-              La nueva era{' '}
-              <span className="font-semibold bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
-                digital de ONIX
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="text-zinc-400 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto"
-            >
-              Conectamos a jugadores, creadores y amantes del entretenimiento con saldo oficial de las mejores plataformas del mundo: rápido, seguro y 100% digital.
-            </motion.p>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-[#f4f4f4] leading-[1.04] mb-6">
+                Saldo global,
+                <br />
+                <span className="text-zinc-500">sin barreras bancarias.</span>
+              </h1>
+              <p className="text-zinc-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl">
+                ONIX es tu puente directo al entretenimiento digital. Conectamos a jugadores y usuarios de toda la región con tarjetas de regalo oficiales, pagos locales flexibles y entrega inmediata.
+              </p>
+            </motion.div>
           </div>
         </section>
 
-        {/* ── STATS ── */}
-        <section className="px-4 pb-24 max-w-[95%] mx-auto w-full">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {STATS.map((stat) => (
+        {/* Main Bento Grid */}
+        <section className="px-4 pb-20 max-w-[95%] mx-auto w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Bento 1: Visual Story Showcase (7 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7 relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 overflow-hidden backdrop-blur-2xl flex flex-col justify-between"
+            >
               <div
-                key={stat.label}
-                className="bg-zinc-900/40 border border-white/[0.06] rounded-2xl p-6 text-center hover:border-white/[0.12] transition-colors duration-300"
-              >
-                <stat.icon size={20} className="text-zinc-500 mx-auto mb-3" />
-                <p className="text-3xl font-bold text-white mb-1">{stat.value}</p>
-                <p className="text-xs text-zinc-500">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+                className="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full blur-[130px] opacity-20 pointer-events-none"
+                style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.4) 0%, transparent 70%)' }}
+              />
 
-        {/* ── STORY ── */}
-        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4] mb-6 leading-snug">
-                Recargar y regalar saldo digital{' '}
-                <span className="font-semibold">tenía que ser así de simple</span>
-              </h2>
-              <div className="space-y-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
-                <p>
-                  Comprar un juego en estreno, pagar una suscripción de streaming o enviar un regalo especial a distancia solía requerir tarjetas internacionales, comisiones confusas o intermediarios poco confiables.
-                </p>
-                <p>
-                  Por eso evolucionamos ONIX hacia un ecosistema 100% digital especializado en tarjetas de regalo oficiales: PlayStation, Xbox, Steam, Nintendo, Apple, Google Play, Netflix, Spotify, Amazon y más.
-                </p>
-                <p>
-                  Hoy puedes elegir el monto exacto que necesitas, pagar con métodos locales en Venezuela, Colombia o desde cualquier país, y recibir tu código en minutos.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { icon: ShieldCheck, label: 'PINes verificados', sub: '100% originales' },
-                { icon: Clock, label: 'Cero esperas', sub: 'Sin envíos físicos' },
-                { icon: Gift, label: 'Ideal para regalar', sub: 'Códigos listos para compartir' },
-                { icon: Wallet, label: 'Pago flexible', sub: 'Bs, COP, USD y USDT' },
-              ].map((item) => (
+              {/* Layered cards visual stage */}
+              <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.04] to-black/40 border border-white/[0.06] p-5 sm:p-8 mb-8 overflow-hidden">
                 <div
-                  key={item.label}
-                  className="bg-zinc-900/50 border border-white/[0.06] rounded-2xl p-5 hover:border-white/[0.12] transition-colors duration-300"
-                >
-                  <item.icon size={28} className="text-zinc-400" />
-                  <p className="text-sm font-semibold text-[#f4f4f4] mt-3 mb-0.5">{item.label}</p>
-                  <p className="text-xs text-zinc-500">{item.sub}</p>
+                  className="absolute inset-0 opacity-[0.05] pointer-events-none"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)',
+                    backgroundSize: '22px 22px',
+                  }}
+                />
+                <div className="relative py-3 sm:py-6 flex items-center justify-center">
+                  <div className="hidden sm:block w-[42%] -mr-14 -rotate-6 translate-y-3 opacity-85">
+                    <GiftCardVisual card={xboxCard} amount={25} size="sm" />
+                  </div>
+                  <div className="relative z-20 w-full max-w-[300px] sm:w-[52%] shadow-[0_25px_70px_rgba(0,0,0,0.85)] rounded-2xl">
+                    <GiftCardVisual card={psCard} amount={50} size="md" />
+                  </div>
+                  <div className="hidden sm:block w-[42%] -ml-14 rotate-6 translate-y-3 opacity-85">
+                    <GiftCardVisual card={netflixCard} amount={50} size="sm" />
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── VALUES ── */}
-        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Nuestros pilares</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {VALUES.map((val) => (
-              <div
-                key={val.title}
-                className="group bg-zinc-900/40 border border-white/[0.06] rounded-2xl p-6 hover:border-white/[0.14] hover:bg-zinc-900/60 transition-all duration-300"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center mb-4 group-hover:bg-white/[0.08] transition-colors">
-                  <val.icon size={18} className="text-zinc-400" />
-                </div>
-                <h3 className="text-base font-semibold text-[#f4f4f4] mb-2">{val.title}</h3>
-                <p className="text-sm text-zinc-500 leading-relaxed">{val.description}</p>
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* ── HOW WE WORK ── */}
-        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">Así funciona tu compra</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOW_WE_WORK.map((item) => (
-              <div
-                key={item.step}
-                className="relative bg-zinc-900/40 border border-white/[0.06] rounded-2xl p-6 hover:border-white/[0.12] transition-colors duration-300"
-              >
-                <span className="text-5xl font-bold text-white/[0.04] leading-none block mb-4 select-none">
-                  {item.step}
-                </span>
-                <h3 className="text-sm font-semibold text-[#f4f4f4] mb-2">{item.title}</h3>
-                <p className="text-xs text-zinc-500 leading-relaxed">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── TEAM ── */}
-        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-light text-[#f4f4f4]">El equipo ONIX</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {TEAM.map((member) => (
-              <div
-                key={member.name}
-                className="bg-zinc-900/40 border border-white/[0.06] rounded-2xl p-6 text-center hover:border-white/[0.12] hover:bg-zinc-900/60 transition-all duration-300"
-              >
-                <div className="w-16 h-16 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center mx-auto mb-4 text-zinc-400">
-                  <member.icon size={24} />
-                </div>
-                <p className="text-base font-semibold text-[#f4f4f4] mb-0.5">{member.name}</p>
-                <p className="text-[11px] font-medium uppercase tracking-widest text-zinc-600 mb-3">
-                  {member.role}
-                </p>
-                <p className="text-xs text-zinc-500 leading-relaxed">{member.bio}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── DIGITAL COVERAGE ── */}
-        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="bg-zinc-900/40 border border-white/[0.06] rounded-3xl p-8 sm:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h2 className="text-3xl font-light text-[#f4f4f4] mb-4">
-                  Cobertura digital sin fronteras
+              <div className="relative z-10">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] tracking-tight mb-3">
+                  Por qué evolucionamos a lo digital
                 </h2>
-                <div className="space-y-4">
-                  {[
-                    { icon: Wallet, title: 'Venezuela y Colombia', detail: 'Pagos en moneda local con Pago Móvil y transferencia' },
-                    { icon: Globe, title: 'Internacional', detail: 'Pagos con Zelle o Binance Pay / USDT y entrega global por correo' },
-                  ].map((loc) => (
-                    <div key={loc.title} className="flex items-start gap-3">
-                      <loc.icon size={20} className="text-zinc-400 mt-0.5 shrink-0" />
-                      <div>
-                        <p className="text-sm font-semibold text-[#f4f4f4]">{loc.title}</p>
-                        <p className="text-xs text-zinc-500">{loc.detail}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                  Comprar un estreno en consola, mantener una suscripción de streaming o regalar saldo a distancia no debería exigir tarjetas internacionales ni procesos lentos. Diseñamos una experiencia directa donde eliges tu tarjeta y recibes tu código en minutos.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Bento 2: Architectural Metrics Panel (5 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="lg:col-span-5 relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 overflow-hidden backdrop-blur-2xl flex flex-col justify-between"
+            >
+              <div
+                className="absolute -bottom-32 -right-24 w-[24rem] h-[24rem] rounded-full blur-[130px] opacity-15 pointer-events-none"
+                style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.4) 0%, transparent 70%)' }}
+              />
+
+              <div className="mb-8">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] tracking-tight mb-2">
+                  Respaldo en números
+                </h2>
+                <p className="text-zinc-500 text-sm">
+                  Transparencia, rapidez y códigos oficiales en cada operación.
+                </p>
               </div>
 
+              <div className="grid grid-cols-2 gap-4">
+                {METRICS.map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.06] flex flex-col justify-between"
+                  >
+                    <p className="text-3xl sm:text-4xl font-semibold text-white tracking-tight tabular-nums mb-2">
+                      {item.value}
+                    </p>
+                    <p className="text-xs text-zinc-400 leading-snug">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Bento 3: Local Payments (4 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.05 }}
+              className="lg:col-span-4 rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-8 backdrop-blur-2xl flex flex-col justify-between"
+            >
               <div>
+                <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-6">
+                  <Wallet size={20} className="text-zinc-200" />
+                </div>
+                <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Pagos en tu moneda</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  Operamos con medios de pago locales e internacionales para que compres cómodamente desde Venezuela, Colombia o cualquier país.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {PAYMENT_PILLS.map((method) => (
+                  <span
+                    key={method}
+                    className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] text-xs font-medium text-zinc-300"
+                  >
+                    {method}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Bento 4: Direct WhatsApp Attention (4 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              className="lg:col-span-4 rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-8 backdrop-blur-2xl flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-6">
+                  <MessageCircle size={20} className="text-zinc-200" />
+                </div>
+                <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Trato humano y directo</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  Eliminamos las pasarelas complicadas. Te atendemos directamente en WhatsApp para confirmar tu pedido, ayudarte con la región de tu cuenta y acompañarte en el canje.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 text-xs text-zinc-500">
+                <Clock size={14} className="text-zinc-400" />
+                <span>Atención de lunes a sábado · Respuesta en minutos</span>
+              </div>
+            </motion.div>
+
+            {/* Bento 5: Verified Authenticity (4 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.15 }}
+              className="lg:col-span-4 rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-8 backdrop-blur-2xl flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-6">
+                  <KeyRound size={20} className="text-zinc-200" />
+                </div>
+                <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Autenticidad garantizada</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  Todos nuestros códigos provienen de canales autorizados. Cada tarjeta especifica claramente su región para que canjees tu saldo con total seguridad.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-4 text-xs text-zinc-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck size={14} className="text-zinc-400" /> PIN verificado
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe size={14} className="text-zinc-400" /> Regiones claras
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* 3-Step Process */}
+        <section className="px-4 pb-20 max-w-[95%] mx-auto w-full">
+          <div className="mb-10">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#f4f4f4] tracking-tight">
+              Tu compra en tres pasos
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {STEPS.map((step, i) => (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-7 sm:p-8 hover:border-white/[0.14] transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm font-semibold text-white tabular-nums mb-6">
+                  {step.number}
+                </span>
+                <h3 className="text-lg sm:text-xl font-semibold text-[#f4f4f4] mb-2.5">{step.title}</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing Banner */}
+        <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
+          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/90 border border-white/[0.08] p-8 sm:p-14 overflow-hidden">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-white/[0.04] blur-[100px] pointer-events-none rounded-full" />
+
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-xl">
+                <h2 className="text-3xl sm:text-4xl font-semibold text-[#f4f4f4] tracking-tight mb-3">
+                  ¿Listo para elegir tu tarjeta?
+                </h2>
+                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                  Explora todas las plataformas disponibles o escríbenos por WhatsApp si necesitas asesoría antes de comprar.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  href="/catalogo"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all shadow-lg"
+                >
+                  Explorar tarjetas
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
                 <a
-                  href="https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20tarjetas%20de%20regalo%20digitales"
+                  href={whatsappContactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-200 font-semibold text-sm hover:bg-white/[0.1] hover:text-white transition-all"
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="rounded-3xl p-6 border border-emerald-500/20 bg-emerald-500/[0.05] hover:bg-emerald-500/[0.08] hover:border-emerald-500/30 transition-all duration-300 cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                        <MessageSquare size={16} className="text-emerald-400" />
-                      </div>
-                      <span className="text-sm font-semibold text-emerald-400">
-                        Escríbenos por WhatsApp
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-500">
-                      ¿Dudas con la región de tu cuenta? Te asesoramos al instante antes de comprar.
-                    </p>
-                  </motion.div>
+                  <MessageCircle size={16} />
+                  Hablar por WhatsApp
                 </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <section className="px-4 pb-32 max-w-[95%] mx-auto w-full text-center">
-          <div className="relative bg-zinc-900/60 border border-white/[0.08] rounded-3xl p-10 sm:p-14 overflow-hidden">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-white/[0.04] blur-[80px] pointer-events-none rounded-full" />
-            <div className="relative">
-              <div className="mx-auto w-16 h-16 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center mb-6 text-zinc-400">
-                <Rocket size={32} />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#f4f4f4] mb-3">
-                ¿Listo para recargar o regalar?
-              </h2>
-              <p className="text-zinc-400 text-sm sm:text-base mb-8 max-w-md mx-auto">
-                Explora todas nuestras tarjetas digitales y recibe tu código en minutos.
-              </p>
-              <div className="flex items-center justify-center gap-3 flex-wrap">
-                <Link href="/catalogo">
-                  <motion.span
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-100 transition-colors shadow-lg cursor-pointer"
-                  >
-                    Ver tarjetas
-                    <ArrowRight size={16} />
-                  </motion.span>
-                </Link>
-                <Link href="/contacto">
-                  <motion.span
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1] text-zinc-300 font-semibold text-sm hover:text-white hover:bg-white/[0.1] transition-all cursor-pointer"
-                  >
-                    Contáctanos
-                  </motion.span>
-                </Link>
               </div>
             </div>
           </div>

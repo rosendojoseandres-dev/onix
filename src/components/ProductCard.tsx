@@ -42,22 +42,30 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
         {/* Card artwork */}
         <div className="relative p-2.5 pb-0 sm:p-4 sm:pb-0">
           <div className="transition-transform duration-500 group-hover:-rotate-1 group-hover:scale-[1.02]">
-            <GiftCardVisual card={card} amount={amount} size="card" shine />
+            <GiftCardVisual
+              card={card}
+              amount={amount}
+              size="card"
+              shine
+              hideCornerMark={Boolean(card.isNew || card.isPopular)}
+            />
           </div>
 
-          {/* Badges */}
-          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 flex gap-1 sm:gap-1.5">
-            {card.isNew && (
-              <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-black bg-white rounded-full shadow">
-                Nuevo
-              </span>
-            )}
-            {card.isPopular && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full">
-                <Flame size={10} /> Popular
-              </span>
-            )}
-          </div>
+          {/* Badges — positioned top-right so the brand wordmark on top-left is never covered */}
+          {(card.isNew || card.isPopular) && (
+            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex gap-1 sm:gap-1.5">
+              {card.isNew && (
+                <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-black bg-white rounded-full shadow">
+                  Nuevo
+                </span>
+              )}
+              {card.isPopular && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full">
+                  <Flame size={10} /> Popular
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Title & region */}

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useReducer, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useReducer, useState, useCallback, type ReactNode } from 'react';
 import { getUnitPrice, type GiftCard } from '@/data/giftCards';
 
 // =========================================
@@ -39,6 +39,9 @@ interface CartContextValue {
   totalItems: number;
   totalPrice: number;
   totalFaceValue: number;
+  isOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
   addItem: (input: AddItemInput) => void;
   removeItem: (lineId: string) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
@@ -125,9 +128,14 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
 
   const addItem = useCallback((input: AddItemInput) => {
     dispatch({ type: 'ADD_ITEM', input });
+    setIsOpen(true);
   }, []);
 
   const removeItem = useCallback((lineId: string) => {
@@ -153,6 +161,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         totalItems,
         totalPrice,
         totalFaceValue,
+        isOpen,
+        openCart,
+        closeCart,
         addItem,
         removeItem,
         updateQuantity,

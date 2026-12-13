@@ -240,6 +240,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   ];
 
   const handleAddToCart = (card: GiftCard, amount: number) => {
+    handleClose();
     addItem({ card, amount });
   };
 

@@ -202,11 +202,11 @@ export default function GiftCardDetailPage() {
 
               <div className="h-px w-full bg-white/10 my-8" />
 
-              <div className="max-w-md">
+              <div className="w-full">
                 {/* Amount */}
                 <div className="mb-6">
                   <h3 className="text-xs sm:text-sm font-medium text-zinc-400 mb-2">Elige el monto</h3>
-                  <div className="grid grid-cols-4 gap-2 pt-2 max-w-[360px]">
+                  <div className="grid grid-cols-4 gap-2 sm:gap-2.5 pt-2 w-full">
                     {card.denominations.map((value) => {
                       const active = amount === value;
                       const pct = getDiscountPercent(value);

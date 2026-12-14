@@ -67,7 +67,7 @@ const CHANNELS = [
   {
     title: 'Correo electrónico',
     value: CONTACT_EMAIL,
-    detail: 'Lunes a sábado · 8:00 a. m. – 8:00 p. m. (COT / VET)',
+    detail: 'Lunes a sábado · 8:00 a. m. – 8:00 p. m. (VET)',
     href: `mailto:${CONTACT_EMAIL}`,
     icon: Mail,
     external: false,
@@ -83,7 +83,7 @@ const FAQS = [
   {
     question: '¿Qué métodos de pago aceptan?',
     answer:
-      'Aceptamos Pago Móvil, transferencia bancaria en Venezuela y Colombia, Zelle y Binance Pay / USDT.',
+      'Aceptamos Pago Móvil, transferencia bancaria nacional, Zelle y Binance Pay / USDT.',
   },
   {
     question: '¿Cómo funciona la compra sin checkout?',

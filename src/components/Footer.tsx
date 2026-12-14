@@ -39,7 +39,7 @@ export default function Footer() {
               <span className="text-2xl sm:text-3xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mb-6">
-              Tu tienda de tarjetas de regalo y códigos digitales 100% originales. Entrega inmediata por correo electrónico y WhatsApp.
+              Tu tienda de tarjetas de regalo y códigos digitales originales. Entrega inmediata por correo electrónico y WhatsApp.
             </p>
             <div className="flex items-center gap-3">
               <SocialLink href={INSTAGRAM_URL} icon={InstagramIcon} ariaLabel="Instagram de ONIX" external />
@@ -67,9 +67,9 @@ export default function Footer() {
               <li className="flex items-start gap-3 text-zinc-400 text-sm">
                 <Globe size={18} className="text-zinc-400 shrink-0 mt-0.5" />
                 <span>
-                  Entrega 100% digital
+                  Entrega digital inmediata
                   <br />
-                  Venezuela, Colombia y el mundo
+                  Venezuela y el mundo
                 </span>
               </li>
               <li className="flex items-center gap-3 text-zinc-400 text-sm">

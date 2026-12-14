@@ -7,7 +7,7 @@ import { GIFT_CARDS, getGiftCardById } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 const HIGHLIGHTS = [
-  { icon: KeyRound, title: 'PIN 100% oficial', detail: 'Códigos verificados' },
+  { icon: KeyRound, title: 'PIN oficial', detail: 'Códigos verificados' },
   { icon: Clock, title: 'Entrega inmediata', detail: 'En pocos minutos' },
   { icon: Gamepad2, title: 'Consola, PC y móvil', detail: 'Juegos, DLC y pases' },
   { icon: Wallet, title: 'Pagos en tu moneda', detail: 'Pago Móvil, Zelle y USDT' },

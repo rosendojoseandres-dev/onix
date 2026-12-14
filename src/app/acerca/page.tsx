@@ -20,7 +20,7 @@ import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 const METRICS = [
   { value: '12+', label: 'Plataformas oficiales disponibles' },
-  { value: '100%', label: 'Códigos PIN originales y verificados' },
+  { value: '$10–$100', label: 'Denominaciones listas para canjear' },
   { value: '< 5 min', label: 'Tiempo promedio de entrega digital' },
   { value: '0', label: 'Formularios largos o registros' },
 ];
@@ -183,7 +183,7 @@ export default function AcercaDePage() {
                 </div>
                 <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Pagos en tu moneda</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed mb-6">
-                  Operamos con medios de pago locales e internacionales para que compres cómodamente desde Venezuela, Colombia o cualquier país.
+                  Operamos con medios de pago nacionales e internacionales para que compres cómodamente desde Venezuela o cualquier parte del mundo.
                 </p>
               </div>
 

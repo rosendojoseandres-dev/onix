@@ -27,7 +27,7 @@ const SORT_OPTIONS = [
 
 const TRUST_ITEMS = [
   { icon: Clock, label: 'Entrega inmediata' },
-  { icon: ShieldCheck, label: 'Códigos 100% originales' },
+  { icon: ShieldCheck, label: 'Códigos originales' },
   { icon: MessageCircle, label: 'Soporte por WhatsApp' },
 ];
 

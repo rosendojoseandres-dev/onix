@@ -18,10 +18,25 @@ export default function Home() {
 
         {/* Hub principal sin textos superiores ni botones */}
         <GiftCardHeroShowcase>
-          <div className="text-center">
-            <h1 className="text-[26px] sm:text-5xl md:text-6xl font-semibold tracking-tight mb-5 text-[#f4f4f4] leading-[1.24] sm:leading-[1.18]">
+          <div className="relative text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 -top-6 -translate-x-1/2 w-[340px] sm:w-[540px] h-[140px] sm:h-[220px]"
+              style={{
+                background: 'radial-gradient(ellipse, rgba(16, 185, 129, 0.16) 0%, transparent 70%)',
+              }}
+            />
+            <h1 className="relative text-[25px] sm:text-5xl md:text-6xl font-semibold tracking-tight mb-5 text-[#f4f4f4] leading-[1.3] sm:leading-[1.2]">
               Hasta{' '}
-              <span className="inline-block whitespace-nowrap align-baseline px-2.5 sm:px-4 py-0.5 sm:py-1 mx-0.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-300 text-zinc-950 font-bold -rotate-1 ring-1 ring-inset ring-white/45 shadow-[0_0_38px_-6px_rgba(52,211,153,0.55)]">
+              <span
+                className="inline-flex items-center whitespace-nowrap align-baseline px-3.5 sm:px-6 pt-0.5 pb-1 sm:pt-1 sm:pb-2 ml-1 rounded-full font-semibold text-[#6EE7B7]"
+                style={{
+                  background:
+                    'linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.10) 100%)',
+                  border: '1.5px solid rgba(52, 211, 153, 0.48)',
+                  boxShadow: '0 0 42px -6px rgba(16, 185, 129, 0.45)',
+                }}
+              >
                 15% de descuento
               </span>
               <br />

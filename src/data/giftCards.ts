@@ -246,7 +246,7 @@ export const GIFT_CARDS: GiftCard[] = [
       'Cuenta › Tarjetas de regalo › Canjear una tarjeta de regalo'
     ),
     tags: ['compras', 'tienda', 'kindle', 'prime', 'online'],
-    theme: { from: '#232F3E', to: '#0B1017', accent: '#FF9900' },
+    theme: { from: '#FF9900', to: '#9A3F00', accent: '#FFD07A' },
     isPopular: true,
     inStock: true,
   },

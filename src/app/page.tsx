@@ -25,7 +25,7 @@ export default function Home() {
                 15% de descuento
               </span>
               <br />
-              Todo diciembre.
+              en todo diciembre.
             </h1>
             <p className="text-zinc-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
               Ahorra en tus tarjetas de PlayStation, Xbox, Steam, Netflix, Amazon y más: 8% en las de $10, 10% en las de $20 y $50, y 15% en las de $100. Recibe tu código original al instante por WhatsApp.

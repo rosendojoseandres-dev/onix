@@ -62,7 +62,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
 
         {/* Larger, clearer card title & region */}
         <div className="px-3 pt-3 sm:px-5 sm:pt-4 flex flex-col">
-          <h3 className="text-[15px] sm:text-xl font-semibold tracking-tight text-[#f4f4f4] line-clamp-1">
+          <h3 className="text-[15px] sm:text-xl font-semibold tracking-tight leading-snug pb-0.5 text-[#f4f4f4] line-clamp-1">
             {card.name}
           </h3>
           <p className="flex items-center gap-1 text-[10px] sm:text-xs text-zinc-500 mt-0.5 sm:mt-1 min-w-0">

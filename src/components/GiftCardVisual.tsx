@@ -121,7 +121,7 @@ export default function GiftCardVisual({
           <span
             className={`${s.brandName} ${
               isLight ? 'text-zinc-900' : 'text-white/90'
-            } font-semibold tracking-tight leading-none truncate max-w-[72%]`}
+            } font-semibold tracking-tight leading-snug`}
           >
             {card.brand}
           </span>
@@ -129,7 +129,7 @@ export default function GiftCardVisual({
             <span
               className={`${s.onix} ${
                 isLight ? 'font-normal text-zinc-500' : 'font-light text-white/65'
-              } tracking-[0.3em] leading-none shrink-0`}
+              } tracking-[0.3em] leading-snug shrink-0`}
             >
               ONIX
             </span>
@@ -137,10 +137,10 @@ export default function GiftCardVisual({
         </div>
 
         <div className="flex items-end justify-between gap-2">
-          <span className={`${s.label} ${isLight ? 'text-zinc-600' : 'text-white/65'} font-medium leading-none`}>
+          <span className={`${s.label} ${isLight ? 'text-zinc-600' : 'text-white/65'} font-medium leading-snug`}>
             Tarjeta de regalo
           </span>
-          <span className={`${s.label} ${isLight ? 'text-zinc-500' : 'text-white/50'} font-normal leading-none`}>
+          <span className={`${s.label} ${isLight ? 'text-zinc-500' : 'text-white/50'} font-normal leading-snug`}>
             {card.region}
           </span>
         </div>

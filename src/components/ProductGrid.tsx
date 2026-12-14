@@ -42,7 +42,7 @@ export default function ProductGrid() {
                 </div>
 
                 <div className="mt-2.5 sm:mt-0 sm:ml-4 flex flex-col justify-center flex-1 min-w-0">
-                  <h3 className="text-sm sm:text-[17px] font-semibold tracking-tight text-zinc-100 leading-tight mb-0.5 group-hover:text-white transition-colors truncate">
+                  <h3 className="text-sm sm:text-[17px] font-semibold tracking-tight text-zinc-100 leading-snug pb-0.5 group-hover:text-white transition-colors truncate">
                     {card.name}
                   </h3>
                   <span className="text-[10px] sm:text-xs text-zinc-500 truncate">

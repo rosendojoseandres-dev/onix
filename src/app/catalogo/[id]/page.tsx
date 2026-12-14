@@ -346,7 +346,21 @@ export default function GiftCardDetailPage() {
                 <InfoAccordion title="Condiciones">
                   Esta tarjeta solo puede canjearse en cuentas de la región <strong className="text-zinc-200">{card.region}</strong>.
                   Por tratarse de un producto digital, no se aceptan devoluciones una vez entregado el código. Verifica
-                  la región de tu cuenta antes de comprar.
+                  la región de tu cuenta antes de comprar. Consulta nuestros{' '}
+                  <Link
+                    href="/legal?seccion=terminos"
+                    className="text-zinc-200 underline decoration-white/25 underline-offset-2 hover:text-white transition-colors"
+                  >
+                    Términos de servicio
+                  </Link>{' '}
+                  y{' '}
+                  <Link
+                    href="/legal?seccion=privacidad"
+                    className="text-zinc-200 underline decoration-white/25 underline-offset-2 hover:text-white transition-colors"
+                  >
+                    Política de privacidad
+                  </Link>
+                  .
                 </InfoAccordion>
               </div>
             </motion.div>

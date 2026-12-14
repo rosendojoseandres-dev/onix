@@ -43,6 +43,8 @@ interface CartContextValue {
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
+  acceptedTerms: boolean;
+  setAcceptedTerms: (accepted: boolean) => void;
   pickerCard: GiftCard | null;
   openAmountPicker: (card: GiftCard) => void;
   closeAmountPicker: () => void;
@@ -133,6 +135,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] });
   const [isOpen, setIsOpen] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [pickerCard, setPickerCard] = useState<GiftCard | null>(null);
 
   const openCart = useCallback(() => setIsOpen(true), []);
@@ -162,6 +165,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = useCallback(() => {
     dispatch({ type: 'CLEAR_CART' });
+    setAcceptedTerms(false);
   }, []);
 
   const totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0);
@@ -184,6 +188,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         isOpen,
         openCart,
         closeCart,
+        acceptedTerms,
+        setAcceptedTerms,
         pickerCard,
         openAmountPicker,
         closeAmountPicker,

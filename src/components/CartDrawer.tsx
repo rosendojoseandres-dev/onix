@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, Gift, MessageCircle } from 'lucide-react';
+import { X, Minus, Plus, Trash2, ShoppingBag, Gift, MessageCircle, Check } from 'lucide-react';
+import Link from 'next/link';
 import { useCart, MAX_QUANTITY, type CartItem } from '@/store/cart-context';
 import { formatPrice, getCategoryLabel, getDiscountPercent, roundCurrency } from '@/data/giftCards';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
@@ -159,8 +160,25 @@ interface CartDrawerProps {
 }
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
-  const { items, totalItems, totalPrice, totalFaceValue, totalSavings, updateQuantity, removeItem, clearCart } =
-    useCart();
+  const {
+    items,
+    totalItems,
+    totalPrice,
+    totalFaceValue,
+    totalSavings,
+    acceptedTerms,
+    setAcceptedTerms,
+    updateQuantity,
+    removeItem,
+    clearCart,
+  } = useCart();
+  const [showTermsAlert, setShowTermsAlert] = useState(false);
+
+  const toggleTerms = () => {
+    const next = !acceptedTerms;
+    setAcceptedTerms(next);
+    if (next) setShowTermsAlert(false);
+  };
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -250,10 +268,10 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </div>
             )}
 
-            {/* Footer with total and WhatsApp CTA */}
+            {/* Footer with total, legal acceptance, and WhatsApp CTA */}
             {items.length > 0 && (
-              <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-5 space-y-4">
-                <div className="space-y-2">
+              <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-4 sm:py-5 space-y-3.5">
+                <div className="space-y-1.5">
                   {totalSavings > 0 && (
                     <>
                       <div className="flex items-center justify-between text-xs sm:text-sm">
@@ -281,15 +299,92 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   </div>
                 </div>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full h-10 sm:h-11 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
+                {/* Mandatory Terms & Privacy Acceptance */}
+                <div
+                  className={`rounded-xl border px-3.5 py-2.5 transition-colors duration-200 ${
+                    showTermsAlert && !acceptedTerms
+                      ? 'bg-amber-500/[0.06] border-amber-400/40'
+                      : acceptedTerms
+                        ? 'bg-white/[0.04] border-white/15'
+                        : 'bg-white/[0.02] border-white/[0.07] hover:border-white/[0.14]'
+                  }`}
                 >
-                  <MessageCircle size={16} className="fill-black/10" />
-                  Pagar vía WhatsApp
-                </a>
+                  <div className="flex items-start gap-2.5">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={acceptedTerms}
+                      aria-label="Aceptar términos de servicio y política de privacidad"
+                      onClick={toggleTerms}
+                      className={`mt-0.5 w-[18px] h-[18px] rounded-[6px] border flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer ${
+                        acceptedTerms
+                          ? 'bg-white border-white text-black shadow-sm'
+                          : showTermsAlert
+                            ? 'border-amber-400/70 bg-black/40 hover:border-amber-300'
+                            : 'border-white/25 bg-black/40 hover:border-white/50'
+                      }`}
+                    >
+                      {acceptedTerms && <Check size={12} strokeWidth={3} />}
+                    </button>
+
+                    <p
+                      onClick={toggleTerms}
+                      className="text-[11.5px] sm:text-xs text-zinc-400 leading-relaxed select-none cursor-pointer"
+                    >
+                      He leído y acepto los{' '}
+                      <Link
+                        href="/legal?seccion=terminos"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onClose();
+                        }}
+                        className="text-zinc-200 font-medium underline decoration-white/25 underline-offset-2 hover:text-white hover:decoration-white transition-colors"
+                      >
+                        Términos de servicio
+                      </Link>{' '}
+                      y la{' '}
+                      <Link
+                        href="/legal?seccion=privacidad"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onClose();
+                        }}
+                        className="text-zinc-200 font-medium underline decoration-white/25 underline-offset-2 hover:text-white hover:decoration-white transition-colors"
+                      >
+                        Política de privacidad
+                      </Link>
+                      .
+                    </p>
+                  </div>
+
+                  {showTermsAlert && !acceptedTerms && (
+                    <p className="text-[11px] text-amber-300/95 font-medium mt-2 pl-7">
+                      Marca la casilla para continuar con tu pedido por WhatsApp.
+                    </p>
+                  )}
+                </div>
+
+                {acceptedTerms ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full h-10 sm:h-11 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
+                  >
+                    <MessageCircle size={16} className="fill-black/10" />
+                    Pagar vía WhatsApp
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    aria-disabled="true"
+                    onClick={() => setShowTermsAlert(true)}
+                    className="w-full h-10 sm:h-11 rounded-xl bg-zinc-900 border border-white/[0.08] text-zinc-500 hover:text-zinc-400 hover:border-white/15 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-not-allowed"
+                  >
+                    <MessageCircle size={16} />
+                    Pagar vía WhatsApp
+                  </button>
+                )}
 
                 <p className="text-[11px] text-zinc-500 text-center leading-relaxed">
                   Se abrirá WhatsApp con el detalle de tus tarjetas, descuentos y total para finalizar el pago al instante.

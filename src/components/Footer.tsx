@@ -124,8 +124,12 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} ONIX · Tarjetas de regalo digitales. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-6 text-xs text-zinc-500">
-            <Link href="#" className="hover:text-zinc-300 transition-colors">Términos de servicio</Link>
-            <Link href="#" className="hover:text-zinc-300 transition-colors">Política de privacidad</Link>
+            <Link href="/legal?seccion=terminos" className="hover:text-zinc-300 transition-colors">
+              Términos de servicio
+            </Link>
+            <Link href="/legal?seccion=privacidad" className="hover:text-zinc-300 transition-colors">
+              Política de privacidad
+            </Link>
           </div>
         </div>
       </div>

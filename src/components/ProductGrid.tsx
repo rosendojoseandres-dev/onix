@@ -48,6 +48,7 @@ export default function ProductGrid() {
                   </h3>
                   <span className="text-[10px] sm:text-xs text-zinc-500 truncate">
                     {getCategoryLabel(card.category)} · {card.region}
+                    {!card.inStock && <span className="text-red-400 font-medium"> · Agotado</span>}
                   </span>
                 </div>
               </Link>

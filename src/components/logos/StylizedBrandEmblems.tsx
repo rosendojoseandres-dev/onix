@@ -489,6 +489,225 @@ function renderBespokeWideSvg(cardId: string, className: string): React.ReactEle
         </svg>
       );
 
+    case 'best-buy':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M36 9h76a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H36L22 27 36 9z"
+            fill="#FFF200"
+          />
+          <circle cx="31.5" cy="27" r="2.6" fill="#0046BE" />
+          <text
+            x="75"
+            y="25.5"
+            textAnchor="middle"
+            fill="#0A0A0E"
+            fontSize="14.5"
+            fontWeight="900"
+            letterSpacing="0.4"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            BEST
+          </text>
+          <text
+            x="75"
+            y="39.5"
+            textAnchor="middle"
+            fill="#0A0A0E"
+            fontSize="15.5"
+            fontWeight="900"
+            letterSpacing="0.6"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            BUY
+          </text>
+        </svg>
+      );
+
+    case 'uber-eats':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <text
+            x="70"
+            y="24"
+            textAnchor="middle"
+            fill="#06120B"
+            fontSize="19"
+            fontWeight="700"
+            letterSpacing="-0.3"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            Uber
+          </text>
+          <text
+            x="70"
+            y="43"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="20"
+            fontWeight="800"
+            letterSpacing="-0.3"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            Eats
+          </text>
+        </svg>
+      );
+
+    case 'one4all-ultimate':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <text
+            x="34"
+            y="33"
+            textAnchor="middle"
+            fill="#111827"
+            fontSize="18.5"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            One
+          </text>
+          <circle cx="69" cy="27" r="12.5" fill="#E11D48" />
+          <text
+            x="69"
+            y="33"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="16.5"
+            fontWeight="900"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            4
+          </text>
+          <text
+            x="99"
+            y="33"
+            textAnchor="middle"
+            fill="#111827"
+            fontSize="18.5"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            all
+          </text>
+        </svg>
+      );
+
+    case 'carnival-cruise':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <path
+            fill="#E31837"
+            d="M14 16c6 0 10.5 3.5 13 8.5 2.5-5 7-8.5 13-8.5-2 6-5.5 10-9.5 12.2L33 38H21l2.5-9.8C19.5 26 16 22 14 16z"
+          />
+          <path fill="#FFFFFF" d="M22.5 28h9L33 38H21l1.5-10z" fillOpacity="0.9" />
+          <text
+            x="87"
+            y="34"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="19.5"
+            fontWeight="800"
+            letterSpacing="0.2"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            Carnival
+          </text>
+        </svg>
+      );
+
+    case 'lego':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <text
+            x="70"
+            y="36"
+            textAnchor="middle"
+            fill="#FFCF00"
+            stroke="#FFCF00"
+            strokeWidth="8.5"
+            strokeLinejoin="round"
+            fontSize="27"
+            fontWeight="900"
+            fontStyle="italic"
+            letterSpacing="1"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            LEGO
+          </text>
+          <text
+            x="70"
+            y="36"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            stroke="#111111"
+            strokeWidth="4.2"
+            strokeLinejoin="round"
+            style={{ paintOrder: 'stroke fill' }}
+            fontSize="27"
+            fontWeight="900"
+            fontStyle="italic"
+            letterSpacing="1"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            LEGO
+          </text>
+        </svg>
+      );
+
+    case 'delta-air-lines':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <path fill="#E3132C" d="M26 14 13 37h13V14z" />
+          <path fill="#9E0B1C" d="M26 14v23h13L26 14z" />
+          <path fill="#001D3D" d="M26 26.5 18.5 37h15L26 26.5z" />
+          <text
+            x="86"
+            y="33.5"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="20"
+            fontWeight="800"
+            letterSpacing="2.8"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            DELTA
+          </text>
+        </svg>
+      );
+
+    case 'bass-pro-shops':
+      return (
+        <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="70" cy="27" rx="56" ry="20" fill="#FFD100" stroke="#B45309" strokeWidth="1.6" />
+          <text
+            x="70"
+            y="24.5"
+            textAnchor="middle"
+            fill="#C8102E"
+            fontSize="14.5"
+            fontWeight="900"
+            fontStyle="italic"
+            fontFamily="Georgia, serif"
+          >
+            Bass Pro
+          </text>
+          <text
+            x="70"
+            y="37"
+            textAnchor="middle"
+            fill="#14532D"
+            fontSize="10"
+            fontWeight="900"
+            letterSpacing="2.2"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            SHOPS
+          </text>
+        </svg>
+      );
+
     case 'untuckit':
       return (
         <svg viewBox="0 0 140 54" fill="none" className={className} aria-hidden="true">
@@ -695,6 +914,13 @@ const BESPOKE_WIDE_IDS = new Set([
   'nfl-shop',
   'nhl-shop',
   'untuckit',
+  'best-buy',
+  'uber-eats',
+  'one4all-ultimate',
+  'carnival-cruise',
+  'lego',
+  'delta-air-lines',
+  'bass-pro-shops',
 ]);
 
 export function isWideBrandEmblem(cardId: string): boolean {

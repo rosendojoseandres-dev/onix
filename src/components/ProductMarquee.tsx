@@ -28,7 +28,7 @@ export default function ProductMarquee() {
                   <p className="text-xs text-zinc-500 mb-3">{card.region}</p>
 
                   <p className="text-xs md:text-sm font-medium text-zinc-300">
-                    {getCategoryLabel(card.category)} · Digital
+                    {getCategoryLabel(card.category)} · {card.inStock ? 'Digital' : <span className="text-red-400">Agotado</span>}
                   </p>
                 </div>
 

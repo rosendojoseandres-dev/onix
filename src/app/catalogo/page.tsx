@@ -72,8 +72,6 @@ function CatalogContent() {
       result = [...result].sort((a, b) => Number(!!b.isPopular) - Number(!!a.isPopular));
     } else if (sortBy === 'name') {
       result = [...result].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-    } else {
-      result = [...result].sort((a, b) => Number(b.inStock) - Number(a.inStock));
     }
 
     return result;

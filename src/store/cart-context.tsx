@@ -142,6 +142,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const closeCart = useCallback(() => setIsOpen(false), []);
 
   const openAmountPicker = useCallback((card: GiftCard) => {
+    if (!card.inStock) return;
     setPickerCard(card);
   }, []);
 
@@ -150,6 +151,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addItem = useCallback((input: AddItemInput) => {
+    if (!input.card.inStock) return;
     dispatch({ type: 'ADD_ITEM', input });
     setPickerCard(null);
     setIsOpen(true);

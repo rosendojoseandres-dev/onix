@@ -525,6 +525,49 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
         </svg>
       );
 
+    case 'target':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="8.8" stroke="#FFFFFF" strokeWidth="3.2" />
+          <circle cx="12" cy="12" r="3.2" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case 'chilis':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            fill="#EE2722"
+            d="M17.8 8.2c-1.5-.3-2.9.8-3.8 2.4-1.5 2.7-3.8 4.8-7.4 5.2-1.7.2-3-.3-4.1-1.1.8 2.8 3.6 4.8 7.3 4.6 4.8-.2 8.7-3.4 9.9-7.9.4-1.7-.3-2.9-1.9-3.2z"
+          />
+          <path
+            d="M17.8 8.4c.7-1.8 1.9-3 3.5-3.3"
+            stroke="#54B948"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'jd-sports':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="#FFFFFF" strokeWidth="1.8" />
+          <text
+            x="12"
+            y="15.6"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="10.2"
+            fontWeight="900"
+            letterSpacing="-0.4"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            JD
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

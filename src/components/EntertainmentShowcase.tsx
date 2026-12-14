@@ -16,12 +16,12 @@ const HIGHLIGHTS = [
 const FEATURED_LIFESTYLE_IDS = [
   'netflix',
   'spotify',
-  'amazon',
-  'apple',
   'google-play',
+  'target',
+  'best-buy',
+  'uber-eats',
   'airbnb',
   'starbucks',
-  'sephora',
 ];
 
 export default function EntertainmentShowcase() {

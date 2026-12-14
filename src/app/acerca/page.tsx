@@ -19,7 +19,7 @@ import { getGiftCardById } from '@/data/giftCards';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 const METRICS = [
-  { value: '220+', label: 'Marcas oficiales disponibles' },
+  { value: '230+', label: 'Marcas oficiales disponibles' },
   { value: '$10–$100', label: 'Denominaciones listas para canjear' },
   { value: '< 5 min', label: 'Tiempo promedio de entrega digital' },
   { value: '0', label: 'Formularios largos o registros' },

@@ -34,29 +34,37 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
       <Link href={`/catalogo/${card.id}`} className="relative flex flex-col">
         {/* Card artwork (centered brand logo, no dollar amount) */}
         <div className="relative p-2.5 pb-0 sm:p-4 sm:pb-0">
-          <div className="transition-transform duration-300 ease-out md:group-hover:scale-[1.015]">
+          <div className={`transition-transform duration-300 ease-out md:group-hover:scale-[1.015] ${!card.inStock ? 'opacity-80' : ''}`}>
             <GiftCardVisual
               card={card}
               size="card"
-              shine
-              hideCornerMark={Boolean(card.isNew || card.isPopular)}
+              shine={card.inStock}
+              hideCornerMark={!card.inStock || Boolean(card.isNew || card.isPopular)}
             />
           </div>
 
           {/* Badges — top-right */}
-          {(card.isNew || card.isPopular) && (
-            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex gap-1 sm:gap-1.5">
-              {card.isNew && (
-                <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold text-black bg-white rounded-full shadow">
-                  Nuevo
-                </span>
-              )}
-              {card.isPopular && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-medium text-white bg-black/70 border border-white/15 rounded-full">
-                  <Flame size={10} /> Popular
-                </span>
-              )}
+          {!card.inStock ? (
+            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex">
+              <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold text-red-400 bg-black/85 border border-red-500/35 rounded-full shadow">
+                Agotado
+              </span>
             </div>
+          ) : (
+            (card.isNew || card.isPopular) && (
+              <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex gap-1 sm:gap-1.5">
+                {card.isNew && (
+                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold text-black bg-white rounded-full shadow">
+                    Nuevo
+                  </span>
+                )}
+                {card.isPopular && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-medium text-white bg-black/70 border border-white/15 rounded-full">
+                    <Flame size={10} /> Popular
+                  </span>
+                )}
+              </div>
+            )
           )}
         </div>
 
@@ -74,8 +82,8 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
 
       {/* Sleek, compact action footer */}
       <div className="px-3 pb-3 pt-2.5 sm:px-5 sm:pb-4 sm:pt-3.5 mt-auto flex items-center justify-between gap-2">
-        <span className="hidden sm:inline text-xs font-medium text-emerald-400/90">
-          {card.inStock ? `Hasta ${MAX_DISCOUNT_PERCENT}% dto.` : 'Código digital'}
+        <span className={`hidden sm:inline text-xs font-medium ${card.inStock ? 'text-emerald-400/90' : 'text-zinc-500'}`}>
+          {card.inStock ? `Hasta ${MAX_DISCOUNT_PERCENT}% dto.` : 'Sin disponibilidad'}
         </span>
         <button
           type="button"

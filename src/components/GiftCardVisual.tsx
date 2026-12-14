@@ -80,13 +80,15 @@ export default function GiftCardVisual({
 
   return (
     <div
-      className={`relative w-full aspect-[1.586/1] overflow-hidden ${s.radius} border border-white/15 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] isolate ${className}`}
+      className={`relative w-full aspect-[1.586/1] overflow-hidden ${s.radius} border border-white/15 shadow-[0_18px_36px_-15px_rgba(0,0,0,0.7)] ${className}`}
       style={{ background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)` }}
     >
-      {/* Accent glow */}
+      {/* Zero-cost radial accent glow (replaces GPU-heavy filter:blur-3xl across 50+ cards) */}
       <div
-        className="absolute -top-1/3 -right-1/4 w-3/4 h-[120%] rounded-full blur-3xl opacity-40 pointer-events-none"
-        style={{ background: accent }}
+        className="absolute inset-0 opacity-45 pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 88% 14%, ${accent} 0%, transparent 62%)`,
+        }}
       />
 
       {/* Decorative concentric rings */}
@@ -115,7 +117,7 @@ export default function GiftCardVisual({
       <div className={`relative z-10 h-full flex flex-col justify-between ${s.pad}`}>
         <div className="flex items-start justify-between gap-2">
           <span
-            className={`${s.wordmark} font-bold text-white leading-none drop-shadow-sm ${
+            className={`${s.wordmark} font-bold text-white leading-none [text-shadow:0_1px_2px_rgba(0,0,0,0.3)] ${
               card.wordmarkUppercase ? 'uppercase tracking-[0.12em]' : 'tracking-tight'
             }`}
           >
@@ -138,7 +140,7 @@ export default function GiftCardVisual({
             <br />
             <span className="text-white/55 font-normal">Digital · {card.region}</span>
           </div>
-          <span className={`${s.amount} font-bold text-white leading-none tabular-nums drop-shadow`}>
+          <span className={`${s.amount} font-bold text-white leading-none tabular-nums [text-shadow:0_1px_3px_rgba(0,0,0,0.35)]`}>
             {amount !== undefined ? formatPrice(amount) : card.currency}
           </span>
         </div>

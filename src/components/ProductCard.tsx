@@ -25,23 +25,24 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
 
   return (
     <motion.div
-      initial={disableEntranceAnimation ? false : { opacity: 0, y: 20 }}
+      initial={disableEntranceAnimation ? false : { opacity: 0, y: 10 }}
       whileInView={disableEntranceAnimation ? undefined : { opacity: 1, y: 0 }}
-      viewport={disableEntranceAnimation ? undefined : { once: true }}
-      transition={{ duration: 0.5 }}
-      whileHover={{ y: -5 }}
-      className="group relative flex flex-col h-full bg-zinc-900/50 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden hover:border-white/20 transition-colors duration-300"
+      viewport={disableEntranceAnimation ? undefined : { once: true, margin: '-30px' }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative flex flex-col h-full bg-zinc-900/65 border border-white/[0.08] rounded-xl sm:rounded-2xl overflow-hidden hover:border-white/20 md:hover:-translate-y-1 transition-[transform,border-color] duration-300 ease-out"
     >
-      {/* Brand glow on hover */}
+      {/* Subtle brand glow on hover (pure radial-gradient, zero filter:blur GPU cost) */}
       <div
-        className="absolute -top-20 left-1/2 -translate-x-1/2 w-3/4 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-25 transition-opacity duration-500 pointer-events-none"
-        style={{ background: card.theme.accent }}
+        className="absolute -top-12 left-1/2 -translate-x-1/2 w-full h-44 opacity-0 group-hover:opacity-25 transition-opacity duration-500 pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse at center, ${card.theme.accent} 0%, transparent 70%)`,
+        }}
       />
 
       <Link href={`/catalogo/${card.id}`} className="relative flex flex-col">
         {/* Card artwork */}
         <div className="relative p-2.5 pb-0 sm:p-4 sm:pb-0">
-          <div className="transition-transform duration-500 group-hover:-rotate-1 group-hover:scale-[1.02]">
+          <div className="transition-transform duration-300 ease-out md:group-hover:scale-[1.015]">
             <GiftCardVisual
               card={card}
               amount={amount}
@@ -60,7 +61,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
                 </span>
               )}
               {card.isPopular && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-medium text-white bg-black/70 border border-white/15 rounded-full">
                   <Flame size={10} /> Popular
                 </span>
               )}
@@ -91,7 +92,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
                 aria-checked={active}
                 onClick={() => setAmount(value)}
                 disabled={!card.inStock}
-                className={`relative z-10 px-2 py-1 sm:min-w-[48px] sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold tabular-nums border transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed ${
+                className={`relative z-10 px-2 py-1 sm:min-w-[48px] sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold tabular-nums border transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed ${
                   active
                     ? 'bg-white text-black border-white'
                     : 'bg-white/[0.03] text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
@@ -104,7 +105,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
           {hiddenCount > 0 && (
             <Link
               href={`/catalogo/${card.id}`}
-              className="relative z-10 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold text-zinc-500 border border-dashed border-white/10 hover:text-white hover:border-white/30 transition-colors"
+              className="relative z-10 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold text-zinc-500 border border-dashed border-white/10 hover:text-white hover:border-white/30 transition-colors duration-150"
             >
               +{hiddenCount}
             </Link>
@@ -112,7 +113,7 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
         </div>
       </div>
 
-      {/* Price + Add to bag (stacked on mobile 2-col, side-by-side from sm up) */}
+      {/* Price + Add to bag */}
       <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 sm:pt-4 mt-auto flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
         <div className="flex items-baseline justify-between sm:block">
           <p className="text-[11px] sm:text-xs text-zinc-500 sm:mb-0.5">Pagas</p>

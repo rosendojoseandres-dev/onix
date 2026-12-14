@@ -8,49 +8,25 @@ import { formatPrice, getCategoryLabel } from '@/data/giftCards';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import GiftCardVisual from './GiftCardVisual';
 
-// =========================================
-// ANIMATION VARIANTS
-// =========================================
+const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const overlayVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
-  exit: { opacity: 0, transition: { duration: 0.2, delay: 0.05 } },
+  visible: { opacity: 1, transition: { duration: 0.24, ease: EASE_SMOOTH } },
+  exit: { opacity: 0, transition: { duration: 0.2, ease: EASE_SMOOTH } },
 };
 
 const panelVariants = {
   hidden: { x: '100%' },
   visible: {
     x: 0,
-    transition: { type: 'spring' as const, damping: 28, stiffness: 300 },
+    transition: { duration: 0.3, ease: EASE_SMOOTH },
   },
   exit: {
     x: '100%',
-    transition: { duration: 0.25, ease: [0.4, 0, 1, 1] as const },
+    transition: { duration: 0.24, ease: EASE_SMOOTH },
   },
 };
-
-const itemVariants = {
-  hidden: { opacity: 0, x: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: {
-      delay: 0.08 + i * 0.05,
-      duration: 0.4,
-      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-    },
-  }),
-  exit: {
-    opacity: 0,
-    x: 40,
-    transition: { duration: 0.2 },
-  },
-};
-
-// =========================================
-// SUB-COMPONENTS
-// =========================================
 
 function QuantityControl({
   quantity,
@@ -60,26 +36,21 @@ function QuantityControl({
   onUpdate: (newQuantity: number) => void;
 }) {
   return (
-    <div className="flex items-center gap-0 rounded-xl bg-zinc-800/60 border border-white/[0.04] overflow-hidden">
+    <div className="flex items-center gap-0 rounded-xl bg-zinc-800/60 border border-white/[0.05] overflow-hidden">
       <button
         onClick={() => onUpdate(quantity - 1)}
-        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all"
+        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
         aria-label="Disminuir cantidad"
       >
         <Minus size={14} />
       </button>
-      <motion.span
-        key={quantity}
-        initial={{ scale: 0.5, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="w-8 h-8 flex items-center justify-center text-sm font-semibold text-white tabular-nums"
-      >
+      <span className="w-8 h-8 flex items-center justify-center text-sm font-semibold text-white tabular-nums">
         {quantity}
-      </motion.span>
+      </span>
       <button
         onClick={() => onUpdate(quantity + 1)}
         disabled={quantity >= MAX_QUANTITY}
-        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-40 disabled:hover:bg-transparent"
+        className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         aria-label="Aumentar cantidad"
       >
         <Plus size={14} />
@@ -90,31 +61,25 @@ function QuantityControl({
 
 function CartItemRow({
   item,
-  index,
   onUpdateQuantity,
   onRemove,
 }: {
   item: CartItem;
-  index: number;
   onUpdateQuantity: (lineId: string, quantity: number) => void;
   onRemove: (lineId: string) => void;
 }) {
   return (
     <motion.div
-      layout
-      variants={itemVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-      custom={index}
-      className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04] hover:border-white/[0.08] transition-all duration-300"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+      className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/55 border border-white/[0.05] hover:border-white/[0.1] transition-colors duration-200"
     >
-      {/* Card thumbnail */}
       <div className="w-24 sm:w-28 shrink-0 self-start">
         <GiftCardVisual card={item.card} amount={item.amount} size="xs" />
       </div>
 
-      {/* Details */}
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
           <h4 className="text-sm font-semibold text-[#f4f4f4] truncate pr-2">
@@ -128,7 +93,6 @@ function CartItemRow({
           </span>
         </div>
 
-        {/* Bottom row: quantity + remove */}
         <div className="flex items-center justify-between mt-2 sm:mt-3">
           <QuantityControl
             quantity={item.quantity}
@@ -136,7 +100,7 @@ function CartItemRow({
           />
           <button
             onClick={() => onRemove(item.lineId)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-red-400 hover:bg-red-500/10 transition-all duration-200"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-red-400 hover:bg-red-500/10 transition-colors duration-150"
             aria-label={`Eliminar ${item.card.name}`}
           >
             <Trash2 size={14} />
@@ -149,22 +113,12 @@ function CartItemRow({
 
 function EmptyCart({ onClose }: { onClose: () => void }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.15, duration: 0.5 }}
-      className="flex-1 flex flex-col items-center justify-center px-6 text-center"
-    >
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative mb-6"
-      >
-        <div className="w-20 h-20 rounded-full bg-zinc-900/60 border border-white/[0.06] flex items-center justify-center">
-          <ShoppingBag size={32} className="text-zinc-600" />
+    <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
+      <div className="relative mb-6">
+        <div className="w-20 h-20 rounded-full bg-zinc-900/70 border border-white/[0.06] flex items-center justify-center">
+          <ShoppingBag size={30} className="text-zinc-500" />
         </div>
-        <div className="absolute inset-0 rounded-full bg-white/5 blur-xl" />
-      </motion.div>
+      </div>
 
       <h3 className="text-lg font-semibold text-[#f4f4f4] mb-2">
         Tu bolsa está vacía
@@ -173,22 +127,17 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         Explora nuestras tarjetas de regalo y agrega las que más te gusten
       </p>
 
-      <motion.button
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
+      <button
+        type="button"
         onClick={onClose}
-        className="px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] hover:border-white/[0.15] transition-all duration-300 flex items-center gap-2"
+        className="px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
       >
         <Gift size={16} />
         Explorar tarjetas
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 }
-
-// =========================================
-// MAIN COMPONENT
-// =========================================
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -223,52 +172,44 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             variants={overlayVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
             onClick={onClose}
-            className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] bg-black/65"
           />
 
-          {/* Drawer Panel */}
           <motion.div
             variants={panelVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed top-0 right-0 bottom-0 z-[90] w-full sm:w-[420px] md:w-[460px] bg-zinc-950/95 backdrop-blur-xl border-l border-white/[0.06] flex flex-col"
+            className="fixed top-0 right-0 bottom-0 z-[90] w-full sm:w-[420px] md:w-[460px] bg-zinc-950 border-l border-white/[0.07] flex flex-col will-change-transform"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-white/[0.06] shrink-0">
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-semibold text-[#f4f4f4]">Tu bolsa</h2>
                 {totalItems > 0 && (
-                  <motion.span
-                    key={totalItems}
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring' as const, stiffness: 400, damping: 15 }}
-                    className="text-[11px] font-bold bg-white/10 text-white border border-white/10 px-2.5 py-0.5 rounded-full"
-                  >
+                  <span className="text-[11px] font-bold bg-white/10 text-white border border-white/10 px-2.5 py-0.5 rounded-full tabular-nums">
                     {totalItems} {totalItems === 1 ? 'tarjeta' : 'tarjetas'}
-                  </motion.span>
+                  </span>
                 )}
               </div>
               <div className="flex items-center gap-2">
                 {items.length > 0 && (
                   <button
                     onClick={clearCart}
-                    className="text-xs text-zinc-600 hover:text-red-400 transition-colors px-2 py-1"
+                    className="text-xs text-zinc-500 hover:text-red-400 transition-colors px-2 py-1"
                   >
                     Vaciar
                   </button>
                 )}
                 <button
                   onClick={onClose}
-                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-all"
+                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                   aria-label="Cerrar bolsa"
                 >
                   <X size={18} />
@@ -281,12 +222,11 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <EmptyCart onClose={onClose} />
             ) : (
               <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-3 scrollbar-thin">
-                <AnimatePresence mode="popLayout">
-                  {items.map((item, index) => (
+                <AnimatePresence initial={false}>
+                  {items.map((item) => (
                     <CartItemRow
                       key={item.lineId}
                       item={item}
-                      index={index}
                       onUpdateQuantity={updateQuantity}
                       onRemove={removeItem}
                     />
@@ -306,29 +246,21 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   <div className="h-px bg-white/[0.06] my-1" />
                   <div className="flex items-center justify-between">
                     <span className="text-base font-semibold text-[#f4f4f4]">Total a pagar</span>
-                    <motion.span
-                      key={totalPrice}
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className="text-xl font-bold text-white tabular-nums"
-                    >
+                    <span className="text-xl font-bold text-white tabular-nums">
                       {formatPrice(totalPrice)}
-                    </motion.span>
+                    </span>
                   </div>
                 </div>
 
-                {/* Direct WhatsApp Order Button */}
-                <motion.a
+                <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-base flex items-center justify-center gap-2.5 shadow-lg hover:shadow-xl hover:shadow-[#25D366]/15 transition-all"
+                  className="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-base flex items-center justify-center gap-2.5 shadow-lg transition-all duration-200"
                 >
                   <MessageCircle size={19} className="fill-black/10" />
                   Pedir por WhatsApp
-                </motion.a>
+                </a>
 
                 <p className="text-[11px] text-zinc-500 text-center leading-relaxed">
                   Se enviará tu pedido con las tarjetas y montos seleccionados para atenderte y finalizar el pago en WhatsApp.

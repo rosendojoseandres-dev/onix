@@ -16,49 +16,27 @@ import {
 import { useCart } from '@/store/cart-context';
 import GiftCardVisual from './GiftCardVisual';
 
-// =========================================
-// ANIMATION VARIANTS
-// =========================================
+const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const overlayVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
+  visible: { opacity: 1, transition: { duration: 0.2, ease: EASE_SMOOTH } },
+  exit: { opacity: 0, transition: { duration: 0.16, ease: EASE_SMOOTH } },
 };
 
 const panelVariants = {
-  hidden: { y: -30, opacity: 0, filter: 'blur(10px)' },
+  hidden: { y: -12, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    filter: 'blur(0px)',
-    transition: { type: 'spring' as const, damping: 25, stiffness: 300 },
+    transition: { duration: 0.24, ease: EASE_SMOOTH },
   },
   exit: {
-    y: -20,
+    y: -8,
     opacity: 0,
-    filter: 'blur(8px)',
-    transition: { duration: 0.2 },
+    transition: { duration: 0.16, ease: EASE_SMOOTH },
   },
 };
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 15, filter: 'blur(6px)' },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: {
-      delay: 0.05 + i * 0.04,
-      duration: 0.4,
-      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-    },
-  }),
-};
-
-// =========================================
-// SUB-COMPONENTS
-// =========================================
 
 function CategoryChip({
   category,
@@ -70,29 +48,26 @@ function CategoryChip({
   onClick: () => void;
 }) {
   return (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <button
+      type="button"
       onClick={onClick}
-      className={`px-4 py-2 rounded-full text-xs font-medium border transition-all duration-300 shrink-0 ${
+      className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors duration-150 shrink-0 ${
         isActive
           ? 'bg-white/10 border-white/20 text-white'
           : 'bg-transparent border-white/[0.06] text-zinc-500 hover:text-zinc-300 hover:border-white/[0.12]'
       }`}
     >
       {category.label}
-    </motion.button>
+    </button>
   );
 }
 
 function GiftCardResult({
   card,
-  index,
   onAddToCart,
   onClose,
 }: {
   card: GiftCard;
-  index: number;
   onAddToCart: (card: GiftCard, amount: number) => void;
   onClose: () => void;
 }) {
@@ -102,24 +77,16 @@ function GiftCardResult({
   const handleAdd = () => {
     onAddToCart(card, quickAmount);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
+    setTimeout(() => setAdded(false), 1200);
   };
 
   return (
-    <motion.div
-      variants={itemVariants}
-      initial="hidden"
-      animate="visible"
-      custom={index}
-      className="group relative flex items-center gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04] hover:border-white/[0.1] hover:bg-zinc-900/60 transition-all duration-300"
-    >
+    <div className="group relative flex items-center gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/75 border border-white/[0.05] hover:border-white/[0.12] hover:bg-zinc-900 transition-colors duration-150">
       <Link href={`/catalogo/${card.id}`} onClick={onClose} className="flex flex-1 min-w-0 items-center gap-4">
-        {/* Card thumbnail */}
-        <div className="w-24 sm:w-28 shrink-0 transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-105">
+        <div className="w-24 sm:w-28 shrink-0 transition-transform duration-200 ease-out md:group-hover:scale-[1.03]">
           <GiftCardVisual card={card} size="xs" />
         </div>
 
-        {/* Info */}
         <div className="flex-1 min-w-0">
           <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
           <p className="text-xs text-zinc-500 mt-0.5">
@@ -132,37 +99,31 @@ function GiftCardResult({
         </div>
       </Link>
 
-      {/* Quick add */}
-      <motion.button
-        whileHover={card.inStock ? { scale: 1.05 } : undefined}
-        whileTap={card.inStock ? { scale: 0.95 } : undefined}
+      <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           handleAdd();
         }}
         disabled={!card.inStock}
-        className={`h-10 sm:h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold tabular-nums transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed ${
+        className={`h-10 sm:h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold tabular-nums active:scale-[0.97] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed ${
           added
             ? 'bg-emerald-500/20 border border-emerald-500/30 text-emerald-400'
-            : 'bg-white/[0.04] border border-white/[0.06] text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.12]'
+            : 'bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-white/[0.09] hover:border-white/[0.15]'
         }`}
         aria-label={`Agregar ${card.name} de ${formatPrice(quickAmount)} a la bolsa`}
       >
-        {added ? <Check size={15} strokeWidth={3} /> : <ShoppingBag size={15} />}
+        {added ? <Check size={15} strokeWidth={2.75} /> : <ShoppingBag size={15} />}
         {formatPrice(quickAmount)}
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 }
 
 function EmptyState({ query }: { query: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="text-center py-12 sm:py-16"
-    >
-      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-zinc-900/60 border border-white/[0.06] flex items-center justify-center">
+    <div className="text-center py-12 sm:py-16">
+      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-zinc-900/70 border border-white/[0.06] flex items-center justify-center">
         <Search size={24} className="text-zinc-600" />
       </div>
       <p className="text-zinc-400 text-sm mb-1">
@@ -172,13 +133,9 @@ function EmptyState({ query }: { query: string }) {
       <p className="text-zinc-600 text-xs mt-3">
         Intenta con otros términos o explora nuestras categorías
       </p>
-    </motion.div>
+    </div>
   );
 }
-
-// =========================================
-// MAIN COMPONENT
-// =========================================
 
 interface SearchOverlayProps {
   isOpen: boolean;
@@ -197,16 +154,13 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     onClose();
   }, [onClose]);
 
-  // Focus input on open
   useEffect(() => {
     if (isOpen) {
-      // Small delay so the animation starts first
-      const timer = setTimeout(() => inputRef.current?.focus(), 150);
+      const timer = setTimeout(() => inputRef.current?.focus(), 80);
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
-  // Close on Escape
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) handleClose();
@@ -215,7 +169,6 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, handleClose]);
 
-  // Prevent body scroll when open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -227,7 +180,6 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     };
   }, [isOpen]);
 
-  // Filtered results
   const results = useMemo(() => {
     const cat = activeCategory === 'all' ? undefined : activeCategory;
     return searchGiftCards(query, cat);
@@ -248,40 +200,35 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             variants={overlayVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
             onClick={handleClose}
-            className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-md"
+            className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm"
           />
 
-          {/* Panel */}
           <motion.div
             variants={panelVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-x-0 top-0 z-[90] max-h-[100dvh] overflow-y-auto"
+            className="fixed inset-x-0 top-0 z-[90] max-h-[100dvh] overflow-y-auto will-change-transform"
           >
             <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-10">
-              {/* Close button */}
               <div className="flex justify-end mb-4">
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                <button
+                  type="button"
                   onClick={handleClose}
-                  className="w-10 h-10 rounded-full bg-zinc-900/60 border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/[0.12] transition-all"
+                  className="w-10 h-10 rounded-full bg-zinc-900 border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-colors"
                   aria-label="Cerrar búsqueda"
                 >
                   <X size={18} />
-                </motion.button>
+                </button>
               </div>
 
-              {/* Search input */}
-              <div className="relative mb-6">
+              <div className="relative mb-5">
                 <Search
                   size={20}
                   className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none"
@@ -292,13 +239,14 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar tarjetas: PlayStation, Netflix, Amazon..."
-                  className="w-full pl-14 pr-5 py-4 sm:py-5 rounded-2xl bg-zinc-900/60 backdrop-blur-xl border border-white/[0.06] focus:border-white/[0.15] text-white text-base sm:text-lg placeholder:text-zinc-600 outline-none transition-all duration-300 shadow-lg focus:shadow-xl"
+                  className="w-full pl-14 pr-10 py-4 sm:py-5 rounded-2xl bg-zinc-900 border border-white/[0.08] focus:border-white/20 text-white text-base sm:text-lg placeholder:text-zinc-600 outline-none transition-colors duration-200 shadow-lg"
                   id="search-input"
                 />
                 {query && (
                   <button
+                    type="button"
                     onClick={() => setQuery('')}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-300 transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
                     aria-label="Limpiar búsqueda"
                   >
                     <X size={16} />
@@ -306,7 +254,6 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 )}
               </div>
 
-              {/* Category chips */}
               <div className="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
                 {allCategories.map((cat) => (
                   <CategoryChip
@@ -318,19 +265,17 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 ))}
               </div>
 
-              {/* Results */}
               <div className="space-y-2 sm:space-y-3">
                 {results.length > 0 ? (
                   <>
-                    <p className="text-xs text-zinc-600 mb-3 px-1">
+                    <p className="text-xs text-zinc-500 mb-3 px-1">
                       {results.length} {results.length === 1 ? 'resultado' : 'resultados'}
                       {hasQuery && <> para &ldquo;{query}&rdquo;</>}
                     </p>
-                    {results.map((card, index) => (
+                    {results.map((card) => (
                       <GiftCardResult
                         key={card.id}
                         card={card}
-                        index={index}
                         onAddToCart={handleAddToCart}
                         onClose={handleClose}
                       />

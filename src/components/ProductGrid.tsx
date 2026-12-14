@@ -7,27 +7,21 @@ import GiftCardVisual from './GiftCardVisual';
 
 export default function ProductGrid() {
   return (
-    <section className="w-full py-20 sm:py-24 bg-black relative z-10">
+    <section className="w-full py-20 sm:py-24 bg-transparent relative z-10">
       <div className="max-w-[95%] mx-auto px-2.5 sm:px-4">
         <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="text-2xl sm:text-4xl font-semibold text-white tracking-tight"
           >
             Todas las plataformas
           </motion.h2>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="shrink-0"
-          >
-            <Link href="/catalogo" className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors">
-              Ir al catálogo &rarr;
-            </Link>
-          </motion.div>
+          <Link href="/catalogo" className="shrink-0 text-sm font-semibold text-zinc-400 hover:text-white transition-colors duration-200">
+            Ir al catálogo &rarr;
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
@@ -37,16 +31,16 @@ export default function ProductGrid() {
             return (
               <motion.div
                 key={card.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.04 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{ duration: 0.38, delay: Math.min(index * 0.025, 0.15), ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link
                   href={`/catalogo/${card.id}`}
-                  className="group flex flex-col sm:flex-row sm:items-center p-3 sm:p-4 bg-zinc-900/40 backdrop-blur-xl border border-white/5 rounded-xl sm:rounded-2xl hover:bg-zinc-800/50 hover:border-white/20 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] h-full"
+                  className="group flex flex-col sm:flex-row sm:items-center p-3 sm:p-4 bg-zinc-900/60 border border-white/[0.06] rounded-xl sm:rounded-2xl hover:bg-zinc-900/85 hover:border-white/20 transition-colors duration-200 h-full"
                 >
-                  <div className="w-full sm:w-24 shrink-0 transition-transform duration-500 group-hover:sm:-rotate-2 group-hover:scale-[1.02] sm:group-hover:scale-105">
+                  <div className="w-full sm:w-24 shrink-0 transition-transform duration-300 ease-out md:group-hover:scale-[1.03]">
                     <GiftCardVisual card={card} size="xs" />
                   </div>
 

@@ -28,7 +28,10 @@ const TwitterIcon = ({ size }: { size: number }) => (
 export default function Footer() {
   return (
     <footer className="relative bg-zinc-950 border-t border-white/[0.06] overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-white/[0.03] blur-[100px] pointer-events-none" />
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[260px] pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at top, rgba(255,255,255,0.035) 0%, transparent 70%)' }}
+      />
 
       <div className="relative z-10 max-w-[95%] mx-auto px-4 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">

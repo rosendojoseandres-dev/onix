@@ -60,7 +60,7 @@ export default function AcercaDePage() {
   return (
     <>
       <ScrollBackground />
-      <main className="min-h-screen flex flex-col relative overflow-x-hidden">
+      <main className="min-h-screen flex flex-col relative overflow-x-clip">
         <Navbar />
 
         {/* Hero */}
@@ -89,15 +89,15 @@ export default function AcercaDePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Bento 1: Visual Story Showcase (7 cols) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 overflow-hidden backdrop-blur-2xl flex flex-col justify-between"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 relative rounded-[2rem] bg-zinc-950/85 border border-white/[0.07] p-6 sm:p-10 overflow-hidden flex flex-col justify-between"
             >
               <div
-                className="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full blur-[130px] opacity-20 pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.4) 0%, transparent 70%)' }}
+                className="absolute -top-32 -left-24 w-[32rem] h-[32rem] pointer-events-none"
+                style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 68%)' }}
               />
 
               {/* Layered cards visual stage */}
@@ -134,15 +134,15 @@ export default function AcercaDePage() {
 
             {/* Bento 2: Architectural Metrics Panel (5 cols) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="lg:col-span-5 relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 overflow-hidden backdrop-blur-2xl flex flex-col justify-between"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 relative rounded-[2rem] bg-zinc-950/85 border border-white/[0.07] p-6 sm:p-10 overflow-hidden flex flex-col justify-between"
             >
               <div
-                className="absolute -bottom-32 -right-24 w-[24rem] h-[24rem] rounded-full blur-[130px] opacity-15 pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.4) 0%, transparent 70%)' }}
+                className="absolute -bottom-32 -right-24 w-[28rem] h-[28rem] pointer-events-none"
+                style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 68%)' }}
               />
 
               <div className="mb-8">
@@ -284,7 +284,10 @@ export default function AcercaDePage() {
         {/* Closing Banner */}
         <section className="px-4 pb-28 max-w-[95%] mx-auto w-full">
           <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/90 border border-white/[0.08] p-8 sm:p-14 overflow-hidden">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-white/[0.04] blur-[100px] pointer-events-none rounded-full" />
+            <div
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[240px] pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse at top, rgba(255,255,255,0.05) 0%, transparent 70%)' }}
+            />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-xl">

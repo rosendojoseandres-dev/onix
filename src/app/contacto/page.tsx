@@ -162,7 +162,7 @@ export default function ContactPage() {
   return (
     <>
       <ScrollBackground />
-      <main className="min-h-screen flex flex-col relative overflow-x-hidden">
+      <main className="min-h-screen flex flex-col relative overflow-x-clip">
         <Navbar />
 
         {/* Hero */}
@@ -195,11 +195,10 @@ export default function ContactPage() {
                 href={channel.href}
                 target={channel.external ? '_blank' : undefined}
                 rel={channel.external ? 'noopener noreferrer' : undefined}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                whileHover={{ y: -3 }}
-                className="group relative rounded-[2rem] bg-zinc-950/80 border border-white/[0.07] hover:border-white/20 p-6 sm:p-8 backdrop-blur-2xl transition-colors flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative rounded-[2rem] bg-zinc-950/85 border border-white/[0.07] hover:border-white/20 md:hover:-translate-y-0.5 p-6 sm:p-8 transition-[transform,border-color] duration-200 flex flex-col justify-between"
               >
                 <div className="flex items-start justify-between gap-4 mb-6">
                   <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:bg-white group-hover:text-black text-zinc-200 transition-colors">
@@ -223,10 +222,10 @@ export default function ContactPage() {
 
         {/* Main Split Container: Message Composer + FAQ */}
         <section className="flex-1 px-4 pt-2 pb-28 max-w-[95%] mx-auto w-full">
-          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/80 border border-white/[0.07] p-6 sm:p-10 lg:p-14 overflow-hidden backdrop-blur-2xl">
+          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] bg-zinc-950/85 border border-white/[0.07] p-6 sm:p-10 lg:p-14 overflow-hidden">
             <div
-              className="absolute -top-40 left-1/3 w-[32rem] h-[32rem] rounded-full blur-[150px] opacity-15 pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%)' }}
+              className="absolute -top-36 left-1/3 w-[34rem] h-[34rem] pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.045) 0%, transparent 68%)' }}
             />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">

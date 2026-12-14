@@ -103,7 +103,7 @@ export default function GiftCardDetailPage() {
     <>
       <ScrollBackground />
 
-      <main className="min-h-screen flex flex-col relative overflow-x-hidden">
+      <main className="min-h-screen flex flex-col relative overflow-x-clip">
         <Navbar />
 
         <section className="flex-1 pt-32 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
@@ -115,26 +115,28 @@ export default function GiftCardDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Left: Card artwork */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="lg:sticky lg:top-28 self-start"
             >
-              <div className="relative rounded-3xl bg-zinc-900/40 border border-white/10 p-6 sm:p-12 overflow-hidden">
+              <div className="relative rounded-3xl bg-zinc-900/50 border border-white/10 p-6 sm:p-12 overflow-hidden">
                 <div
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 rounded-full blur-[100px] opacity-30 pointer-events-none"
-                  style={{ background: card.theme.accent }}
+                  className="absolute inset-0 opacity-30 pointer-events-none"
+                  style={{
+                    background: `radial-gradient(circle at 50% 50%, ${card.theme.accent} 0%, transparent 65%)`,
+                  }}
                 />
                 <motion.div
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] aspect-square rounded-full border border-dashed border-white/[0.07] pointer-events-none"
+                  transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] aspect-square rounded-full border border-dashed border-white/[0.07] pointer-events-none will-change-transform"
                 />
 
                 <motion.div
-                  animate={{ y: [-6, 6, -6], rotate: [-1.5, 1.5, -1.5] }}
+                  animate={{ y: [-4, 4, -4] }}
                   transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
-                  className="relative group"
+                  className="relative group will-change-transform"
                 >
                   <GiftCardVisual card={card} amount={amount} size="lg" shine />
                 </motion.div>
@@ -159,9 +161,9 @@ export default function GiftCardDetailPage() {
 
             {/* Right: Details */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col"
             >
               <div className="mb-6">

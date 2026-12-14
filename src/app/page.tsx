@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <ScrollBackground />
 
-      <main className="min-h-screen overflow-x-hidden relative">
+      <main className="min-h-screen overflow-x-clip relative">
         <Navbar />
 
         {/* Hub principal sin textos superiores ni botones */}

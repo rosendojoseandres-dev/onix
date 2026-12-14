@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useMemo } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Search, ChevronDown, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -111,9 +111,9 @@ function CatalogContent() {
       {/* Hero Header */}
       <section className="pt-32 pb-8 sm:pt-40 sm:pb-12 px-4 max-w-[95%] mx-auto w-full relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#f4f4f4] mb-5 leading-[1.05]">
@@ -140,9 +140,9 @@ function CatalogContent() {
       {/* Categories */}
       <section className="pb-6 px-4 max-w-[95%] mx-auto w-full relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="flex gap-2 sm:gap-3 overflow-x-auto scrollbar-hide pb-2 -mx-1 px-1"
         >
           {allCategories.map((cat) => {
@@ -175,7 +175,7 @@ function CatalogContent() {
       {/* Filters and Grid */}
       <section className="flex-1 px-2.5 sm:px-4 pb-24 max-w-[95%] mx-auto w-full relative z-10">
         {/* Toolbar */}
-        <div className="mb-8 z-20 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between bg-zinc-900/40 border border-white/[0.05] p-4 rounded-2xl backdrop-blur-md">
+        <div className="mb-8 z-20 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between bg-zinc-900/75 border border-white/[0.06] p-4 rounded-2xl">
           <div className="relative w-full lg:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
             <input
@@ -249,24 +249,20 @@ function CatalogContent() {
         </p>
 
         {/* Grid */}
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredCards.map((card) => (
-              <motion.div
-                key={card.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-              >
-                <ProductCard card={card} disableEntranceAnimation />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
+          {filteredCards.map((card) => (
+            <motion.div
+              key={card.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <ProductCard card={card} disableEntranceAnimation />
+            </motion.div>
+          ))}
 
           {filteredCards.length === 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full py-20 text-center">
+            <div className="col-span-full py-20 text-center">
               <p className="text-zinc-500 text-lg mb-4">No encontramos tarjetas con esos filtros.</p>
               <button
                 onClick={resetFilters}
@@ -274,9 +270,9 @@ function CatalogContent() {
               >
                 Limpiar filtros
               </button>
-            </motion.div>
+            </div>
           )}
-        </motion.div>
+        </div>
       </section>
     </>
   );
@@ -287,7 +283,7 @@ export default function CatalogPage() {
     <>
       <ScrollBackground />
 
-      <main className="min-h-screen flex flex-col relative overflow-x-hidden">
+      <main className="min-h-screen flex flex-col relative overflow-x-clip">
         <Navbar />
         <Suspense fallback={<div className="flex-1 min-h-screen" />}>
           <CatalogContent />

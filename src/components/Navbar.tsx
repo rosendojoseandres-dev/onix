@@ -16,32 +16,24 @@ const NAV_LINKS = [
   { href: '/contacto', label: 'Contacto' },
 ];
 
+const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const menuOverlay = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
-  exit: { opacity: 0, transition: { duration: 0.2, delay: 0.05 } },
+  visible: { opacity: 1, transition: { duration: 0.24, ease: EASE_SMOOTH } },
+  exit: { opacity: 0, transition: { duration: 0.2, ease: EASE_SMOOTH } },
 };
 
 const menuPanel = {
   hidden: { x: '-100%' },
   visible: {
     x: 0,
-    transition: { type: 'spring' as const, damping: 28, stiffness: 300 },
+    transition: { duration: 0.3, ease: EASE_SMOOTH },
   },
   exit: {
     x: '-100%',
-    transition: { duration: 0.25, ease: [0.4, 0, 1, 1] as const },
+    transition: { duration: 0.24, ease: EASE_SMOOTH },
   },
-};
-
-const menuLinkVariants = {
-  hidden: { opacity: 0, x: -30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: { delay: 0.08 + i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-  }),
-  exit: { opacity: 0, x: -20, transition: { duration: 0.15 } },
 };
 
 export default function Navbar() {
@@ -52,7 +44,11 @@ export default function Navbar() {
   const { totalItems, isOpen: isCartOpen, openCart, closeCart } = useCart();
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setIsScrolled((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -80,19 +76,16 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 transition-[background-color,padding,border-color] duration-500 border-b ${
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 transition-[background-color,padding,border-color] duration-300 ease-out border-b ${
           isScrolled
-            ? 'py-3 sm:py-4 bg-black/60 backdrop-blur-xl border-white/[0.06]'
+            ? 'py-3 sm:py-4 bg-black/75 backdrop-blur-lg border-white/[0.06]'
             : 'py-4 sm:py-6 bg-transparent border-transparent'
         }`}
       >
         <div className="flex items-center gap-3 sm:gap-4">
           <button
-            className="md:hidden text-white/70 hover:text-white transition-colors"
+            className="md:hidden text-white/75 hover:text-white transition-colors"
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="Abrir menú"
           >
@@ -117,7 +110,7 @@ export default function Navbar() {
                     {link.label}
                     <ChevronDown
                       size={14}
-                      className={`transition-transform duration-300 ${isCardsMenuOpen ? 'rotate-180' : ''}`}
+                      className={`transition-transform duration-200 ${isCardsMenuOpen ? 'rotate-180' : ''}`}
                     />
                   </span>
                 </NavLink>
@@ -125,10 +118,10 @@ export default function Navbar() {
                 <AnimatePresence>
                   {isCardsMenuOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 8, filter: 'blur(6px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, y: 6, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.2 }}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.18, ease: EASE_SMOOTH }}
                       className="absolute top-full left-1/2 -translate-x-1/2 pt-4"
                     >
                       <div className="w-[420px] p-2 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl">
@@ -138,9 +131,9 @@ export default function Navbar() {
                               key={cat.id}
                               href={`/catalogo?categoria=${cat.id}`}
                               onClick={() => setIsCardsMenuOpen(false)}
-                              className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.05] transition-colors group"
+                              className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.05] transition-colors duration-150 group"
                             >
-                              <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.06] flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-black transition-colors shrink-0">
+                              <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.06] flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-black transition-colors duration-150 shrink-0">
                                 <cat.icon size={16} />
                               </div>
                               <div>
@@ -153,7 +146,7 @@ export default function Navbar() {
                         <Link
                           href="/catalogo"
                           onClick={() => setIsCardsMenuOpen(false)}
-                          className="mt-1 flex items-center justify-between px-3 py-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors group"
+                          className="mt-1 flex items-center justify-between px-3 py-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors duration-150 group"
                         >
                           <span className="inline-flex items-center gap-2">
                             <LayoutGrid size={14} className="text-zinc-400 group-hover:text-white transition-colors" />
@@ -176,26 +169,26 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3 sm:gap-4 relative">
           <button
-            className="text-white/70 hover:text-white transition-colors"
+            className="text-white/75 hover:text-white transition-colors"
             aria-label="Buscar"
             onClick={() => setIsSearchOpen(true)}
           >
             <Search size={20} />
           </button>
           <button
-            className="relative text-white/70 hover:text-white transition-colors"
+            className="relative text-white/75 hover:text-white transition-colors"
             aria-label="Bolsa"
             onClick={openCart}
           >
             <ShoppingBag size={20} />
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={totalItems}
-                initial={{ scale: 0, opacity: 0 }}
+                initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0, opacity: 0 }}
-                transition={{ type: 'spring' as const, stiffness: 500, damping: 20 }}
-                className={`absolute -top-1.5 -right-1.5 text-[10px] w-[18px] h-[18px] flex items-center justify-center rounded-full font-bold ${
+                exit={{ scale: 0.8, opacity: 0 }}
+                transition={{ duration: 0.16, ease: EASE_SMOOTH }}
+                className={`absolute -top-1.5 -right-1.5 text-[10px] w-[18px] h-[18px] flex items-center justify-center rounded-full font-bold tabular-nums ${
                   totalItems > 0
                     ? 'bg-white text-black'
                     : 'bg-zinc-700 text-zinc-400'
@@ -206,7 +199,7 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu Drawer */}
       <AnimatePresence>
@@ -218,7 +211,7 @@ export default function Navbar() {
               animate="visible"
               exit="exit"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-[60] bg-black/65 md:hidden"
             />
 
             <motion.div
@@ -226,13 +219,13 @@ export default function Navbar() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed top-0 left-0 bottom-0 z-[70] w-full sm:w-[380px] bg-zinc-950/95 backdrop-blur-xl border-r border-white/[0.06] flex flex-col md:hidden"
+              className="fixed top-0 left-0 bottom-0 z-[70] w-full sm:w-[360px] bg-zinc-950 border-r border-white/[0.07] flex flex-col md:hidden will-change-transform"
             >
               <div className="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-white/[0.06] shrink-0">
                 <span className="text-xl font-light tracking-[0.15em] text-[#f4f4f4]">ONIX</span>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-all"
+                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                   aria-label="Cerrar menú"
                 >
                   <X size={18} />
@@ -241,48 +234,34 @@ export default function Navbar() {
 
               <nav className="flex-1 px-4 sm:px-5 py-4 overflow-y-auto">
                 <ul className="space-y-1">
-                  {NAV_LINKS.map((link, i) => (
-                    <motion.li
-                      key={link.href}
-                      variants={menuLinkVariants}
-                      initial="hidden"
-                      animate="visible"
-                      exit="exit"
-                      custom={i}
-                    >
+                  {NAV_LINKS.map((link) => (
+                    <li key={link.href}>
                       <Link
                         href={link.href}
                         onClick={handleLinkClick}
-                        className="flex items-center gap-3 py-4 px-4 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-200 border border-transparent hover:border-white/[0.06]"
+                        className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors duration-150"
                       >
                         {link.label}
                       </Link>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
 
-                <motion.div
-                  variants={menuLinkVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                  custom={NAV_LINKS.length}
-                  className="mt-6 pt-5 border-t border-white/[0.06]"
-                >
+                <div className="mt-6 pt-5 border-t border-white/[0.06]">
                   <div className="grid grid-cols-2 gap-2">
                     {CATEGORIES.map((cat) => (
                       <Link
                         key={cat.id}
                         href={`/catalogo?categoria=${cat.id}`}
                         onClick={handleLinkClick}
-                        className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+                        className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
                       >
                         <cat.icon size={16} />
                         {cat.label}
                       </Link>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </nav>
 
               <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-5">
@@ -305,10 +284,10 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="text-sm font-medium text-zinc-400 hover:text-white transition-colors relative group"
+      className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200 relative group"
     >
       {children}
-      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full" />
+      <span className="absolute -bottom-1 left-0 w-0 h-px bg-white/80 transition-all duration-200 group-hover:w-full" />
     </Link>
   );
 }

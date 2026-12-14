@@ -288,11 +288,11 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   className="w-full h-10 sm:h-11 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
                 >
                   <MessageCircle size={16} className="fill-black/10" />
-                  Pedir por WhatsApp
+                  Pagar vía WhatsApp
                 </a>
 
                 <p className="text-[11px] text-zinc-500 text-center leading-relaxed">
-                  Se enviará tu pedido con las tarjetas y montos seleccionados para atenderte y finalizar el pago en WhatsApp.
+                  Se abrirá WhatsApp con el detalle de tus tarjetas, descuentos y total para finalizar el pago al instante.
                 </p>
               </div>
             )}

@@ -311,7 +311,7 @@ export default function GiftCardDetailPage() {
                   className="mt-2.5 w-full h-10 sm:h-11 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
                 >
                   <MessageCircle size={16} />
-                  Pedir directo por WhatsApp
+                  Pagar vía WhatsApp
                 </a>
               )}
 
@@ -330,7 +330,7 @@ export default function GiftCardDetailPage() {
                   </ol>
                 </InfoAccordion>
                 <InfoAccordion title="Cómo comprar">
-                  Elige el monto que deseas y pulsa «Pedir directo por WhatsApp» (o agrega varias tarjetas a tu bolsa y envíalas juntas). Se abrirá un chat con el resumen de tu pedido para atenderte de inmediato, procesar el pago y entregarte tu código PIN digital.
+                  Elige el monto que deseas y pulsa «Pagar vía WhatsApp» (o agrega varias tarjetas a tu bolsa y envíalas juntas). Se abrirá un chat con el resumen de tu pedido para atenderte de inmediato, procesar el pago y entregarte tu código PIN digital.
                 </InfoAccordion>
                 <InfoAccordion title="Condiciones">
                   Esta tarjeta solo puede canjearse en cuentas de la región <strong className="text-zinc-200">{card.region}</strong>.

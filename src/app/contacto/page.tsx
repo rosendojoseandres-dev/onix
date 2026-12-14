@@ -14,7 +14,31 @@ import {
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollBackground from '@/components/ScrollBackground';
-import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
+import {
+  CONTACT_EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WHATSAPP_DISPLAY,
+  buildWhatsAppChatUrl,
+} from '@/lib/whatsapp';
+
+const InstagramIcon = ({ size }: { size: number }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
 
 const TOPICS = [
   'Compra y métodos de pago',
@@ -25,26 +49,26 @@ const TOPICS = [
 
 const CHANNELS = [
   {
-    title: 'WhatsApp principal',
-    value: '+57 300 123 4567',
-    detail: 'Pedidos, tasas del día y entrega inmediata de códigos.',
-    href: 'https://wa.me/573001234567?text=Hola%20ONIX%2C%20tengo%20una%20consulta%20sobre%20sus%20tarjetas%20de%20regalo',
+    title: 'WhatsApp directo',
+    value: WHATSAPP_DISPLAY,
+    detail: 'Pedidos, pagos en tu moneda y entrega inmediata de códigos.',
+    href: buildWhatsAppChatUrl('Hola ONIX, tengo una consulta sobre sus tarjetas de regalo.'),
     icon: MessageCircle,
     external: true,
   },
   {
-    title: 'WhatsApp Venezuela',
-    value: '+58 412 123 4567',
-    detail: 'Atención directa para Pago Móvil, transferencias, Zelle y USDT.',
-    href: 'https://wa.me/584121234567?text=Hola%20ONIX%2C%20tengo%20una%20consulta%20sobre%20sus%20tarjetas%20de%20regalo',
-    icon: MessageCircle,
+    title: 'Instagram',
+    value: INSTAGRAM_HANDLE,
+    detail: 'Novedades, promociones y atención por mensaje directo.',
+    href: INSTAGRAM_URL,
+    icon: InstagramIcon,
     external: true,
   },
   {
     title: 'Correo electrónico',
-    value: 'contacto@onixtienda.com',
+    value: CONTACT_EMAIL,
     detail: 'Lunes a sábado · 8:00 a. m. – 8:00 p. m. (COT / VET)',
-    href: 'mailto:contacto@onixtienda.com',
+    href: `mailto:${CONTACT_EMAIL}`,
     icon: Mail,
     external: false,
   },
@@ -64,7 +88,7 @@ const FAQS = [
   {
     question: '¿Cómo funciona la compra sin checkout?',
     answer:
-      'Eliges tus tarjetas y denominaciones en la web, las agregas a tu bolsa y pulsas «Pedir por WhatsApp». Se abre un chat con el resumen exacto de tu pedido para atenderte al instante sin llenar formularios.',
+      'Eliges tus tarjetas y denominaciones en la web, las agregas a tu bolsa y pulsas «Pagar vía WhatsApp». Se abre un chat con el resumen exacto de tu pedido para atenderte al instante sin llenar formularios.',
   },
   {
     question: '¿Cómo sé qué región elegir para mi cuenta?',
@@ -142,7 +166,7 @@ export default function ContactPage() {
       message.trim(),
     ].filter((line): line is string => line !== null);
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    return buildWhatsAppChatUrl(lines.join('\n'));
   };
 
   const handleInlineSubmit = (e: React.FormEvent) => {

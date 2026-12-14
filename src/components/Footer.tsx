@@ -1,9 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Globe, Mail, Phone } from 'lucide-react';
+import { Globe, Mail, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
+import {
+  CONTACT_EMAIL,
+  INSTAGRAM_URL,
+  WHATSAPP_DISPLAY,
+  buildWhatsAppChatUrl,
+} from '@/lib/whatsapp';
 
 const InstagramIcon = ({ size }: { size: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -13,16 +19,8 @@ const InstagramIcon = ({ size }: { size: number }) => (
   </svg>
 );
 
-const FacebookIcon = ({ size }: { size: number }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-  </svg>
-);
-
-const TwitterIcon = ({ size }: { size: number }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
-  </svg>
+const WHATSAPP_FOOTER_URL = buildWhatsAppChatUrl(
+  'Hola ONIX, quiero consultar sobre sus tarjetas de regalo digitales.'
 );
 
 export default function Footer() {
@@ -43,10 +41,10 @@ export default function Footer() {
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mb-6">
               Tu tienda de tarjetas de regalo y códigos digitales 100% originales. Entrega inmediata por correo electrónico y WhatsApp.
             </p>
-            <div className="flex items-center gap-4">
-              <SocialLink href="#" icon={InstagramIcon} ariaLabel="Instagram" />
-              <SocialLink href="#" icon={FacebookIcon} ariaLabel="Facebook" />
-              <SocialLink href="#" icon={TwitterIcon} ariaLabel="Twitter" />
+            <div className="flex items-center gap-3">
+              <SocialLink href={INSTAGRAM_URL} icon={InstagramIcon} ariaLabel="Instagram de ONIX" external />
+              <SocialLink href={WHATSAPP_FOOTER_URL} icon={MessageCircle} ariaLabel="WhatsApp de ONIX" external />
+              <SocialLink href={`mailto:${CONTACT_EMAIL}`} icon={Mail} ariaLabel="Correo de ONIX" />
             </div>
           </div>
 
@@ -76,11 +74,23 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-zinc-400 text-sm">
                 <Phone size={18} className="text-zinc-400 shrink-0" />
-                <span>+57 300 123 4567</span>
+                <a
+                  href={WHATSAPP_FOOTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {WHATSAPP_DISPLAY}
+                </a>
               </li>
               <li className="flex items-center gap-3 text-zinc-400 text-sm">
                 <Mail size={18} className="text-zinc-400 shrink-0" />
-                <span>contacto@onixtienda.com</span>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </li>
             </ul>
           </div>
@@ -122,12 +132,24 @@ export default function Footer() {
   );
 }
 
-function SocialLink({ href, icon: Icon, ariaLabel }: { href: string; icon: ComponentType<{ size: number }>; ariaLabel: string }) {
+function SocialLink({
+  href,
+  icon: Icon,
+  ariaLabel,
+  external = false,
+}: {
+  href: string;
+  icon: ComponentType<{ size: number }>;
+  ariaLabel: string;
+  external?: boolean;
+}) {
   return (
     <motion.a
       whileHover={{ scale: 1.1, y: -2 }}
       whileTap={{ scale: 0.9 }}
       href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       aria-label={ariaLabel}
       className="w-9 h-9 rounded-full bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors"
     >

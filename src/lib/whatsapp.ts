@@ -1,6 +1,14 @@
 import { formatPrice, getDiscountPercent, roundCurrency, type GiftCard } from '@/data/giftCards';
 
-export const WHATSAPP_NUMBER = '573001234567';
+export const WHATSAPP_NUMBER = '584147206284';
+export const WHATSAPP_DISPLAY = '+58 414 720 6284';
+export const INSTAGRAM_URL = 'https://www.instagram.com/onixbuys?gwpx=MTNiY3p5ejY0bmxxYQ==';
+export const INSTAGRAM_HANDLE = '@onixbuys';
+export const CONTACT_EMAIL = 'onixlacontacto@gmail.com';
+
+export function buildWhatsAppChatUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export interface WhatsAppOrderLine {
   card: GiftCard;

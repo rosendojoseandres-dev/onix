@@ -24,15 +24,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/onix-icon-v2-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/brand/onix-icon-v2-64.png", sizes: "64x64", type: "image/png" },
-      { url: "/brand/onix-icon-v2-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/brand/onix-icon-v2-512.png", sizes: "512x512", type: "image/png" },
-      { url: "/brand/onix-icon-v2.svg", type: "image/svg+xml" },
+      { url: "/brand/onix-icon-v3-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/onix-icon-v3-64.png", sizes: "64x64", type: "image/png" },
+      { url: "/brand/onix-icon-v3-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/onix-icon-v3-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/brand/onix-icon-v3.svg", type: "image/svg+xml" },
     ],
-    shortcut: ["/brand/onix-icon-v2-64.png"],
+    shortcut: ["/brand/onix-icon-v3-64.png"],
     apple: [
-      { url: "/brand/onix-apple-icon-v2.png", sizes: "180x180", type: "image/png" },
+      { url: "/brand/onix-apple-icon-v3.png", sizes: "180x180", type: "image/png" },
     ],
   },
 };

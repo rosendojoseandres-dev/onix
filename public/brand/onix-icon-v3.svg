@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-213 -1170 3040 3040" width="512" height="512">
+  <rect x="-213" y="-1170" width="3040" height="3040" fill="#000000" />
+  <g fill="#F4F4F4" fill-rule="evenodd">
+    <path d="M 350 -12 C 543.3 -12 700 150.1 700 350 C 700 549.9 543.3 712 350 712 C 156.7 712 0 549.9 0 350 C 0 150.1 156.7 -12 350 -12 Z M 350 56 C 195.4 56 70 187.6 70 350 C 70 512.4 195.4 644 350 644 C 504.6 644 630 512.4 630 350 C 630 187.6 504.6 56 350 56 Z" />
+    <path d="M 0 0 H 80 L 480 598.29 V 0 H 548 V 700 H 468 L 68 101.71 V 700 H 0 Z" transform="translate(948, 0)" />
+    <path d="M 0 0 H 68 V 700 H 0 Z" transform="translate(1784, 0)" />
+    <path d="M 0 0 H 79 L 262 287.87 L 445 0 H 524 L 301.5 350 L 524 700 H 445 L 262 412.13 L 79 700 H 0 L 222.5 350 Z" transform="translate(2090, 0)" />
+  </g>
+</svg>

@@ -259,8 +259,8 @@ function CardSpotlightPricing({
           </span>
         </div>
 
-        {/* 4 Denomination Pricing Tiles ($10, $20, $50, $100) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Montos con descuento">
+        {/* 4 Compact Denomination Pricing Tiles ($10, $20, $50, $100) */}
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2 pt-2" role="radiogroup" aria-label="Montos con descuento">
           {data.card.denominations.map((value) => {
             const pct = getDiscountPercent(value);
             const discounted = getUnitPrice(value);
@@ -273,24 +273,19 @@ function CardSpotlightPricing({
                 role="radio"
                 aria-checked={isSelected}
                 onClick={() => onSelectAmount(value)}
-                className={`relative flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer overflow-hidden ${
+                className={`relative flex flex-col items-center justify-center py-2 px-1.5 rounded-xl border text-center transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? `bg-white/[0.08] ${data.colors.tileBorder} shadow-md`
+                    ? `bg-white/[0.09] ${data.colors.tileBorder} shadow-sm`
                     : 'bg-black/35 border-white/[0.06] hover:border-white/20 hover:bg-white/[0.04]'
                 }`}
               >
-                <div className="w-full flex items-center justify-between gap-1 mb-1.5">
-                  <span className="text-[11px] font-medium text-zinc-500 line-through tabular-nums">
-                    {formatPrice(value)}
+                {pct > 0 && (
+                  <span className="absolute -top-2 right-1 text-[9px] font-bold px-1.5 py-[2px] rounded-full bg-zinc-950 text-emerald-400 border border-emerald-500/35 tabular-nums leading-none">
+                    -{pct}%
                   </span>
-                  {pct > 0 && (
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 tabular-nums leading-none">
-                      -{pct}%
-                    </span>
-                  )}
-                </div>
+                )}
 
-                <span className="text-base sm:text-lg font-bold text-white tabular-nums leading-none">
+                <span className="text-sm sm:text-base font-bold text-white tabular-nums leading-none">
                   {formatPrice(discounted)}
                 </span>
                 <span className="text-[10px] text-zinc-400 mt-1 leading-none tabular-nums">
@@ -299,7 +294,7 @@ function CardSpotlightPricing({
 
                 {/* Brand-colored bar highlight on active denomination (PSN blue / Xbox green) */}
                 <span
-                  className={`absolute inset-x-0 bottom-0 h-[2.5px] transition-all duration-500 ${data.colors.barBg} ${
+                  className={`absolute inset-x-2 bottom-0 h-[2px] rounded-full transition-all duration-500 ${data.colors.barBg} ${
                     isSelected ? 'opacity-100' : 'opacity-0'
                   }`}
                 />

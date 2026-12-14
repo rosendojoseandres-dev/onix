@@ -202,124 +202,129 @@ export default function GiftCardDetailPage() {
 
               <div className="h-px w-full bg-white/10 my-8" />
 
-              {/* Amount */}
-              <div className="mb-8">
-                <h3 className="text-sm font-medium text-zinc-400 mb-3">Elige el monto</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                  {card.denominations.map((value) => {
-                    const active = amount === value;
-                    const pct = getDiscountPercent(value);
-                    const discounted = getUnitPrice(value);
-                    return (
-                      <button
-                        key={value}
-                        onClick={() => setAmount(value)}
-                        disabled={!card.inStock}
-                        className={`py-2.5 px-2 rounded-xl text-center border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                          active
-                            ? 'bg-white text-black border-white shadow-md'
-                            : 'bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/30 hover:text-white'
-                        }`}
-                      >
-                        {pct > 0 && (
-                          <span
-                            className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 leading-none tabular-nums ${
-                              active
-                                ? 'bg-emerald-500/15 text-emerald-700'
-                                : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
-                            }`}
-                          >
-                            -{pct}%
-                          </span>
-                        )}
-                        <span className="block text-base font-bold tabular-nums leading-none">
-                          {formatPrice(value)}
-                        </span>
-                        <span
-                          className={`block text-[11px] font-medium mt-1 tabular-nums leading-none ${
-                            active ? 'text-zinc-700' : 'text-zinc-400'
+              <div className="max-w-md">
+                {/* Amount */}
+                <div className="mb-6">
+                  <h3 className="text-xs sm:text-sm font-medium text-zinc-400 mb-2">Elige el monto</h3>
+                  <div className="grid grid-cols-4 gap-2 pt-2 max-w-[360px]">
+                    {card.denominations.map((value) => {
+                      const active = amount === value;
+                      const pct = getDiscountPercent(value);
+                      const discounted = getUnitPrice(value);
+                      return (
+                        <button
+                          key={value}
+                          type="button"
+                          onClick={() => setAmount(value)}
+                          disabled={!card.inStock}
+                          className={`relative py-2 px-1.5 rounded-xl text-center border transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                            active
+                              ? 'bg-white text-black border-white shadow-sm'
+                              : 'bg-zinc-900/90 text-zinc-200 border-white/10 hover:border-white/25 hover:text-white'
                           }`}
                         >
-                          Pagas {formatPrice(discounted)}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Total */}
-              <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-                <div>
-                  <p className="text-xs text-zinc-500 mb-1">Total a pagar</p>
-                  <div className="flex items-baseline gap-2.5 flex-wrap">
-                    <motion.p
-                      key={totalPrice}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="text-3xl font-bold text-white tabular-nums"
-                    >
-                      {formatPrice(totalPrice)}
-                    </motion.p>
-                    {savings > 0 && (
-                      <>
-                        <span className="text-sm text-zinc-500 line-through tabular-nums">
-                          {formatPrice(faceValueTotal)}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tabular-nums">
-                          Ahorras {formatPrice(savings)} (-{discountPercent}%)
-                        </span>
-                      </>
-                    )}
+                          {pct > 0 && (
+                            <span
+                              className={`absolute -top-2 right-1.5 text-[9px] font-bold px-1.5 py-[2px] rounded-full leading-none tabular-nums ${
+                                active
+                                  ? 'bg-emerald-500 text-black shadow-sm'
+                                  : 'bg-zinc-950 text-emerald-400 border border-emerald-500/35'
+                              }`}
+                            >
+                              -{pct}%
+                            </span>
+                          )}
+                          <span className="block text-sm sm:text-[15px] font-bold tabular-nums leading-none">
+                            {formatPrice(value)}
+                          </span>
+                          <span
+                            className={`block text-[10px] font-medium mt-1 tabular-nums leading-none ${
+                              active ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
+                            {formatPrice(discounted)}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-                <p className="text-xs text-zinc-500 text-right tabular-nums">
-                  {quantity} × tarjeta de {formatPrice(amount)} ({formatPrice(unitPrice)} c/u)
-                </p>
-              </div>
 
-              {/* Actions */}
-              <div className="flex flex-row gap-2.5 sm:gap-3">
-                <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-xl px-1.5 w-24 sm:w-28 h-10 sm:h-11 shrink-0">
-                  <button
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    disabled={quantity <= 1 || !card.inStock}
-                    className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
-                    aria-label="Disminuir cantidad"
-                  >
-                    <Minus size={15} />
-                  </button>
-                  <span className="text-sm font-semibold text-white w-6 text-center tabular-nums">{quantity}</span>
-                  <button
-                    onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
-                    disabled={!card.inStock || quantity >= MAX_QUANTITY}
-                    className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
-                    aria-label="Aumentar cantidad"
-                  >
-                    <Plus size={15} />
-                  </button>
+                {/* Total */}
+                <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+                  <div>
+                    <p className="text-xs text-zinc-500 mb-1">Total a pagar</p>
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <motion.p
+                        key={totalPrice}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-2xl sm:text-3xl font-bold text-white tabular-nums"
+                      >
+                        {formatPrice(totalPrice)}
+                      </motion.p>
+                      {savings > 0 && (
+                        <>
+                          <span className="text-xs sm:text-sm text-zinc-500 line-through tabular-nums">
+                            {formatPrice(faceValueTotal)}
+                          </span>
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tabular-nums">
+                            Ahorras {formatPrice(savings)} (-{discountPercent}%)
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-xs text-zinc-500 tabular-nums">
+                    {quantity} × tarjeta de {formatPrice(amount)} ({formatPrice(unitPrice)} c/u)
+                  </p>
                 </div>
 
-                <AddToBagButton
-                  size="lg"
-                  className="flex-1"
-                  label="Agregar a la bolsa"
-                  disabled={!card.inStock}
-                  onAdd={handleAdd}
-                />
-              </div>
+                {/* Actions */}
+                <div className="flex flex-row gap-2.5">
+                  <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-xl px-1.5 w-24 sm:w-28 h-10 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      disabled={quantity <= 1 || !card.inStock}
+                      className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
+                      aria-label="Disminuir cantidad"
+                    >
+                      <Minus size={15} />
+                    </button>
+                    <span className="text-sm font-semibold text-white w-6 text-center tabular-nums">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
+                      disabled={!card.inStock || quantity >= MAX_QUANTITY}
+                      className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
+                      aria-label="Aumentar cantidad"
+                    >
+                      <Plus size={15} />
+                    </button>
+                  </div>
 
-              {card.inStock && (
-                <a
-                  href={directWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2.5 w-full h-10 sm:h-11 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
-                >
-                  <MessageCircle size={16} />
-                  Pagar vía WhatsApp
-                </a>
-              )}
+                  <AddToBagButton
+                    size="lg"
+                    className="flex-1 !h-10"
+                    label="Agregar a la bolsa"
+                    disabled={!card.inStock}
+                    onAdd={handleAdd}
+                  />
+                </div>
+
+                {card.inStock && (
+                  <a
+                    href={directWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2.5 w-full h-10 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
+                  >
+                    <MessageCircle size={15} />
+                    Pagar vía WhatsApp
+                  </a>
+                )}
+              </div>
 
               {/* Info */}
               <div className="mt-10 border-t border-white/[0.06]">

@@ -83,10 +83,10 @@ function PickerDialogContent({
       </div>
 
       {/* Denomination grid: 10, 20, 50, 100 */}
-      <div className="relative z-10 pt-5">
-        <p className="text-xs font-medium text-zinc-400 mb-3">Elige el monto de la tarjeta</p>
+      <div className="relative z-10 pt-4">
+        <p className="text-xs font-medium text-zinc-400 mb-2">Elige el monto de la tarjeta</p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Monto en USD">
+        <div className="grid grid-cols-4 gap-2 pt-2" role="radiogroup" aria-label="Monto en USD">
           {amounts.map((value) => {
             const active = selectedAmount === value;
             const pct = getDiscountPercent(value);
@@ -98,32 +98,32 @@ function PickerDialogContent({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelectedAmount(value)}
-                className={`relative py-2.5 px-2 rounded-xl border text-center transition-all duration-150 ${
+                className={`relative py-2 px-1.5 rounded-xl border text-center transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-white text-black border-white shadow-md'
+                    ? 'bg-white text-black border-white shadow-sm'
                     : 'bg-white/[0.03] text-zinc-200 border-white/[0.08] hover:border-white/25 hover:bg-white/[0.06]'
                 }`}
               >
                 {pct > 0 && (
                   <span
-                    className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 leading-none tabular-nums ${
+                    className={`absolute -top-2 right-1.5 text-[9px] font-bold px-1.5 py-[2px] rounded-full leading-none tabular-nums ${
                       active
-                        ? 'bg-emerald-500/15 text-emerald-700'
-                        : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
+                        ? 'bg-emerald-500 text-black shadow-sm'
+                        : 'bg-zinc-950 text-emerald-400 border border-emerald-500/35'
                     }`}
                   >
                     -{pct}%
                   </span>
                 )}
-                <span className="block text-base sm:text-lg font-bold tabular-nums leading-none">
+                <span className="block text-sm sm:text-[15px] font-bold tabular-nums leading-none">
                   {formatPrice(value)}
                 </span>
                 <span
-                  className={`block text-[11px] font-medium mt-1 tabular-nums leading-none ${
-                    active ? 'text-zinc-700' : 'text-zinc-400'
+                  className={`block text-[10px] font-medium mt-1 tabular-nums leading-none ${
+                    active ? 'text-zinc-600' : 'text-zinc-400'
                   }`}
                 >
-                  Pagas {formatPrice(discounted)}
+                  {formatPrice(discounted)}
                 </span>
               </button>
             );

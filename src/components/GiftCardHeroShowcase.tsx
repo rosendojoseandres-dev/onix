@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { ChevronRight, Gamepad2, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
@@ -24,12 +24,10 @@ type ShowcaseId = 'psn' | 'xbox';
 
 interface ShowcaseItem {
   id: ShowcaseId;
-  shortLabel: string;
   title: string;
   description: string;
   card: GiftCard;
   colors: {
-    dotBg: string;
     barBg: string;
     badge: string;
     tileBorder: string;
@@ -41,18 +39,14 @@ interface ShowcaseItem {
 const EASE_LUXURY: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_EXIT: [number, number, number, number] = [0.32, 0, 0.67, 0];
 
-const SHOWCASE_ORDER: ShowcaseId[] = ['psn', 'xbox'];
-
 const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
   psn: {
     id: 'psn',
-    shortLabel: 'PlayStation',
     title: 'PlayStation Store',
     description:
       'Recarga tu monedero PSN al instante. Compra estrenos de PS5 y PS4, monedas virtuales o activa tu suscripción a PlayStation Plus sin tarjeta de crédito.',
     card: getGiftCardById('playstation-store')!,
     colors: {
-      dotBg: 'bg-[#1d7ff2]',
       barBg: 'bg-[#1d7ff2]',
       badge: 'bg-[#1d7ff2]/15 text-[#7cc0ff] border-[#1d7ff2]/30',
       tileBorder: 'border-[#1d7ff2]/70',
@@ -62,13 +56,11 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
   },
   xbox: {
     id: 'xbox',
-    shortLabel: 'Xbox',
     title: 'Xbox Gift Card',
     description:
       'Saldo oficial para Microsoft Store: descarga juegos completos, complementos, monedas virtuales y activa Xbox Game Pass en Xbox Series X|S, Xbox One y PC.',
     card: getGiftCardById('xbox')!,
     colors: {
-      dotBg: 'bg-[#22c55e]',
       barBg: 'bg-[#22c55e]',
       badge: 'bg-[#22c55e]/15 text-[#7ef0a6] border-[#22c55e]/30',
       tileBorder: 'border-[#22c55e]/70',
@@ -82,176 +74,132 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
 // 2. OVERLAPPING GPU-ONLY TRANSITION VARIANTS
 // =========================================
 
-const cardTransitionVariants: Variants = {
-  enter: (dir: number) => ({
+const cardVariants: Variants = {
+  enter: (isLeft: boolean) => ({
     opacity: 0,
-    scale: 0.91,
-    x: dir * 24,
-    y: 12,
-    rotate: dir * 2.5,
+    scale: 0.9,
+    y: 10,
+    rotate: isLeft ? -6 : 6,
     zIndex: 10,
   }),
-  center: {
+  center: (isLeft: boolean) => ({
     opacity: 1,
     scale: 1,
-    x: 0,
     y: 0,
-    rotate: -1.5,
+    rotate: isLeft ? -2 : 2,
     zIndex: 10,
     transition: {
-      duration: 0.7,
+      duration: 0.75,
+      delay: 0.08,
       ease: EASE_LUXURY,
     },
-  },
-  exit: (dir: number) => ({
+  }),
+  exit: {
     opacity: 0,
     scale: 0.92,
-    x: dir * -24,
-    y: -10,
-    rotate: dir * -2,
+    y: -8,
+    rotate: 0,
     zIndex: 0,
     transition: {
-      duration: 0.48,
+      duration: 0.42,
       ease: EASE_EXIT,
     },
-  }),
+  },
 };
 
-const copyTransitionVariants: Variants = {
-  enter: (dir: number) => ({
+const copyVariants: Variants = {
+  enter: {
     opacity: 0,
     y: 10,
-    x: dir * 8,
-  }),
+  },
   center: {
     opacity: 1,
     y: 0,
-    x: 0,
     transition: {
-      duration: 0.55,
+      duration: 0.62,
+      delay: 0.1,
       ease: EASE_LUXURY,
     },
   },
-  exit: (dir: number) => ({
+  exit: {
     opacity: 0,
     y: -8,
-    x: dir * -8,
     transition: {
-      duration: 0.32,
+      duration: 0.3,
       ease: EASE_EXIT,
     },
-  }),
+  },
 };
 
 // =========================================
 // 3. SUB-COMPONENTS
 // =========================================
 
-function CardSpotlightVisual({
-  activeSide,
-  direction,
-  onSelectSide,
-}: {
-  activeSide: ShowcaseId;
-  direction: number;
-  onSelectSide: (id: ShowcaseId) => void;
-}) {
+function AmbientCardAura({ isLeft }: { isLeft: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute left-1/2 top-[38%] md:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240vw] h-[1850px] sm:w-[175vw] sm:h-[1700px] max-w-[2000px] -z-10 will-change-transform transition-transform duration-[1050ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isLeft ? 'md:-translate-x-[68%]' : 'md:-translate-x-[32%]'
+      }`}
+    >
+      <div
+        className={`absolute inset-0 transition-opacity duration-1000 ease-out will-change-[opacity] ${
+          isLeft ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 50% at 50% 48%, rgba(0, 112, 209, 0.34) 0%, rgba(0, 85, 185, 0.14) 42%, rgba(0, 0, 0, 0) 76%)',
+        }}
+      />
+      <div
+        className={`absolute inset-0 transition-opacity duration-1000 ease-out will-change-[opacity] ${
+          !isLeft ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 50% at 50% 48%, rgba(22, 163, 74, 0.32) 0%, rgba(16, 124, 16, 0.13) 42%, rgba(0, 0, 0, 0) 76%)',
+        }}
+      />
+    </div>
+  );
+}
+
+function CardSpotlightVisual({ activeSide, isLeft }: { activeSide: ShowcaseId; isLeft: boolean }) {
   const data = SHOWCASE_DATA[activeSide];
 
   return (
-    <div className="relative flex flex-col items-center shrink-0">
-      <div className="relative group">
-        {/*
-          Dual pre-mounted radial auras originating behind the card.
-          Pure CSS opacity transition (zero DOM mount/unmount, zero filter:blur)
-          for a silky 1000ms blend between PlayStation Blue and Xbox Green.
-        */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240vw] h-[1850px] sm:w-[165vw] sm:h-[1650px] max-w-[1900px] -z-10 transition-opacity duration-1000 ease-out will-change-[opacity] ${
-            activeSide === 'psn' ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{
-            background:
-              'radial-gradient(ellipse 52% 50% at 50% 48%, rgba(0, 112, 209, 0.34) 0%, rgba(0, 85, 185, 0.14) 42%, rgba(0, 0, 0, 0) 76%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240vw] h-[1850px] sm:w-[165vw] sm:h-[1650px] max-w-[1900px] -z-10 transition-opacity duration-1000 ease-out will-change-[opacity] ${
-            activeSide === 'xbox' ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{
-            background:
-              'radial-gradient(ellipse 52% 50% at 50% 48%, rgba(22, 163, 74, 0.32) 0%, rgba(16, 124, 16, 0.13) 42%, rgba(0, 0, 0, 0) 76%)',
-          }}
-        />
+    <div className="relative group shrink-0">
+      {/* Subtle slow orbit ring */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+        className={`pointer-events-none absolute inset-[-11%] rounded-full border border-dashed border-white/[0.08] transition-colors duration-1000 ${data.colors.ringAccent} will-change-transform`}
+      />
 
-        {/* Subtle slow orbit ring */}
+      {/* Circular stage */}
+      <div className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-[430px] lg:w-[430px] rounded-full border border-white/[0.08] flex items-center justify-center bg-black/25 p-6 sm:p-8 lg:p-10">
         <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-          className={`pointer-events-none absolute inset-[-11%] rounded-full border border-dashed border-white/[0.08] transition-colors duration-1000 ${data.colors.ringAccent} will-change-transform`}
-        />
-
-        {/* Circular stage with overlapping 3D card cross-glide */}
-        <div className="relative h-72 w-72 sm:h-96 sm:w-96 md:h-[430px] md:w-[430px] rounded-full border border-white/[0.08] flex items-center justify-center bg-black/25 p-6 sm:p-10">
-          <motion.div
-            animate={{ y: [-4, 4, -4] }}
-            transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
-            className="relative z-10 w-full grid grid-cols-1 place-items-center will-change-transform"
-          >
-            <AnimatePresence initial={false} custom={direction}>
-              <motion.div
-                key={data.id}
-                custom={direction}
-                variants={cardTransitionVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                className="col-start-1 row-start-1 w-full will-change-transform"
-              >
-                <Link href={`/catalogo/${data.card.id}`} aria-label={data.title} className="block">
-                  <GiftCardVisual card={data.card} size="md" shine />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Interactive platform switcher pills */}
-      <div
-        role="tablist"
-        aria-label="Plataforma destacada"
-        className="mt-6 inline-flex items-center gap-1 p-1 rounded-full bg-zinc-900/75 border border-white/[0.08]"
-      >
-        {SHOWCASE_ORDER.map((id) => {
-          const item = SHOWCASE_DATA[id];
-          const active = activeSide === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onSelectSide(id)}
-              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 flex items-center gap-2 cursor-pointer ${
-                active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
-              }`}
+          animate={{ y: [-4, 4, -4] }}
+          transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
+          className="relative z-10 w-full grid grid-cols-1 place-items-center will-change-transform"
+        >
+          <AnimatePresence initial={false} custom={isLeft}>
+            <motion.div
+              key={data.id}
+              custom={isLeft}
+              variants={cardVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="col-start-1 row-start-1 w-full will-change-transform"
             >
-              {active && (
-                <motion.span
-                  layoutId="hero-platform-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-white/[0.1] border border-white/15"
-                />
-              )}
-              <span className={`relative z-10 w-1.5 h-1.5 rounded-full ${item.colors.dotBg}`} />
-              <span className="relative z-10">{item.shortLabel}</span>
-            </button>
-          );
-        })}
+              <Link href={`/catalogo/${data.card.id}`} aria-label={data.title} className="block">
+                <GiftCardVisual card={data.card} size="md" shine />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );
@@ -259,20 +207,14 @@ function CardSpotlightVisual({
 
 function CardSpotlightPricing({
   data,
-  direction,
+  isLeft,
   selectedAmount,
   onSelectAmount,
-  isPaused,
-  cycleKey,
-  onCycleComplete,
 }: {
   data: ShowcaseItem;
-  direction: number;
+  isLeft: boolean;
   selectedAmount: number;
   onSelectAmount: (amount: number) => void;
-  isPaused: boolean;
-  cycleKey: number;
-  onCycleComplete: () => void;
 }) {
   const { addItem } = useCart();
 
@@ -280,20 +222,21 @@ function CardSpotlightPricing({
   const selectedSavings = roundCurrency(Math.max(0, selectedAmount - selectedUnitPrice));
 
   return (
-    <div className="flex flex-col items-start text-left w-full">
-      {/* Overlapping Title + Description grid so the pricing box below never shifts height */}
+    <div className="flex flex-col w-full max-w-lg">
+      {/* Overlapping Title + Description: left-aligned when card is on left, right-aligned when card is on right */}
       <div className="grid grid-cols-1 w-full mb-6">
-        <AnimatePresence initial={false} custom={direction}>
+        <AnimatePresence initial={false}>
           <motion.div
             key={data.id}
-            custom={direction}
-            variants={copyTransitionVariants}
+            variants={copyVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            className="col-start-1 row-start-1 will-change-transform"
+            className={`col-start-1 row-start-1 flex flex-col will-change-transform ${
+              isLeft ? 'items-start text-left' : 'md:items-end md:text-right items-start text-left'
+            }`}
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-[#f4f4f4]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-3 text-[#f4f4f4]">
               {data.title}
             </h2>
             <p className="text-zinc-400 leading-relaxed text-sm sm:text-base max-w-md">
@@ -303,14 +246,14 @@ function CardSpotlightPricing({
         </AnimatePresence>
       </div>
 
-      {/* Sales-Focused Pricing & Discount Box */}
-      <div className="w-full bg-zinc-900/65 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/[0.08] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+      {/* Clean Sales-Focused Pricing & Discount Box */}
+      <div className="w-full bg-zinc-950/80 p-4 sm:p-6 rounded-2xl border border-white/[0.08] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <span className="text-xs sm:text-sm font-medium text-zinc-300">
-            Elige tu monto con descuento
+            Precios con descuento
           </span>
           <span
-            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-colors duration-500 tabular-nums ${data.colors.badge}`}
+            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-colors duration-700 tabular-nums ${data.colors.badge}`}
           >
             Hasta {MAX_DISCOUNT_PERCENT}% dto.
           </span>
@@ -354,9 +297,9 @@ function CardSpotlightPricing({
                   Saldo {formatPrice(value)}
                 </span>
 
-                {/* Brand-colored bar highlight on active denomination */}
+                {/* Brand-colored bar highlight on active denomination (PSN blue / Xbox green) */}
                 <span
-                  className={`absolute inset-x-0 bottom-0 h-[2.5px] transition-all duration-300 ${data.colors.barBg} ${
+                  className={`absolute inset-x-0 bottom-0 h-[2.5px] transition-all duration-500 ${data.colors.barBg} ${
                     isSelected ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -392,16 +335,6 @@ function CardSpotlightPricing({
             </span>
           )}
         </div>
-
-        {/* Brand-colored auto-cycle bar (PSN Blue / Xbox Green), pauses on hover */}
-        <div className="mt-4 h-1 w-full bg-white/[0.07] rounded-full overflow-hidden">
-          <div
-            key={`${data.id}-${cycleKey}`}
-            onAnimationEnd={onCycleComplete}
-            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-            className={`h-full w-full origin-left rounded-full animate-onix-progress transition-colors duration-500 ${data.colors.barBg}`}
-          />
-        </div>
       </div>
 
       {/* Smooth crossfading compatibility footer */}
@@ -412,8 +345,10 @@ function CardSpotlightPricing({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.35, ease: EASE_LUXURY }}
-            className="col-start-1 row-start-1 flex items-center gap-2 text-zinc-500"
+            transition={{ duration: 0.38, ease: EASE_LUXURY }}
+            className={`col-start-1 row-start-1 flex items-center gap-2 text-zinc-500 ${
+              isLeft ? 'flex-row' : 'md:flex-row-reverse flex-row'
+            }`}
           >
             <Gamepad2 size={15} />
             <span className="text-xs sm:text-sm font-medium">{data.footerNote}</span>
@@ -431,25 +366,18 @@ function CardSpotlightPricing({
 export default function GiftCardHeroShowcase({ children }: { children?: React.ReactNode }) {
   const [activeSide, setActiveSide] = useState<ShowcaseId>('psn');
   const [selectedAmount, setSelectedAmount] = useState<number>(20);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [cycleKey, setCycleKey] = useState<number>(0);
+  const isInteractingRef = useRef(false);
 
-  const direction = activeSide === 'xbox' ? 1 : -1;
-
-  const selectSide = useCallback((nextSide: ShowcaseId) => {
-    setActiveSide((prev) => {
-      if (prev === nextSide) return prev;
-      return nextSide;
-    });
-    setCycleKey((k) => k + 1);
-  }, []);
-
-  const handleCycleComplete = useCallback(() => {
-    setActiveSide((prev) => (prev === 'psn' ? 'xbox' : 'psn'));
-    setCycleKey((k) => k + 1);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isInteractingRef.current) return;
+      setActiveSide((prev) => (prev === 'psn' ? 'xbox' : 'psn'));
+    }, 9000);
+    return () => clearInterval(interval);
   }, []);
 
   const currentData = SHOWCASE_DATA[activeSide];
+  const isLeft = activeSide === 'psn';
 
   return (
     <section className="relative w-full bg-transparent text-zinc-100 flex flex-col items-center justify-center">
@@ -459,32 +387,45 @@ export default function GiftCardHeroShowcase({ children }: { children?: React.Re
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_LUXURY }}
-            className="w-full mb-14 sm:mb-20 md:mb-24"
+            className="w-full mb-14 sm:mb-20 md:mb-28"
           >
             {children}
           </motion.div>
         )}
 
-        <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="flex flex-col md:flex-row items-center justify-center gap-10 sm:gap-12 md:gap-16 lg:gap-24 w-full"
-        >
-          <CardSpotlightVisual
-            activeSide={activeSide}
-            direction={direction}
-            onSelectSide={selectSide}
-          />
+        {/*
+          Symmetric 2-column grid on desktop (`md:grid-cols-2`).
+          PlayStation (`isLeft = true`): Card sits on the LEFT, Pricing/Details sit on the RIGHT.
+          Xbox (`isLeft = false`): Card glides across to the RIGHT (`translateX(100% + gap)`),
+          while Pricing/Details glide across to the LEFT (`translateX(-100% - gap)`) on the GPU compositor.
+        */}
+        <div className="relative grid grid-cols-1 md:grid-cols-2 items-center [--hero-gap:2.5rem] md:[--hero-gap:3rem] lg:[--hero-gap:5rem] xl:[--hero-gap:7rem] gap-[var(--hero-gap)] w-full">
+          <AmbientCardAura isLeft={isLeft} />
 
-          <div className="w-full max-w-lg">
+          <div
+            className={`relative z-20 flex justify-center will-change-transform transition-transform duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isLeft ? 'md:translate-x-0' : 'md:translate-x-[calc(100%+var(--hero-gap))]'
+            }`}
+          >
+            <CardSpotlightVisual activeSide={activeSide} isLeft={isLeft} />
+          </div>
+
+          <div
+            onMouseEnter={() => {
+              isInteractingRef.current = true;
+            }}
+            onMouseLeave={() => {
+              isInteractingRef.current = false;
+            }}
+            className={`relative z-10 flex justify-center w-full will-change-transform transition-transform duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isLeft ? 'md:translate-x-0' : 'md:-translate-x-[calc(100%+var(--hero-gap))]'
+            }`}
+          >
             <CardSpotlightPricing
               data={currentData}
-              direction={direction}
+              isLeft={isLeft}
               selectedAmount={selectedAmount}
               onSelectAmount={setSelectedAmount}
-              isPaused={isPaused}
-              cycleKey={cycleKey}
-              onCycleComplete={handleCycleComplete}
             />
           </div>
         </div>

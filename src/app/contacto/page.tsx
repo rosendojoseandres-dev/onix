@@ -83,7 +83,7 @@ const FAQS = [
   {
     question: '¿Qué métodos de pago aceptan?',
     answer:
-      'Aceptamos Pago Móvil, transferencia bancaria nacional, Zelle y Binance Pay / USDT.',
+      'Aceptamos transferencia bancaria, Zelle y Binance Pay / USDT.',
   },
   {
     question: '¿Cómo funciona la compra sin checkout?',

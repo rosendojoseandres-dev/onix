@@ -108,9 +108,9 @@ const TERMS_CLAUSES: LegalClause[] = [
       'Todos los valores nominales y precios con descuento publicados en el sitio están expresados en dólares estadounidenses (USD). Los descuentos promocionales vigentes se calculan de forma automática según la denominación elegida antes de enviar el pedido.',
     ],
     bullets: [
-      'Medios de pago aceptados: Pago Móvil, transferencia bancaria nacional, Zelle y Binance Pay / USDT.',
+      'Medios de pago aceptados: transferencia bancaria, Zelle y Binance Pay / USDT.',
       'Para pagos en moneda local, el monto equivalente se calcula a la tasa informada por el asesor al momento de confirmar el pedido.',
-      'La cotización enviada en el chat mantiene su vigencia durante el lapso indicado por el asesor para garantizar el precio acordado.',
+      'La cotización enviada en el chat mantiene su vigencia durante el lapso indicado por el asesor para mantener el precio acordado.',
     ],
   },
   {
@@ -134,24 +134,15 @@ const TERMS_CLAUSES: LegalClause[] = [
   {
     id: 'politica-reembolsos',
     number: '06',
-    title: 'Política de ventas finales y no devolución',
+    title: 'Códigos seguros y ventas definitivas',
     paragraphs: [
-      'Debido a la naturaleza digital, única e irrevocable de los códigos PIN prepagados, todas las ventas son definitivas una vez que el código ha sido enviado al cliente.',
-      'No se admiten devoluciones, cambios por otra marca o región, ni reembolsos posteriores a la entrega del código, incluso si el comprador adquirió por error una región distinta a la de su cuenta.',
-    ],
-  },
-  {
-    id: 'garantia-soporte',
-    number: '07',
-    title: 'Garantía de validez y soporte postventa',
-    paragraphs: [
-      'ONIX respalda la autenticidad y operatividad de cada código entregado. En el caso excepcional de que un código presente un inconveniente técnico al momento del canje, el cliente deberá reportarlo dentro de las primeras 24 horas posteriores a la recepción.',
-      'Para gestionar la revisión con el proveedor oficial, nuestro equipo podrá solicitar capturas completas de pantalla donde se aprecie la región de la cuenta, el código ingresado y el mensaje mostrado por la plataforma. De comprobarse un defecto de origen, ONIX realizará la reposición del código sin costo adicional.',
+      'Todos nuestros códigos PIN provienen de canales oficiales autorizados y se entregan activos, originales y totalmente seguros para su canje.',
+      'Debido a la naturaleza digital, única e irrevocable de los códigos prepagados, todas las ventas son definitivas una vez que el código ha sido enviado al cliente, por lo que no se admiten devoluciones, cambios de marca o región ni reembolsos posteriores a la entrega.',
     ],
   },
   {
     id: 'prevencion-fraude',
-    number: '08',
+    number: '07',
     title: 'Uso legítimo y prevención de fraude',
     paragraphs: [
       'El cliente declara que los fondos utilizados para el pago provienen de cuentas propias o debidamente autorizadas y que adquiere las tarjetas para uso personal o regalo legítimo.',

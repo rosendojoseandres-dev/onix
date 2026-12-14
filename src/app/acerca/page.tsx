@@ -25,7 +25,7 @@ const METRICS = [
   { value: '0', label: 'Formularios largos o registros' },
 ];
 
-const PAYMENT_PILLS = ['Pago Móvil', 'Transferencia bancaria', 'Zelle', 'Binance Pay / USDT'];
+const PAYMENT_PILLS = ['Transferencia bancaria', 'Zelle', 'Binance Pay / USDT'];
 
 const STEPS = [
   {
@@ -235,7 +235,7 @@ export default function AcercaDePage() {
                 <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-6">
                   <KeyRound size={20} className="text-zinc-200" />
                 </div>
-                <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Autenticidad garantizada</h3>
+                <h3 className="text-xl font-semibold text-[#f4f4f4] mb-2">Códigos oficiales y seguros</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed mb-6">
                   Todos nuestros códigos provienen de canales autorizados. Cada tarjeta especifica claramente su región para que canjees tu saldo con total seguridad.
                 </p>

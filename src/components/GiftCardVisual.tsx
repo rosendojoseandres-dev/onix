@@ -69,29 +69,41 @@ export default function GiftCardVisual({
   hideCornerMark = false,
 }: GiftCardVisualProps) {
   const s = SIZE_STYLES[size];
-  const { from, to, accent } = card.theme;
+  const { from, to, accent, isLight = false } = card.theme;
   const isWideWordmark = card.id === 'uber';
 
   return (
     <div
-      className={`relative w-full aspect-[1.586/1] overflow-hidden ${s.radius} border border-white/15 shadow-[0_18px_36px_-15px_rgba(0,0,0,0.7)] ${className}`}
+      className={`relative w-full aspect-[1.586/1] overflow-hidden ${s.radius} ${
+        isLight ? 'border border-black/10 ring-1 ring-white/80' : 'border border-white/15'
+      } shadow-[0_18px_36px_-15px_rgba(0,0,0,0.7)] ${className}`}
       style={{ background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)` }}
     >
       {/* Zero-cost radial accent glow */}
       <div
-        className="absolute inset-0 opacity-40 pointer-events-none"
+        className={`absolute inset-0 ${isLight ? 'opacity-[0.08]' : 'opacity-40'} pointer-events-none`}
         style={{
           background: `radial-gradient(circle at 50% 45%, ${accent} 0%, transparent 65%)`,
         }}
       />
 
       {/* Subtle ambient sheen */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.14] via-transparent to-black/35 pointer-events-none" />
+      <div
+        className={`absolute inset-0 bg-gradient-to-br ${
+          isLight
+            ? 'from-white/70 via-transparent to-slate-900/[0.06]'
+            : 'from-white/[0.14] via-transparent to-black/35'
+        } pointer-events-none`}
+      />
 
       {/* Hover shine */}
       {shine && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 -left-full h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[400%]" />
+          <div
+            className={`absolute top-0 -left-full h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent ${
+              isLight ? 'via-white/80' : 'via-white/20'
+            } to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[400%]`}
+          />
         </div>
       )}
 
@@ -106,19 +118,31 @@ export default function GiftCardVisual({
       {/* Perimeter framing (no dollar amount printed on card) */}
       <div className={`relative z-10 h-full flex flex-col justify-between ${s.pad}`}>
         <div className="flex items-start justify-between gap-2">
-          <span className={`${s.brandName} text-white/90 font-semibold tracking-tight leading-none truncate max-w-[72%]`}>
+          <span
+            className={`${s.brandName} ${
+              isLight ? 'text-zinc-900' : 'text-white/90'
+            } font-semibold tracking-tight leading-none truncate max-w-[72%]`}
+          >
             {card.brand}
           </span>
           {!hideCornerMark && (
-            <span className={`${s.onix} font-light tracking-[0.3em] text-white/65 leading-none shrink-0`}>
+            <span
+              className={`${s.onix} ${
+                isLight ? 'font-normal text-zinc-500' : 'font-light text-white/65'
+              } tracking-[0.3em] leading-none shrink-0`}
+            >
               ONIX
             </span>
           )}
         </div>
 
         <div className="flex items-end justify-between gap-2">
-          <span className={`${s.label} text-white/65 font-medium leading-none`}>Tarjeta de regalo</span>
-          <span className={`${s.label} text-white/50 font-normal leading-none`}>{card.region}</span>
+          <span className={`${s.label} ${isLight ? 'text-zinc-600' : 'text-white/65'} font-medium leading-none`}>
+            Tarjeta de regalo
+          </span>
+          <span className={`${s.label} ${isLight ? 'text-zinc-500' : 'text-white/50'} font-normal leading-none`}>
+            {card.region}
+          </span>
         </div>
       </div>
     </div>

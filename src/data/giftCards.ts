@@ -20,6 +20,8 @@ export interface GiftCardTheme {
   to: string;
   /** Brand accent used for glows and highlights (hex) */
   accent: string;
+  /** Uses dark typography and clean porcelain sheen for white/light cards */
+  isLight?: boolean;
 }
 
 export interface GiftCard {
@@ -299,7 +301,7 @@ export const GIFT_CARDS: GiftCard[] = [
       'Play Store › Perfil › Pagos y suscripciones › Canjear código'
     ),
     tags: ['android', 'apps', 'juegos', 'play store', 'google'],
-    theme: { from: '#162032', to: '#090D16', accent: '#4285F4' },
+    theme: { from: '#FFFFFF', to: '#F1F5F9', accent: '#4285F4', isLight: true },
     inStock: true,
   },
 ];

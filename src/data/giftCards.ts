@@ -54,10 +54,27 @@ export interface CategoryInfo {
 
 export const STANDARD_DENOMINATIONS = [10, 20, 50, 100];
 
-export const SERVICE_FEE_RATE = 0;
+/** Discount percentage applied to each gift card denomination (in USD). */
+export const DENOMINATION_DISCOUNT_PERCENT: Record<number, number> = {
+  10: 8,
+  20: 10,
+  50: 10,
+  100: 15,
+};
+
+export const MAX_DISCOUNT_PERCENT = Math.max(...Object.values(DENOMINATION_DISCOUNT_PERCENT));
+
+export function roundCurrency(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+export function getDiscountPercent(amount: number): number {
+  return DENOMINATION_DISCOUNT_PERCENT[amount] ?? 0;
+}
 
 export function getUnitPrice(amount: number): number {
-  return Math.round(amount * (1 + SERVICE_FEE_RATE) * 100) / 100;
+  const discountPercent = getDiscountPercent(amount);
+  return roundCurrency(amount * (1 - discountPercent / 100));
 }
 
 // =========================================
@@ -334,8 +351,9 @@ export function searchGiftCards(query: string, category?: GiftCardCategory): Gif
 }
 
 export function formatPrice(price: number): string {
-  const hasCents = Math.round(price * 100) % 100 !== 0;
-  return `$${price.toLocaleString('en-US', {
+  const rounded = roundCurrency(price);
+  const hasCents = Math.round(rounded * 100) % 100 !== 0;
+  return `$${rounded.toLocaleString('en-US', {
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: 2,
   })}`;

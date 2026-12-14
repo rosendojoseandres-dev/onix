@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Flame, Globe, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useCart } from '@/store/cart-context';
-import { getCategoryLabel, type GiftCard } from '@/data/giftCards';
+import { MAX_DISCOUNT_PERCENT, getCategoryLabel, type GiftCard } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 interface ProductCardProps {
@@ -74,7 +74,9 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
 
       {/* Sleek, compact action footer */}
       <div className="px-3 pb-3 pt-2.5 sm:px-5 sm:pb-4 sm:pt-3.5 mt-auto flex items-center justify-between gap-2">
-        <span className="hidden sm:inline text-xs text-zinc-500">Código digital</span>
+        <span className="hidden sm:inline text-xs font-medium text-emerald-400/90">
+          {card.inStock ? `Hasta ${MAX_DISCOUNT_PERCENT}% dto.` : 'Código digital'}
+        </span>
         <button
           type="button"
           disabled={!card.inStock}

@@ -29,7 +29,9 @@ import {
   GIFT_CARDS,
   getGiftCardById,
   getCategoryLabel,
+  getDiscountPercent,
   getUnitPrice,
+  roundCurrency,
   formatPrice,
 } from '@/data/giftCards';
 
@@ -83,8 +85,11 @@ export default function GiftCardDetailPage() {
     notFound();
   }
 
+  const discountPercent = getDiscountPercent(amount);
   const unitPrice = getUnitPrice(amount);
-  const totalPrice = unitPrice * quantity;
+  const faceValueTotal = roundCurrency(amount * quantity);
+  const totalPrice = roundCurrency(unitPrice * quantity);
+  const savings = roundCurrency(Math.max(0, faceValueTotal - totalPrice));
   const related = GIFT_CARDS.filter((g) => g.category === card.category && g.id !== card.id).slice(0, 4);
 
   const handleAdd = () => {
@@ -195,38 +200,75 @@ export default function GiftCardDetailPage() {
               <div className="mb-8">
                 <h3 className="text-sm font-medium text-zinc-400 mb-3">Elige el monto</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                  {card.denominations.map((value) => (
-                    <button
-                      key={value}
-                      onClick={() => setAmount(value)}
-                      disabled={!card.inStock}
-                      className={`py-2.5 rounded-xl text-sm font-semibold tabular-nums border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                        amount === value
-                          ? 'bg-white text-black border-white shadow-md'
-                          : 'bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/30 hover:text-white'
-                      }`}
-                    >
-                      {formatPrice(value)}
-                    </button>
-                  ))}
+                  {card.denominations.map((value) => {
+                    const active = amount === value;
+                    const pct = getDiscountPercent(value);
+                    const discounted = getUnitPrice(value);
+                    return (
+                      <button
+                        key={value}
+                        onClick={() => setAmount(value)}
+                        disabled={!card.inStock}
+                        className={`py-2.5 px-2 rounded-xl text-center border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                          active
+                            ? 'bg-white text-black border-white shadow-md'
+                            : 'bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/30 hover:text-white'
+                        }`}
+                      >
+                        {pct > 0 && (
+                          <span
+                            className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 leading-none tabular-nums ${
+                              active
+                                ? 'bg-emerald-500/15 text-emerald-700'
+                                : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
+                            }`}
+                          >
+                            -{pct}%
+                          </span>
+                        )}
+                        <span className="block text-base font-bold tabular-nums leading-none">
+                          {formatPrice(value)}
+                        </span>
+                        <span
+                          className={`block text-[11px] font-medium mt-1 tabular-nums leading-none ${
+                            active ? 'text-zinc-700' : 'text-zinc-400'
+                          }`}
+                        >
+                          Pagas {formatPrice(discounted)}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Total */}
-              <div className="flex items-end justify-between mb-4">
+              <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
                 <div>
                   <p className="text-xs text-zinc-500 mb-1">Total a pagar</p>
-                  <motion.p
-                    key={totalPrice}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-3xl font-bold text-white tabular-nums"
-                  >
-                    {formatPrice(totalPrice)}
-                  </motion.p>
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <motion.p
+                      key={totalPrice}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-3xl font-bold text-white tabular-nums"
+                    >
+                      {formatPrice(totalPrice)}
+                    </motion.p>
+                    {savings > 0 && (
+                      <>
+                        <span className="text-sm text-zinc-500 line-through tabular-nums">
+                          {formatPrice(faceValueTotal)}
+                        </span>
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tabular-nums">
+                          Ahorras {formatPrice(savings)} (-{discountPercent}%)
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <p className="text-xs text-zinc-500 text-right">
-                  {quantity} × tarjeta de {formatPrice(amount)}
+                <p className="text-xs text-zinc-500 text-right tabular-nums">
+                  {quantity} × tarjeta de {formatPrice(amount)} ({formatPrice(unitPrice)} c/u)
                 </p>
               </div>
 

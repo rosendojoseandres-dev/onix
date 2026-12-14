@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useReducer, useState, useCallback, type ReactNode } from 'react';
-import { getUnitPrice, type GiftCard } from '@/data/giftCards';
+import { getUnitPrice, roundCurrency, type GiftCard } from '@/data/giftCards';
 
 // =========================================
 // TYPES
@@ -39,6 +39,7 @@ interface CartContextValue {
   totalItems: number;
   totalPrice: number;
   totalFaceValue: number;
+  totalSavings: number;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -164,8 +165,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = state.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const totalFaceValue = state.items.reduce((sum, item) => sum + item.amount * item.quantity, 0);
+  const totalPrice = roundCurrency(
+    state.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
+  );
+  const totalFaceValue = roundCurrency(
+    state.items.reduce((sum, item) => sum + item.amount * item.quantity, 0)
+  );
+  const totalSavings = roundCurrency(Math.max(0, totalFaceValue - totalPrice));
 
   return (
     <CartContext.Provider
@@ -174,6 +180,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         totalItems,
         totalPrice,
         totalFaceValue,
+        totalSavings,
         isOpen,
         openCart,
         closeCart,

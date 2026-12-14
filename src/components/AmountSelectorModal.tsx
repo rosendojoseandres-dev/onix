@@ -8,7 +8,9 @@ import {
   STANDARD_DENOMINATIONS,
   formatPrice,
   getCategoryLabel,
+  getDiscountPercent,
   getUnitPrice,
+  roundCurrency,
   type GiftCard,
 } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
@@ -28,7 +30,11 @@ function PickerDialogContent({
   const [selectedAmount, setSelectedAmount] = useState<number>(amounts[0]);
   const [quantity, setQuantity] = useState<number>(1);
 
-  const total = getUnitPrice(selectedAmount) * quantity;
+  const discountPercent = getDiscountPercent(selectedAmount);
+  const unitPrice = getUnitPrice(selectedAmount);
+  const faceValueTotal = roundCurrency(selectedAmount * quantity);
+  const total = roundCurrency(unitPrice * quantity);
+  const savings = roundCurrency(Math.max(0, faceValueTotal - total));
 
   return (
     <motion.div
@@ -80,9 +86,11 @@ function PickerDialogContent({
       <div className="relative z-10 pt-5">
         <p className="text-xs font-medium text-zinc-400 mb-3">Elige el monto de la tarjeta</p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Monto en USD">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Monto en USD">
           {amounts.map((value) => {
             const active = selectedAmount === value;
+            const pct = getDiscountPercent(value);
+            const discounted = getUnitPrice(value);
             return (
               <button
                 key={value}
@@ -90,21 +98,32 @@ function PickerDialogContent({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelectedAmount(value)}
-                className={`py-2.5 px-2.5 rounded-xl border text-center transition-all duration-150 ${
+                className={`relative py-2.5 px-2 rounded-xl border text-center transition-all duration-150 ${
                   active
                     ? 'bg-white text-black border-white shadow-md'
                     : 'bg-white/[0.03] text-zinc-200 border-white/[0.08] hover:border-white/25 hover:bg-white/[0.06]'
                 }`}
               >
+                {pct > 0 && (
+                  <span
+                    className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 leading-none tabular-nums ${
+                      active
+                        ? 'bg-emerald-500/15 text-emerald-700'
+                        : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
+                    }`}
+                  >
+                    -{pct}%
+                  </span>
+                )}
                 <span className="block text-base sm:text-lg font-bold tabular-nums leading-none">
                   {formatPrice(value)}
                 </span>
                 <span
-                  className={`block text-[10px] font-medium mt-1 ${
-                    active ? 'text-zinc-600' : 'text-zinc-500'
+                  className={`block text-[11px] font-medium mt-1 tabular-nums leading-none ${
+                    active ? 'text-zinc-700' : 'text-zinc-400'
                   }`}
                 >
-                  USD
+                  Pagas {formatPrice(discounted)}
                 </span>
               </button>
             );
@@ -142,11 +161,25 @@ function PickerDialogContent({
         </div>
       </div>
 
+      {/* Savings summary */}
+      {savings > 0 && (
+        <div className="relative z-10 mt-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/[0.07] border border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-zinc-400">Saldo:</span>
+            <span className="text-zinc-500 line-through tabular-nums">{formatPrice(faceValueTotal)}</span>
+            <span className="text-emerald-400 font-semibold tabular-nums">
+              Ahorras {formatPrice(savings)} (-{discountPercent}%)
+            </span>
+          </div>
+          <span className="text-white font-bold tabular-nums shrink-0">{formatPrice(total)}</span>
+        </div>
+      )}
+
       {/* Confirm CTA */}
       <button
         type="button"
         onClick={() => onConfirm(selectedAmount, quantity)}
-        className="relative z-10 mt-5 w-full h-10 sm:h-11 rounded-xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
+        className="relative z-10 mt-4 w-full h-10 sm:h-11 rounded-xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
       >
         <ShoppingBag size={16} />
         <span>Agregar a la bolsa · {formatPrice(total)}</span>

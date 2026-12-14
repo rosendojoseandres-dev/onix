@@ -79,7 +79,7 @@ export default function EntertainmentShowcase() {
                 </Link>
 
                 <div>
-                  <p className="text-xs text-zinc-500">Montos disponibles</p>
+                  <p className="text-xs text-emerald-400/90 font-medium">Hasta 15% de descuento</p>
                   <p className="text-sm sm:text-base font-semibold text-white tabular-nums">$10 · $20 · $50 · $100</p>
                 </div>
               </div>

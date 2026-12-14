@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag, Gift, MessageCircle } from 'lucide-react';
 import { useCart, MAX_QUANTITY, type CartItem } from '@/store/cart-context';
-import { formatPrice, getCategoryLabel } from '@/data/giftCards';
+import { formatPrice, getCategoryLabel, getDiscountPercent, roundCurrency } from '@/data/giftCards';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import GiftCardVisual from './GiftCardVisual';
 
@@ -68,6 +68,10 @@ function CartItemRow({
   onUpdateQuantity: (lineId: string, quantity: number) => void;
   onRemove: (lineId: string) => void;
 }) {
+  const discountPercent = getDiscountPercent(item.amount);
+  const lineTotal = roundCurrency(item.unitPrice * item.quantity);
+  const faceTotal = roundCurrency(item.amount * item.quantity);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -82,15 +86,25 @@ function CartItemRow({
 
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
-          <h4 className="text-sm font-semibold text-[#f4f4f4] truncate pr-2">
-            {item.card.name} · {formatPrice(item.amount)}
-          </h4>
+          <div className="flex items-center gap-1.5 pr-1">
+            <h4 className="text-sm font-semibold text-[#f4f4f4] truncate">
+              {item.card.name} · {formatPrice(item.amount)}
+            </h4>
+            {discountPercent > 0 && (
+              <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tabular-nums">
+                -{discountPercent}%
+              </span>
+            )}
+          </div>
           <p className="text-xs text-zinc-500 mt-0.5">
             {getCategoryLabel(item.card.category)} · {item.card.region}
           </p>
-          <span className="block text-sm font-bold text-white mt-1.5 tabular-nums">
-            {formatPrice(item.unitPrice * item.quantity)}
-          </span>
+          <div className="flex items-baseline gap-2 mt-1.5 tabular-nums">
+            <span className="text-sm font-bold text-white">{formatPrice(lineTotal)}</span>
+            {faceTotal > lineTotal && (
+              <span className="text-xs text-zinc-500 line-through">{formatPrice(faceTotal)}</span>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between mt-2 sm:mt-3">
@@ -145,7 +159,8 @@ interface CartDrawerProps {
 }
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
-  const { items, totalItems, totalPrice, updateQuantity, removeItem, clearCart } = useCart();
+  const { items, totalItems, totalPrice, totalFaceValue, totalSavings, updateQuantity, removeItem, clearCart } =
+    useCart();
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -239,7 +254,21 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             {items.length > 0 && (
               <div className="shrink-0 border-t border-white/[0.06] px-5 sm:px-6 py-5 space-y-4">
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
+                  {totalSavings > 0 && (
+                    <>
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="text-zinc-500">Valor en tarjetas</span>
+                        <span className="text-zinc-400 tabular-nums">{formatPrice(totalFaceValue)}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="text-zinc-500">Descuento aplicado</span>
+                        <span className="text-emerald-400 font-medium tabular-nums">
+                          -{formatPrice(totalSavings)}
+                        </span>
+                      </div>
+                    </>
+                  )}
+                  <div className="flex items-center justify-between text-xs sm:text-sm">
                     <span className="text-zinc-500">Entrega digital</span>
                     <span className="text-zinc-300 text-xs font-medium">Gratis · Inmediata</span>
                   </div>

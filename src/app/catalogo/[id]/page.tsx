@@ -111,11 +111,11 @@ export default function GiftCardDetailPage() {
       <main className="min-h-screen flex flex-col relative overflow-x-clip">
         <Navbar />
 
-        <section className="flex-1 pt-32 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
+        <section className="flex-1 pt-20 sm:pt-24 md:pt-28 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
           <button
             type="button"
             onClick={() => goBack('/catalogo')}
-            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors mb-8 group cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors mb-5 sm:mb-6 group cursor-pointer"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             <span>Volver</span>

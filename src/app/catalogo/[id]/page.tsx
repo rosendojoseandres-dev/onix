@@ -105,8 +105,8 @@ export default function GiftCardDetailPage() {
         <Navbar />
 
         <section className="flex-1 pt-32 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
-          <Link href="/catalogo" className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-8 group">
-            <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
+          <Link href="/catalogo" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors mb-8 group">
+            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             <span>Volver a tarjetas</span>
           </Link>
 
@@ -194,15 +194,15 @@ export default function GiftCardDetailPage() {
               {/* Amount */}
               <div className="mb-8">
                 <h3 className="text-sm font-medium text-zinc-400 mb-3">Elige el monto</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
                   {card.denominations.map((value) => (
                     <button
                       key={value}
                       onClick={() => setAmount(value)}
                       disabled={!card.inStock}
-                      className={`py-3 rounded-xl text-base font-semibold tabular-nums border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                      className={`py-2.5 rounded-xl text-sm font-semibold tabular-nums border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                         amount === value
-                          ? 'bg-white text-black border-white shadow-lg'
+                          ? 'bg-white text-black border-white shadow-md'
                           : 'bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/30 hover:text-white'
                       }`}
                     >
@@ -231,24 +231,24 @@ export default function GiftCardDetailPage() {
               </div>
 
               {/* Actions */}
-              <div className="flex flex-row gap-3 sm:gap-4">
-                <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-2xl px-2 w-[110px] sm:w-36 h-[56px] sm:h-14 shrink-0">
+              <div className="flex flex-row gap-2.5 sm:gap-3">
+                <div className="flex items-center justify-between bg-zinc-900 border border-white/10 rounded-xl px-1.5 w-24 sm:w-28 h-10 sm:h-11 shrink-0">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1 || !card.inStock}
-                    className="w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
+                    className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
                     aria-label="Disminuir cantidad"
                   >
-                    <Minus size={18} />
+                    <Minus size={15} />
                   </button>
-                  <span className="text-lg font-medium text-white w-6 text-center tabular-nums">{quantity}</span>
+                  <span className="text-sm font-semibold text-white w-6 text-center tabular-nums">{quantity}</span>
                   <button
                     onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
                     disabled={!card.inStock || quantity >= MAX_QUANTITY}
-                    className="w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
+                    className="w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white disabled:opacity-50 disabled:hover:text-zinc-400 transition-colors"
                     aria-label="Aumentar cantidad"
                   >
-                    <Plus size={18} />
+                    <Plus size={15} />
                   </button>
                 </div>
 
@@ -266,9 +266,9 @@ export default function GiftCardDetailPage() {
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 w-full h-12 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
+                  className="mt-2.5 w-full h-10 sm:h-11 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
                 >
-                  <MessageCircle size={18} />
+                  <MessageCircle size={16} />
                   Pedir directo por WhatsApp
                 </a>
               )}

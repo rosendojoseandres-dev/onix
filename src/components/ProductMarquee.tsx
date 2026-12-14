@@ -21,7 +21,7 @@ export default function ProductMarquee() {
                 className="group/card relative flex items-center justify-between bg-zinc-900/75 border border-white/[0.06] rounded-2xl md:rounded-3xl p-4 md:p-6 w-[280px] md:w-[380px] hover:border-white/20 transition-colors duration-300 overflow-hidden shrink-0"
               >
                 <div className="flex-1 flex flex-col items-start pr-4 relative z-10 min-w-0">
-                  <h3 className="text-base md:text-lg font-semibold text-white mb-1 leading-tight truncate w-full">
+                  <h3 className="text-base md:text-xl font-semibold tracking-tight text-white mb-1 leading-tight truncate w-full">
                     {card.name}
                   </h3>
 

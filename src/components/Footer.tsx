@@ -95,11 +95,11 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Tu correo"
-                className="w-full bg-zinc-900/50 border border-white/[0.06] rounded-l-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors"
+                className="w-full bg-zinc-900/50 border border-white/[0.06] rounded-l-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-white/30 transition-colors"
               />
               <button
                 type="submit"
-                className="bg-white hover:bg-zinc-200 text-black px-4 py-2.5 rounded-r-xl text-sm font-semibold transition-colors"
+                className="bg-white hover:bg-zinc-200 text-black px-3.5 py-2 rounded-r-xl text-xs sm:text-sm font-semibold transition-colors shrink-0"
               >
                 Unirse
               </button>
@@ -129,9 +129,9 @@ function SocialLink({ href, icon: Icon, ariaLabel }: { href: string; icon: Compo
       whileTap={{ scale: 0.9 }}
       href={href}
       aria-label={ariaLabel}
-      className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors"
+      className="w-9 h-9 rounded-full bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors"
     >
-      <Icon size={18} />
+      <Icon size={16} />
     </motion.a>
   );
 }

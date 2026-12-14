@@ -132,16 +132,16 @@ function CatalogContent() {
               <button
                 key={cat.id}
                 onClick={() => selectCategory(cat.id)}
-                className={`shrink-0 inline-flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 ${
+                className={`shrink-0 inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
                   active
-                    ? 'bg-white text-black'
+                    ? 'bg-white text-black font-semibold'
                     : 'bg-zinc-900/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white'
                 }`}
               >
-                <cat.icon size={16} />
+                <cat.icon size={14} />
                 {cat.label}
                 <span
-                  className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
+                  className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
                     active ? 'bg-black/10 text-black' : 'bg-white/5 text-zinc-500'
                   }`}
                 >
@@ -229,10 +229,10 @@ function CatalogContent() {
 
           {filteredCards.length === 0 && (
             <div className="col-span-full py-20 text-center">
-              <p className="text-zinc-500 text-lg mb-4">No encontramos tarjetas con esos filtros.</p>
+              <p className="text-zinc-500 text-base sm:text-lg mb-4">No encontramos tarjetas con esos filtros.</p>
               <button
                 onClick={resetFilters}
-                className="px-6 py-2 bg-white text-black rounded-xl font-medium hover:bg-zinc-200 transition-colors"
+                className="h-9 px-4 bg-white text-black rounded-full text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors"
               >
                 Limpiar filtros
               </button>

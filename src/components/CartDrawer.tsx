@@ -130,9 +130,9 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
       <button
         type="button"
         onClick={onClose}
-        className="px-6 py-3 rounded-xl bg-white/[0.06] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
+        className="h-9 px-4 rounded-full bg-white/[0.06] border border-white/[0.08] text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.1] active:scale-[0.98] transition-all duration-200 flex items-center gap-1.5"
       >
-        <Gift size={16} />
+        <Gift size={14} />
         Explorar tarjetas
       </button>
     </div>
@@ -209,10 +209,10 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 )}
                 <button
                   onClick={onClose}
-                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                   aria-label="Cerrar bolsa"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               </div>
             </div>
@@ -256,9 +256,9 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-base flex items-center justify-center gap-2.5 shadow-lg transition-all duration-200"
+                  className="w-full h-10 sm:h-11 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
                 >
-                  <MessageCircle size={19} className="fill-black/10" />
+                  <MessageCircle size={16} className="fill-black/10" />
                   Pedir por WhatsApp
                 </a>
 

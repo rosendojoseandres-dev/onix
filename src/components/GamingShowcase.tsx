@@ -73,12 +73,12 @@ export default function GamingShowcase() {
                 </div>
 
                 {/* Quick platform pills */}
-                <div className="relative z-10 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-2">
+                <div className="relative z-10 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                   {gamingBrands.map((brand) => (
                     <Link
                       key={brand.id}
                       href={`/catalogo/${brand.id}`}
-                      className="px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-colors duration-200"
+                      className="px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.07] text-[11px] sm:text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-colors duration-200"
                     >
                       {brand.brand}
                     </Link>
@@ -122,18 +122,18 @@ export default function GamingShowcase() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center gap-5">
                 <Link
                   href="/catalogo?categoria=gaming"
-                  className="group inline-flex items-center justify-center gap-2.5 bg-white text-black px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all duration-200 shadow-lg"
+                  className="group inline-flex items-center justify-center gap-2 bg-white text-black px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all duration-200 shadow-md"
                 >
                   Explorar gaming
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
                 </Link>
 
                 <div>
                   <p className="text-xs text-zinc-500">Montos disponibles</p>
-                  <p className="text-base sm:text-lg font-semibold text-white tabular-nums">$10 · $20 · $50 · $100</p>
+                  <p className="text-sm sm:text-base font-semibold text-white tabular-nums">$10 · $20 · $50 · $100</p>
                 </div>
               </div>
             </motion.div>

@@ -90,13 +90,13 @@ function PickerDialogContent({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelectedAmount(value)}
-                className={`py-3.5 px-3 rounded-2xl border text-center transition-all duration-150 ${
+                className={`py-2.5 px-2.5 rounded-xl border text-center transition-all duration-150 ${
                   active
                     ? 'bg-white text-black border-white shadow-md'
                     : 'bg-white/[0.03] text-zinc-200 border-white/[0.08] hover:border-white/25 hover:bg-white/[0.06]'
                 }`}
               >
-                <span className="block text-lg sm:text-xl font-bold tabular-nums leading-none">
+                <span className="block text-base sm:text-lg font-bold tabular-nums leading-none">
                   {formatPrice(value)}
                 </span>
                 <span
@@ -146,9 +146,9 @@ function PickerDialogContent({
       <button
         type="button"
         onClick={() => onConfirm(selectedAmount, quantity)}
-        className="relative z-10 mt-6 w-full h-12 sm:h-13 rounded-2xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg transition-all duration-200"
+        className="relative z-10 mt-5 w-full h-10 sm:h-11 rounded-xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all duration-200"
       >
-        <ShoppingBag size={18} />
+        <ShoppingBag size={16} />
         <span>Agregar a la bolsa · {formatPrice(total)}</span>
       </button>
     </motion.div>

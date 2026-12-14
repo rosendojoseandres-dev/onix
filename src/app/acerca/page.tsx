@@ -299,21 +299,21 @@ export default function AcercaDePage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
                 <Link
                   href="/catalogo"
-                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all shadow-lg"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm hover:bg-zinc-200 transition-all shadow-md"
                 >
                   Explorar tarjetas
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a
                   href={whatsappContactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-200 font-semibold text-sm hover:bg-white/[0.1] hover:text-white transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-200 font-semibold text-xs sm:text-sm hover:bg-white/[0.1] hover:text-white transition-all"
                 >
-                  <MessageCircle size={16} />
+                  <MessageCircle size={15} />
                   Hablar por WhatsApp
                 </a>
               </div>

@@ -49,7 +49,7 @@ function CategoryChip({
     <button
       type="button"
       onClick={onClick}
-      className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors duration-150 shrink-0 ${
+      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors duration-150 shrink-0 ${
         isActive
           ? 'bg-white/10 border-white/20 text-white'
           : 'bg-transparent border-white/[0.06] text-zinc-500 hover:text-zinc-300 hover:border-white/[0.12]'
@@ -92,10 +92,10 @@ function GiftCardResult({
           onSelectCard(card);
         }}
         disabled={!card.inStock}
-        className="h-10 px-4 rounded-full bg-white text-black hover:bg-zinc-200 flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold active:scale-[0.97] transition-all duration-150 disabled:bg-white/[0.05] disabled:text-zinc-500 disabled:cursor-not-allowed"
+        className="h-8 sm:h-9 px-3.5 rounded-full bg-white text-black hover:bg-zinc-200 flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold active:scale-[0.97] transition-all duration-150 disabled:bg-white/[0.05] disabled:text-zinc-500 disabled:cursor-not-allowed"
         aria-label={`Elegir monto de ${card.name}`}
       >
-        <ShoppingBag size={14} />
+        <ShoppingBag size={13} />
         {card.inStock ? 'Agregar' : 'Agotado'}
       </button>
     </div>
@@ -203,10 +203,10 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-10 h-10 rounded-full bg-zinc-900 border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-colors"
+                  className="w-9 h-9 rounded-full bg-zinc-900 border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-colors"
                   aria-label="Cerrar búsqueda"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               </div>
 

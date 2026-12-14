@@ -47,12 +47,12 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
           {(card.isNew || card.isPopular) && (
             <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex gap-1 sm:gap-1.5">
               {card.isNew && (
-                <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-black bg-white rounded-full shadow">
+                <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold text-black bg-white rounded-full shadow">
                   Nuevo
                 </span>
               )}
               {card.isPopular && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[11px] font-medium text-white bg-black/70 border border-white/15 rounded-full">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-medium text-white bg-black/70 border border-white/15 rounded-full">
                   <Flame size={10} /> Popular
                 </span>
               )}
@@ -60,9 +60,11 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
           )}
         </div>
 
-        {/* Title & region */}
+        {/* Larger, clearer card title & region */}
         <div className="px-3 pt-3 sm:px-5 sm:pt-4 flex flex-col">
-          <h3 className="text-sm sm:text-lg font-medium text-[#f4f4f4] line-clamp-1">{card.name}</h3>
+          <h3 className="text-[15px] sm:text-xl font-semibold tracking-tight text-[#f4f4f4] line-clamp-1">
+            {card.name}
+          </h3>
           <p className="flex items-center gap-1 text-[10px] sm:text-xs text-zinc-500 mt-0.5 sm:mt-1 min-w-0">
             <Globe size={11} className="shrink-0" />
             <span className="truncate">{getCategoryLabel(card.category)} · {card.region}</span>
@@ -70,8 +72,9 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
         </div>
       </Link>
 
-      {/* Action button — opens floating amount selector modal */}
-      <div className="p-3 pt-3.5 sm:p-5 sm:pt-4 mt-auto">
+      {/* Sleek, compact action footer */}
+      <div className="px-3 pb-3 pt-2.5 sm:px-5 sm:pb-4 sm:pt-3.5 mt-auto flex items-center justify-between gap-2">
+        <span className="hidden sm:inline text-xs text-zinc-500">Código digital</span>
         <button
           type="button"
           disabled={!card.inStock}
@@ -79,21 +82,14 @@ export default function ProductCard({ card, disableEntranceAnimation = false }: 
             if (card.inStock) openAmountPicker(card);
           }}
           aria-label={card.inStock ? `Elegir monto de ${card.name}` : `${card.name} agotado`}
-          className={`relative z-10 w-full h-9 sm:h-11 px-3 sm:px-4 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.98] disabled:active:scale-100 disabled:cursor-not-allowed ${
+          className={`relative z-10 h-8 sm:h-9 px-3.5 sm:px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97] disabled:active:scale-100 disabled:cursor-not-allowed ${
             card.inStock
-              ? 'bg-white text-black hover:bg-zinc-200 shadow-lg'
+              ? 'bg-white text-black hover:bg-zinc-200 shadow-md'
               : 'bg-white/[0.06] text-zinc-500 border border-white/[0.06]'
           }`}
         >
-          <ShoppingBag size={15} className="shrink-0" />
-          {card.inStock ? (
-            <>
-              <span className="sm:hidden">Agregar</span>
-              <span className="hidden sm:inline">Agregar a la bolsa</span>
-            </>
-          ) : (
-            <span>Agotado</span>
-          )}
+          <ShoppingBag size={13} className="shrink-0" />
+          <span>{card.inStock ? 'Agregar' : 'Agotado'}</span>
         </button>
       </div>
     </motion.div>

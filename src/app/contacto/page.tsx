@@ -249,20 +249,20 @@ export default function ContactPage() {
                       <p className="text-zinc-400 text-sm sm:text-base max-w-md leading-relaxed mb-8">
                         Recibimos tu mensaje. Si deseas atención inmediata en este momento, también puedes enviarlo directamente a nuestro chat de WhatsApp.
                       </p>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2.5">
                         <a
                           href={buildCustomWhatsAppUrl()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors"
                         >
-                          <MessageCircle size={16} />
+                          <MessageCircle size={15} />
                           Abrir en WhatsApp
                         </a>
                         <button
                           type="button"
                           onClick={resetForm}
-                          className="px-6 py-3 rounded-full bg-white/[0.05] border border-white/10 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.09] transition-colors"
+                          className="px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/10 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.09] transition-colors"
                         >
                           Escribir otro mensaje
                         </button>
@@ -295,11 +295,11 @@ export default function ContactPage() {
                           {TOPICS.map((item) => {
                             const active = topic === item;
                             return (
-                              <button
+                                <button
                                 key={item}
                                 type="button"
                                 onClick={() => setTopic(item)}
-                                className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all ${
+                                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
                                   active
                                     ? 'bg-white text-black border-white'
                                     : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white hover:border-white/20'
@@ -357,7 +357,7 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                         <a
                           href={canSend ? buildCustomWhatsAppUrl() : undefined}
                           target={canSend ? '_blank' : undefined}
@@ -366,26 +366,26 @@ export default function ContactPage() {
                           onClick={(e) => {
                             if (!canSend) e.preventDefault();
                           }}
-                          className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-all ${
+                          className={`inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                             canSend
-                              ? 'bg-white text-black hover:bg-zinc-200 shadow-lg cursor-pointer'
+                              ? 'bg-white text-black hover:bg-zinc-200 shadow-md cursor-pointer'
                               : 'bg-white/10 text-zinc-500 cursor-not-allowed'
                           }`}
                         >
-                          <MessageCircle size={17} />
+                          <MessageCircle size={15} />
                           Continuar en WhatsApp
                         </a>
 
                         <button
                           type="submit"
                           disabled={!canSend}
-                          className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border transition-all ${
+                          className={`inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
                             canSend
                               ? 'bg-white/[0.04] border-white/15 text-zinc-200 hover:bg-white/[0.09] hover:text-white'
                               : 'bg-transparent border-white/[0.06] text-zinc-600 cursor-not-allowed'
                           }`}
                         >
-                          <Send size={15} />
+                          <Send size={14} />
                           Dejar mensaje aquí
                         </button>
                       </div>

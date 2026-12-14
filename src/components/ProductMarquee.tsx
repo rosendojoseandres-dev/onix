@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { GIFT_CARDS, getCategoryLabel } from '@/data/giftCards';
+import { SHOWCASE_HIGHLIGHT_CARDS, getCategoryLabel } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 export default function ProductMarquee() {
@@ -14,7 +14,7 @@ export default function ProductMarquee() {
             className="flex w-max gap-4 md:gap-6 pr-4 md:pr-6 animate-onix-marquee group-hover:[animation-play-state:paused]"
             aria-hidden={loopIdx === 1 ? 'true' : undefined}
           >
-            {GIFT_CARDS.map((card, index) => (
+            {SHOWCASE_HIGHLIGHT_CARDS.map((card, index) => (
               <Link
                 href={`/catalogo/${card.id}`}
                 key={`marquee-${loopIdx}-${card.id}-${index}`}

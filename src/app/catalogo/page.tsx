@@ -19,6 +19,8 @@ import {
 
 type CategoryFilter = GiftCardCategory | 'all';
 
+const PAGE_SIZE = 36;
+
 const SORT_OPTIONS = [
   { label: 'Destacadas', value: 'featured' },
   { label: 'Más populares', value: 'popular' },
@@ -43,8 +45,10 @@ function CatalogContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [showInStockOnly, setShowInStockOnly] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const selectCategory = (cat: CategoryFilter) => {
+    setVisibleCount(PAGE_SIZE);
     const url = cat === 'all' ? pathname : `${pathname}?categoria=${cat}`;
     router.replace(url, { scroll: false });
   };
@@ -75,10 +79,14 @@ function CatalogContent() {
     return result;
   }, [activeCategory, searchQuery, sortBy, showInStockOnly]);
 
+  const visibleCards = useMemo(() => filteredCards.slice(0, visibleCount), [filteredCards, visibleCount]);
+  const hasMoreCards = visibleCount < filteredCards.length;
+
   const resetFilters = () => {
     setSearchQuery('');
     setShowInStockOnly(false);
     setSortBy('featured');
+    setVisibleCount(PAGE_SIZE);
     selectCategory('all');
   };
 
@@ -157,13 +165,16 @@ function CatalogContent() {
       <section className="flex-1 px-2.5 sm:px-4 pb-24 max-w-[95%] mx-auto w-full relative z-10">
         {/* Toolbar */}
         <div className="mb-8 z-20 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between bg-zinc-900/75 border border-white/[0.06] p-4 rounded-2xl">
-          <div className="relative w-full lg:max-w-xs">
+          <div className="relative w-full lg:max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
             <input
               type="text"
-              placeholder="Buscar: PlayStation, Netflix, Free Fire..."
+              placeholder="Buscar: PlayStation, Amazon, Sephora, Starbucks..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
               className="w-full bg-black/50 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
             />
           </div>
@@ -185,7 +196,10 @@ function CatalogContent() {
                 type="checkbox"
                 className="hidden"
                 checked={showInStockOnly}
-                onChange={(e) => setShowInStockOnly(e.target.checked)}
+                onChange={(e) => {
+                  setShowInStockOnly(e.target.checked);
+                  setVisibleCount(PAGE_SIZE);
+                }}
               />
             </label>
 
@@ -193,7 +207,10 @@ function CatalogContent() {
             <div className="relative min-w-[200px] flex-1 sm:flex-none">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
                 className="appearance-none w-full bg-black/50 border border-white/10 rounded-xl py-2 pl-4 pr-10 text-sm text-white focus:outline-none focus:border-white/30 transition-colors cursor-pointer"
               >
                 {SORT_OPTIONS.map((opt) => (
@@ -210,13 +227,15 @@ function CatalogContent() {
           </div>
         </div>
 
-        <p className="text-xs text-zinc-600 mb-4 px-1">
-          {filteredCards.length} {filteredCards.length === 1 ? 'tarjeta' : 'tarjetas'}
+        <p className="text-xs text-zinc-500 mb-4 px-1 tabular-nums">
+          {filteredCards.length > visibleCards.length
+            ? `Mostrando ${visibleCards.length} de ${filteredCards.length} tarjetas`
+            : `${filteredCards.length} ${filteredCards.length === 1 ? 'tarjeta' : 'tarjetas'}`}
         </p>
 
         {/* Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-          {filteredCards.map((card) => (
+          {visibleCards.map((card) => (
             <motion.div
               key={card.id}
               initial={{ opacity: 0, y: 8 }}
@@ -239,6 +258,18 @@ function CatalogContent() {
             </div>
           )}
         </div>
+
+        {hasMoreCards && (
+          <div className="mt-10 sm:mt-12 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+              className="h-10 px-6 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer"
+            >
+              Mostrar más tarjetas ({filteredCards.length - visibleCards.length} restantes)
+            </button>
+          </div>
+        )}
       </section>
     </>
   );

@@ -52,9 +52,10 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-6">Explorar</h4>
             <ul className="space-y-4">
-              <FooterLink href="/catalogo">Catálogo de tarjetas</FooterLink>
+              <FooterLink href="/catalogo">Catálogo completo</FooterLink>
               <FooterLink href="/catalogo?categoria=gaming">Gaming y consolas</FooterLink>
-              <FooterLink href="/catalogo?categoria=streaming">Streaming y música</FooterLink>
+              <FooterLink href="/catalogo?categoria=streaming">Cine y streaming</FooterLink>
+              <FooterLink href="/catalogo?categoria=tiendas">Moda y tiendas</FooterLink>
               <FooterLink href="/acerca">Acerca de ONIX</FooterLink>
               <FooterLink href="/contacto">Contacto</FooterLink>
             </ul>

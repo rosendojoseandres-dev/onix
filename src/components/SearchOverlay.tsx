@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ShoppingBag } from 'lucide-react';
+import { Search, X, ShoppingBag, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import {
   CATEGORIES,
@@ -77,7 +77,7 @@ function GiftCardResult({
         </div>
 
         <div className="flex-1 min-w-0">
-          <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
+          <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] leading-snug pb-0.5 truncate">{card.name}</h4>
           <p className="text-xs text-zinc-500 mt-0.5">
             {getCategoryLabel(card.category)} · {card.region}
             {!card.inStock && <span className="ml-2 text-red-400">· Agotado</span>}
@@ -167,6 +167,10 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     return searchGiftCards(query, cat);
   }, [query, activeCategory]);
 
+  const MAX_VISIBLE_RESULTS = 24;
+  const visibleResults = useMemo(() => results.slice(0, MAX_VISIBLE_RESULTS), [results]);
+  const catalogHref = activeCategory === 'all' ? '/catalogo' : `/catalogo?categoria=${activeCategory}`;
+
   const hasQuery = query.trim().length > 0;
   const allCategories = [
     { id: 'all' as const, label: 'Todas' },
@@ -250,11 +254,13 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               <div className="space-y-2 sm:space-y-3">
                 {results.length > 0 ? (
                   <>
-                    <p className="text-xs text-zinc-500 mb-3 px-1">
-                      {results.length} {results.length === 1 ? 'resultado' : 'resultados'}
+                    <p className="text-xs text-zinc-500 mb-3 px-1 tabular-nums">
+                      {results.length > visibleResults.length
+                        ? `Mostrando ${visibleResults.length} de ${results.length} resultados`
+                        : `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}`}
                       {hasQuery && <> para &ldquo;{query}&rdquo;</>}
                     </p>
-                    {results.map((card) => (
+                    {visibleResults.map((card) => (
                       <GiftCardResult
                         key={card.id}
                         card={card}
@@ -262,6 +268,18 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                         onClose={handleClose}
                       />
                     ))}
+                    {results.length > visibleResults.length && (
+                      <div className="pt-3 flex justify-center">
+                        <Link
+                          href={catalogHref}
+                          onClick={handleClose}
+                          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white/[0.06] border border-white/10 text-xs font-semibold text-zinc-200 hover:bg-white/[0.12] hover:text-white transition-colors"
+                        >
+                          Explorar las {results.length} tarjetas en el catálogo
+                          <ArrowRight size={13} />
+                        </Link>
+                      </div>
+                    )}
                   </>
                 ) : hasQuery ? (
                   <EmptyState query={query} />

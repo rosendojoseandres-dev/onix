@@ -38,7 +38,7 @@ body {
 }
 
 .animate-onix-marquee {
-  animation: onix-marquee 48s linear infinite;
+  animation: onix-marquee 72s linear infinite;
   will-change: transform;
 }
 

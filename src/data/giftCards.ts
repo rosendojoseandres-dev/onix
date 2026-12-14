@@ -2,46 +2,24 @@ import {
   Gamepad2,
   Tv,
   ShoppingCart,
+  UtensilsCrossed,
+  Plane,
   Sparkles,
   LayoutGrid,
   type LucideIcon,
 } from 'lucide-react';
+import {
+  STANDARD_DENOMINATIONS,
+  defaultRedeemSteps,
+  type GiftCard,
+  type GiftCardCategory,
+  type GiftCardTheme,
+} from './catalogTypes';
+import { CATALOG_BRANDS_A_TO_L } from './catalogBrandsAtoL';
+import { CATALOG_BRANDS_M_TO_Z } from './catalogBrandsMtoZ';
 
-// =========================================
-// TYPES
-// =========================================
-
-export type GiftCardCategory = 'gaming' | 'streaming' | 'tiendas' | 'apps';
-
-export interface GiftCardTheme {
-  /** Gradient start (hex) */
-  from: string;
-  /** Gradient end (hex) */
-  to: string;
-  /** Brand accent used for glows and highlights (hex) */
-  accent: string;
-  /** Uses dark typography and clean porcelain sheen for white/light cards */
-  isLight?: boolean;
-}
-
-export interface GiftCard {
-  id: string;
-  brand: string;
-  name: string;
-  category: GiftCardCategory;
-  /** Region where the code can be redeemed */
-  region: string;
-  currency: 'USD';
-  /** Available face values in USD */
-  denominations: number[];
-  description: string;
-  redeemSteps: string[];
-  tags: string[];
-  theme: GiftCardTheme;
-  isPopular?: boolean;
-  isNew?: boolean;
-  inStock: boolean;
-}
+export type { GiftCard, GiftCardCategory, GiftCardTheme };
+export { STANDARD_DENOMINATIONS };
 
 export interface CategoryInfo {
   id: GiftCardCategory;
@@ -53,8 +31,6 @@ export interface CategoryInfo {
 // =========================================
 // STANDARD DENOMINATIONS & PRICING
 // =========================================
-
-export const STANDARD_DENOMINATIONS = [10, 20, 50, 100];
 
 /** Discount percentage applied to each gift card denomination (in USD). */
 export const DENOMINATION_DISCOUNT_PERCENT: Record<number, number> = {
@@ -84,26 +60,21 @@ export function getUnitPrice(amount: number): number {
 // =========================================
 
 export const CATEGORIES: CategoryInfo[] = [
-  { id: 'gaming', label: 'Gaming', description: 'PlayStation, Xbox, Steam y más', icon: Gamepad2 },
-  { id: 'streaming', label: 'Streaming', description: 'Series, películas y música', icon: Tv },
-  { id: 'tiendas', label: 'Tiendas', description: 'Compras y servicios', icon: ShoppingCart },
-  { id: 'apps', label: 'Apps', description: 'App Store y Google Play', icon: Sparkles },
+  { id: 'gaming', label: 'Gaming', description: 'PlayStation, Xbox, Steam, Discord y más', icon: Gamepad2 },
+  { id: 'streaming', label: 'Cine y streaming', description: 'Netflix, Spotify, AMC, Cinemark y más', icon: Tv },
+  { id: 'tiendas', label: 'Moda y tiendas', description: 'Amazon, Adidas, Sephora, IKEA y más', icon: ShoppingCart },
+  { id: 'restaurantes', label: 'Restaurantes', description: 'Starbucks, Domino’s, Chipotle, KFC y más', icon: UtensilsCrossed },
+  { id: 'viajes', label: 'Viajes y experiencias', description: 'Airbnb, Southwest, Hotels.com, Lyft y más', icon: Plane },
+  { id: 'apps', label: 'Apps y delivery', description: 'Apple, Google Play, ChatGPT, DoorDash y más', icon: Sparkles },
 ];
 
 export const ALL_CATEGORIES_ICON = LayoutGrid;
 
 // =========================================
-// CATALOG
+// CORE FLAGSHIP CATALOG + 211 NEW BRANDS
 // =========================================
 
-const DEFAULT_REDEEM_STEPS = (platform: string, where: string): string[] => [
-  'Recibe tu código digital por WhatsApp o correo electrónico.',
-  `Inicia sesión en tu cuenta de ${platform}.`,
-  `Ve a ${where} e ingresa el código.`,
-  'El saldo se acredita al instante en tu cuenta.',
-];
-
-export const GIFT_CARDS: GiftCard[] = [
+const CORE_FLAGSHIP_CARDS: GiftCard[] = [
   {
     id: 'playstation-store',
     brand: 'PlayStation',
@@ -114,7 +85,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Saldo para PlayStation Store: compra juegos, expansiones, monedas virtuales y suscripciones de PlayStation Plus en PS5 y PS4.',
-    redeemSteps: DEFAULT_REDEEM_STEPS(
+    redeemSteps: defaultRedeemSteps(
       'PlayStation Network',
       'Configuración › Usuarios y cuentas › Cuenta › Monedero › Canjear código'
     ),
@@ -133,7 +104,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Saldo para Microsoft Store: juegos, contenido descargable, Game Pass y apps para Xbox Series X|S, Xbox One y Windows.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Microsoft', 'redeem.microsoft.com o Tienda › Canjear'),
+    redeemSteps: defaultRedeemSteps('Microsoft', 'redeem.microsoft.com o Tienda › Canjear'),
     tags: ['microsoft', 'game pass', 'series x', 'series s', 'juegos', 'consola'],
     theme: { from: '#107C10', to: '#052B05', accent: '#7FE07F' },
     isPopular: true,
@@ -149,7 +120,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Fondos para tu cartera de Steam. Compra juegos de PC, objetos dentro del juego, software y hardware en la tienda de Valve.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Steam', 'Tu cuenta › Añadir fondos › Canjear código de cartera'),
+    redeemSteps: defaultRedeemSteps('Steam', 'Tu cuenta › Añadir fondos › Canjear código de cartera'),
     tags: ['valve', 'pc', 'juegos', 'wallet', 'cartera', 'counter strike', 'dota'],
     theme: { from: '#2A475E', to: '#0B141E', accent: '#66C0F4' },
     isPopular: true,
@@ -165,7 +136,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Saldo para Nintendo eShop: descarga juegos completos, DLC y Nintendo Switch Online para tu Nintendo Switch.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Nintendo', 'Nintendo eShop › Ingresar código'),
+    redeemSteps: defaultRedeemSteps('Nintendo', 'Nintendo eShop › Ingresar código'),
     tags: ['switch', 'mario', 'zelda', 'juegos', 'consola', 'eshop'],
     theme: { from: '#E60012', to: '#6E0008', accent: '#FF7A84' },
     inStock: true,
@@ -180,7 +151,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Obtén Robux o una suscripción Roblox Premium. Incluye un objeto virtual exclusivo al canjear la tarjeta.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Roblox', 'roblox.com/redeem'),
+    redeemSteps: defaultRedeemSteps('Roblox', 'roblox.com/redeem'),
     tags: ['robux', 'premium', 'juegos', 'niños'],
     theme: { from: '#32363F', to: '#0E0F12', accent: '#9CA3AF' },
     isNew: true,
@@ -196,7 +167,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Créditos universales para recargar más de 4.000 juegos: Free Fire, PUBG Mobile, Valorant, Mobile Legends y muchos más.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Razer Gold', 'gold.razer.com › Recargar › Razer Gold PIN'),
+    redeemSteps: defaultRedeemSteps('Razer Gold', 'gold.razer.com › Recargar › Razer Gold PIN'),
     tags: ['free fire', 'pubg', 'valorant', 'mobile legends', 'diamantes', 'juegos'],
     theme: { from: '#161C16', to: '#050605', accent: '#44D62C' },
     isNew: true,
@@ -212,7 +183,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Paga tu membresía de Netflix sin tarjeta de crédito. Series, películas y documentales ilimitados.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Netflix', 'netflix.com/redeem'),
+    redeemSteps: defaultRedeemSteps('Netflix', 'netflix.com/redeem'),
     tags: ['series', 'películas', 'streaming', 'membresía', 'suscripción'],
     theme: { from: '#1F080A', to: '#08080A', accent: '#E50914' },
     isPopular: true,
@@ -228,7 +199,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Música sin anuncios, descargas para escuchar sin conexión y saltos ilimitados con Spotify Premium.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Spotify', 'spotify.com/redeem'),
+    redeemSteps: defaultRedeemSteps('Spotify', 'spotify.com/redeem'),
     tags: ['música', 'podcast', 'premium', 'streaming', 'suscripción'],
     theme: { from: '#1DB954', to: '#0A3618', accent: '#7CFFA9' },
     inStock: true,
@@ -243,7 +214,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Saldo para comprar millones de productos en Amazon.com: tecnología, hogar, moda, libros y mucho más.',
-    redeemSteps: DEFAULT_REDEEM_STEPS(
+    redeemSteps: defaultRedeemSteps(
       'Amazon.com',
       'Cuenta › Tarjetas de regalo › Canjear una tarjeta de regalo'
     ),
@@ -251,21 +222,6 @@ export const GIFT_CARDS: GiftCard[] = [
     theme: { from: '#FF9900', to: '#9A3F00', accent: '#FFD07A' },
     isPopular: true,
     inStock: true,
-  },
-  {
-    id: 'uber',
-    brand: 'Uber',
-    name: 'Uber & Uber Eats',
-    category: 'tiendas',
-    region: 'Estados Unidos',
-    currency: 'USD',
-    denominations: STANDARD_DENOMINATIONS,
-    description:
-      'Saldo para viajes en Uber y pedidos en Uber Eats. Ideal para regalar a quien vive o viaja a EE. UU.',
-    redeemSteps: DEFAULT_REDEEM_STEPS('Uber', 'Billetera › Agregar método de pago › Tarjeta de regalo'),
-    tags: ['viajes', 'comida', 'delivery', 'eats', 'transporte'],
-    theme: { from: '#242428', to: '#070709', accent: '#FFFFFF' },
-    inStock: false,
   },
   {
     id: 'apple',
@@ -277,7 +233,7 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Úsala en App Store, Apple Music, iCloud+, Apple TV+, Apple Arcade y más. Un solo saldo para todo el ecosistema Apple.',
-    redeemSteps: DEFAULT_REDEEM_STEPS(
+    redeemSteps: defaultRedeemSteps(
       'tu Apple ID',
       'App Store › tu foto de perfil › Canjear tarjeta o código'
     ),
@@ -296,22 +252,74 @@ export const GIFT_CARDS: GiftCard[] = [
     denominations: STANDARD_DENOMINATIONS,
     description:
       'Saldo para apps, juegos, películas y libros en Google Play. Perfecta para usuarios de Android.',
-    redeemSteps: DEFAULT_REDEEM_STEPS(
+    redeemSteps: defaultRedeemSteps(
       'Google',
       'Play Store › Perfil › Pagos y suscripciones › Canjear código'
     ),
     tags: ['android', 'apps', 'juegos', 'play store', 'google'],
     theme: { from: '#FFFFFF', to: '#F1F5F9', accent: '#4285F4', isLight: true },
+    isPopular: true,
+    inStock: true,
+  },
+  {
+    id: 'uber',
+    brand: 'Uber',
+    name: 'Uber & Uber Eats',
+    category: 'viajes',
+    region: 'Estados Unidos',
+    currency: 'USD',
+    denominations: STANDARD_DENOMINATIONS,
+    description:
+      'Saldo para viajes en Uber y pedidos en Uber Eats. Ideal para regalar a quien vive o viaja a EE. UU.',
+    redeemSteps: defaultRedeemSteps('Uber', 'Billetera › Agregar método de pago › Tarjeta de regalo'),
+    tags: ['viajes', 'comida', 'delivery', 'eats', 'transporte'],
+    theme: { from: '#242428', to: '#070709', accent: '#FFFFFF' },
     inStock: true,
   },
 ];
+
+export const GIFT_CARDS: GiftCard[] = [
+  ...CORE_FLAGSHIP_CARDS,
+  ...CATALOG_BRANDS_A_TO_L,
+  ...CATALOG_BRANDS_M_TO_Z,
+];
+
+const CARD_BY_ID = new Map<string, GiftCard>(GIFT_CARDS.map((card) => [card.id, card]));
+
+/** Curated top brands showcased in the homepage marquee and platform index. */
+export const SHOWCASE_HIGHLIGHT_IDS: string[] = [
+  'playstation-store',
+  'xbox',
+  'steam',
+  'nintendo-eshop',
+  'amazon',
+  'apple',
+  'google-play',
+  'netflix',
+  'spotify',
+  'airbnb',
+  'openai-chatgpt',
+  'discord',
+  'twitch',
+  'starbucks',
+  'adidas',
+  'sephora',
+  'doordash',
+  'ikea',
+  'hm',
+  'dominos',
+];
+
+export const SHOWCASE_HIGHLIGHT_CARDS: GiftCard[] = SHOWCASE_HIGHLIGHT_IDS.map((id) => CARD_BY_ID.get(id)).filter(
+  (c): c is GiftCard => Boolean(c)
+);
 
 // =========================================
 // HELPERS
 // =========================================
 
 export function getGiftCardById(id: string): GiftCard | undefined {
-  return GIFT_CARDS.find((card) => card.id === id);
+  return CARD_BY_ID.get(id);
 }
 
 export function getCategoryInfo(id: GiftCardCategory): CategoryInfo | undefined {

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Gift, CreditCard, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { GIFT_CARDS, getGiftCardById } from '@/data/giftCards';
+import { getGiftCardById, type GiftCard } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 const HIGHLIGHTS = [
@@ -13,11 +13,24 @@ const HIGHLIGHTS = [
   { icon: Mail, title: 'Entrega digital', detail: 'Por correo y WhatsApp' },
 ];
 
+const FEATURED_LIFESTYLE_IDS = [
+  'netflix',
+  'spotify',
+  'amazon',
+  'apple',
+  'google-play',
+  'airbnb',
+  'starbucks',
+  'sephora',
+];
+
 export default function EntertainmentShowcase() {
   const netflixCard = getGiftCardById('netflix')!;
   const spotifyCard = getGiftCardById('spotify')!;
   const amazonCard = getGiftCardById('amazon')!;
-  const entertainmentBrands = GIFT_CARDS.filter((c) => c.category !== 'gaming' && c.inStock);
+  const entertainmentBrands = FEATURED_LIFESTYLE_IDS.map((id) => getGiftCardById(id)).filter(
+    (c): c is GiftCard => Boolean(c)
+  );
 
   return (
     <section className="relative w-full py-16 sm:py-24 px-4 bg-transparent">
@@ -132,6 +145,12 @@ export default function EntertainmentShowcase() {
                       {brand.brand}
                     </Link>
                   ))}
+                  <Link
+                    href="/catalogo"
+                    className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.12] transition-colors duration-200"
+                  >
+                    Ver las 220+ marcas &rarr;
+                  </Link>
                 </div>
               </div>
             </motion.div>

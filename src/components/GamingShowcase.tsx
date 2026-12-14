@@ -17,7 +17,7 @@ export default function GamingShowcase() {
   const psCard = getGiftCardById('playstation-store')!;
   const steamCard = getGiftCardById('steam')!;
   const xboxCard = getGiftCardById('xbox')!;
-  const gamingBrands = GIFT_CARDS.filter((c) => c.category === 'gaming');
+  const gamingBrands = GIFT_CARDS.filter((c) => c.category === 'gaming').slice(0, 8);
 
   return (
     <section className="relative w-full py-16 sm:py-24 px-4 bg-transparent">
@@ -83,6 +83,12 @@ export default function GamingShowcase() {
                       {brand.brand}
                     </Link>
                   ))}
+                  <Link
+                    href="/catalogo?categoria=gaming"
+                    className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.12] transition-colors duration-200"
+                  >
+                    Ver más &rarr;
+                  </Link>
                 </div>
               </div>
             </motion.div>

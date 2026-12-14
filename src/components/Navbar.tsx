@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Menu, Search, X, ChevronDown, LayoutGrid, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useCart } from '@/store/cart-context';
-import { CATEGORIES } from '@/data/giftCards';
+import { CATEGORIES, GIFT_CARDS } from '@/data/giftCards';
 import SearchOverlay from './SearchOverlay';
 import CartDrawer from './CartDrawer';
 
@@ -124,7 +124,7 @@ export default function Navbar() {
                       transition={{ duration: 0.18, ease: EASE_SMOOTH }}
                       className="absolute top-full left-1/2 -translate-x-1/2 pt-4"
                     >
-                      <div className="w-[420px] p-2 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl">
+                      <div className="w-[480px] p-2 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl">
                         <div className="grid grid-cols-2 gap-1">
                           {CATEGORIES.map((cat) => (
                             <Link
@@ -150,7 +150,7 @@ export default function Navbar() {
                         >
                           <span className="inline-flex items-center gap-2">
                             <LayoutGrid size={14} className="text-zinc-400 group-hover:text-white transition-colors" />
-                            Ver todas las tarjetas
+                            Ver las {GIFT_CARDS.length} tarjetas
                           </span>
                           <ArrowRight size={14} />
                         </Link>

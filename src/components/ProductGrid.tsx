@@ -1,8 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { GIFT_CARDS, getCategoryLabel } from '@/data/giftCards';
+import { GIFT_CARDS, SHOWCASE_HIGHLIGHT_CARDS, getCategoryLabel } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 export default function ProductGrid() {
@@ -20,12 +21,12 @@ export default function ProductGrid() {
             Todas las plataformas
           </motion.h2>
           <Link href="/catalogo" className="shrink-0 text-sm font-semibold text-zinc-400 hover:text-white transition-colors duration-200">
-            Ir al catálogo &rarr;
+            Ver las {GIFT_CARDS.length} tarjetas &rarr;
           </Link>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-          {GIFT_CARDS.map((card, index) => (
+          {SHOWCASE_HIGHLIGHT_CARDS.map((card, index) => (
             <motion.div
               key={card.id}
               initial={{ opacity: 0, y: 10 }}
@@ -52,6 +53,16 @@ export default function ProductGrid() {
               </Link>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/catalogo"
+            className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-white/[0.05] border border-white/10 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-white/[0.1] hover:text-white transition-all duration-200"
+          >
+            Explorar el catálogo completo ({GIFT_CARDS.length} marcas)
+            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
+          </Link>
         </div>
       </div>
     </section>

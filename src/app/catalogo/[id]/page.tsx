@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, useRouter, notFound } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Minus,
@@ -75,8 +75,17 @@ function InfoAccordion({
 
 export default function GiftCardDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const card = getGiftCardById(params?.id ?? '');
   const { addItem } = useCart();
+
+  const handleBack = () => {
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push('/catalogo');
+    }
+  };
 
   const [amount, setAmount] = useState<number>(() => (card ? card.denominations[0] : 10));
   const [quantity, setQuantity] = useState(1);
@@ -110,10 +119,14 @@ export default function GiftCardDetailPage() {
         <Navbar />
 
         <section className="flex-1 pt-32 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full relative z-10">
-          <Link href="/catalogo" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors mb-8 group">
+          <button
+            type="button"
+            onClick={handleBack}
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors mb-8 group cursor-pointer"
+          >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Volver a tarjetas</span>
-          </Link>
+            <span>Volver</span>
+          </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Left: Card artwork */}

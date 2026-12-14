@@ -55,19 +55,19 @@ export default function GamingShowcase() {
                 <div className="relative py-6 sm:py-10 flex items-center justify-center">
                   <div className="hidden sm:block w-[46%] -mr-16 -rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:-translate-y-1 hover:z-30 transition-[transform,opacity] duration-300 ease-out">
                     <Link href={`/catalogo/${steamCard.id}`} aria-label={steamCard.name}>
-                      <GiftCardVisual card={steamCard} amount={20} size="sm" shine />
+                      <GiftCardVisual card={steamCard} size="sm" shine />
                     </Link>
                   </div>
 
                   <div className="relative z-20 w-full max-w-[340px] sm:w-[56%] shadow-[0_28px_70px_rgba(0,0,0,0.8)] rounded-2xl hover:-translate-y-1.5 transition-transform duration-300 ease-out">
                     <Link href={`/catalogo/${psCard.id}`} aria-label={psCard.name}>
-                      <GiftCardVisual card={psCard} amount={50} size="md" shine />
+                      <GiftCardVisual card={psCard} size="md" shine />
                     </Link>
                   </div>
 
                   <div className="hidden sm:block w-[46%] -ml-16 rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:-translate-y-1 hover:z-30 transition-[transform,opacity] duration-300 ease-out">
                     <Link href={`/catalogo/${xboxCard.id}`} aria-label={xboxCard.name}>
-                      <GiftCardVisual card={xboxCard} amount={25} size="sm" shine />
+                      <GiftCardVisual card={xboxCard} size="sm" shine />
                     </Link>
                   </div>
                 </div>
@@ -132,8 +132,8 @@ export default function GamingShowcase() {
                 </Link>
 
                 <div>
-                  <p className="text-xs text-zinc-500">Denominaciones</p>
-                  <p className="text-lg font-semibold text-white tabular-nums">Desde $5 USD</p>
+                  <p className="text-xs text-zinc-500">Montos disponibles</p>
+                  <p className="text-base sm:text-lg font-semibold text-white tabular-nums">$10 · $20 · $50 · $100</p>
                 </div>
               </div>
             </motion.div>

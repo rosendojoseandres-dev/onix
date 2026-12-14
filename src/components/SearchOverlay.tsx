@@ -2,14 +2,12 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ShoppingBag, Check } from 'lucide-react';
+import { Search, X, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import {
   CATEGORIES,
   searchGiftCards,
-  formatPrice,
   getCategoryLabel,
-  getMinDenomination,
   type GiftCard,
   type GiftCardCategory,
 } from '@/data/giftCards';
@@ -64,22 +62,13 @@ function CategoryChip({
 
 function GiftCardResult({
   card,
-  onAddToCart,
+  onSelectCard,
   onClose,
 }: {
   card: GiftCard;
-  onAddToCart: (card: GiftCard, amount: number) => void;
+  onSelectCard: (card: GiftCard) => void;
   onClose: () => void;
 }) {
-  const [added, setAdded] = useState(false);
-  const quickAmount = card.denominations[Math.min(1, card.denominations.length - 1)];
-
-  const handleAdd = () => {
-    onAddToCart(card, quickAmount);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
-  };
-
   return (
     <div className="group relative flex items-center gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/75 border border-white/[0.05] hover:border-white/[0.12] hover:bg-zinc-900 transition-colors duration-150">
       <Link href={`/catalogo/${card.id}`} onClick={onClose} className="flex flex-1 min-w-0 items-center gap-4">
@@ -91,10 +80,7 @@ function GiftCardResult({
           <h4 className="text-sm sm:text-base font-semibold text-[#f4f4f4] truncate">{card.name}</h4>
           <p className="text-xs text-zinc-500 mt-0.5">
             {getCategoryLabel(card.category)} · {card.region}
-          </p>
-          <p className="text-xs text-zinc-500 mt-1">
-            Desde <span className="text-white font-semibold">{formatPrice(getMinDenomination(card))}</span>
-            {!card.inStock && <span className="ml-2 text-red-400">Agotado</span>}
+            {!card.inStock && <span className="ml-2 text-red-400">· Agotado</span>}
           </p>
         </div>
       </Link>
@@ -103,18 +89,14 @@ function GiftCardResult({
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          handleAdd();
+          onSelectCard(card);
         }}
         disabled={!card.inStock}
-        className={`h-10 sm:h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold tabular-nums active:scale-[0.97] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed ${
-          added
-            ? 'bg-emerald-500/20 border border-emerald-500/30 text-emerald-400'
-            : 'bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-white/[0.09] hover:border-white/[0.15]'
-        }`}
-        aria-label={`Agregar ${card.name} de ${formatPrice(quickAmount)} a la bolsa`}
+        className="h-10 px-4 rounded-full bg-white text-black hover:bg-zinc-200 flex items-center justify-center gap-1.5 shrink-0 text-xs font-semibold active:scale-[0.97] transition-all duration-150 disabled:bg-white/[0.05] disabled:text-zinc-500 disabled:cursor-not-allowed"
+        aria-label={`Elegir monto de ${card.name}`}
       >
-        {added ? <Check size={15} strokeWidth={2.75} /> : <ShoppingBag size={15} />}
-        {formatPrice(quickAmount)}
+        <ShoppingBag size={14} />
+        {card.inStock ? 'Agregar' : 'Agotado'}
       </button>
     </div>
   );
@@ -146,7 +128,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<GiftCardCategory | 'all'>('all');
   const inputRef = useRef<HTMLInputElement>(null);
-  const { addItem } = useCart();
+  const { openAmountPicker } = useCart();
 
   const handleClose = useCallback(() => {
     setQuery('');
@@ -191,9 +173,9 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     ...CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
   ];
 
-  const handleAddToCart = (card: GiftCard, amount: number) => {
+  const handleSelectCard = (card: GiftCard) => {
     handleClose();
-    addItem({ card, amount });
+    openAmountPicker(card);
   };
 
   return (
@@ -276,7 +258,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                       <GiftCardResult
                         key={card.id}
                         card={card}
-                        onAddToCart={handleAddToCart}
+                        onSelectCard={handleSelectCard}
                         onClose={handleClose}
                       />
                     ))}

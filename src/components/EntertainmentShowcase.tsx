@@ -79,8 +79,8 @@ export default function EntertainmentShowcase() {
                 </Link>
 
                 <div>
-                  <p className="text-xs text-zinc-500">Sin recargos ocultos</p>
-                  <p className="text-lg font-semibold text-white tabular-nums">$10 – $200 USD</p>
+                  <p className="text-xs text-zinc-500">Montos disponibles</p>
+                  <p className="text-base sm:text-lg font-semibold text-white tabular-nums">$10 · $20 · $50 · $100</p>
                 </div>
               </div>
             </motion.div>
@@ -105,19 +105,19 @@ export default function EntertainmentShowcase() {
                 <div className="relative py-6 sm:py-10 flex items-center justify-center">
                   <div className="hidden sm:block w-[46%] -mr-16 -rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:-translate-y-1 hover:z-30 transition-[transform,opacity] duration-300 ease-out">
                     <Link href={`/catalogo/${spotifyCard.id}`} aria-label={spotifyCard.name}>
-                      <GiftCardVisual card={spotifyCard} amount={30} size="sm" shine />
+                      <GiftCardVisual card={spotifyCard} size="sm" shine />
                     </Link>
                   </div>
 
                   <div className="relative z-20 w-full max-w-[340px] sm:w-[56%] shadow-[0_28px_70px_rgba(0,0,0,0.8)] rounded-2xl hover:-translate-y-1.5 transition-transform duration-300 ease-out">
                     <Link href={`/catalogo/${netflixCard.id}`} aria-label={netflixCard.name}>
-                      <GiftCardVisual card={netflixCard} amount={50} size="md" shine />
+                      <GiftCardVisual card={netflixCard} size="md" shine />
                     </Link>
                   </div>
 
                   <div className="hidden sm:block w-[46%] -ml-16 rotate-6 translate-y-4 opacity-85 hover:opacity-100 hover:-translate-y-1 hover:z-30 transition-[transform,opacity] duration-300 ease-out">
                     <Link href={`/catalogo/${amazonCard.id}`} aria-label={amazonCard.name}>
-                      <GiftCardVisual card={amazonCard} amount={100} size="sm" shine />
+                      <GiftCardVisual card={amazonCard} size="sm" shine />
                     </Link>
                   </div>
                 </div>

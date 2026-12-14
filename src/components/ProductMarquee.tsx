@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { GIFT_CARDS, formatPrice, getMinDenomination } from '@/data/giftCards';
+import { GIFT_CARDS, getCategoryLabel } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 export default function ProductMarquee() {
@@ -27,8 +27,8 @@ export default function ProductMarquee() {
 
                   <p className="text-xs text-zinc-500 mb-3">{card.region}</p>
 
-                  <p className="text-sm md:text-base font-semibold text-zinc-200 tabular-nums">
-                    Desde {formatPrice(getMinDenomination(card))}
+                  <p className="text-xs md:text-sm font-medium text-zinc-300">
+                    {getCategoryLabel(card.category)} · Digital
                   </p>
                 </div>
 

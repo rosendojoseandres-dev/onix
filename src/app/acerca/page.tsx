@@ -111,13 +111,13 @@ export default function AcercaDePage() {
                 />
                 <div className="relative py-3 sm:py-6 flex items-center justify-center">
                   <div className="hidden sm:block w-[42%] -mr-14 -rotate-6 translate-y-3 opacity-85">
-                    <GiftCardVisual card={xboxCard} amount={25} size="sm" />
+                    <GiftCardVisual card={xboxCard} size="sm" />
                   </div>
                   <div className="relative z-20 w-full max-w-[300px] sm:w-[52%] shadow-[0_25px_70px_rgba(0,0,0,0.85)] rounded-2xl">
-                    <GiftCardVisual card={psCard} amount={50} size="md" />
+                    <GiftCardVisual card={psCard} size="md" />
                   </div>
                   <div className="hidden sm:block w-[42%] -ml-14 rotate-6 translate-y-3 opacity-85">
-                    <GiftCardVisual card={netflixCard} amount={50} size="sm" />
+                    <GiftCardVisual card={netflixCard} size="sm" />
                   </div>
                 </div>
               </div>

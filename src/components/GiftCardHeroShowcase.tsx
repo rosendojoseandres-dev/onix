@@ -33,7 +33,6 @@ interface ShowcaseItem {
   title: string;
   description: string;
   card: GiftCard;
-  amount: number;
   colors: {
     auraRgba: string;
     auraSoftRgba: string;
@@ -53,14 +52,13 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
     description:
       'Recarga tu monedero PSN al instante. Compra estrenos de PS5 y PS4, monedas virtuales o activa tu suscripción a PlayStation Plus sin tarjeta de crédito.',
     card: getGiftCardById('playstation-store')!,
-    amount: 50,
     colors: {
       auraRgba: 'rgba(0, 112, 209, 0.34)',
       auraSoftRgba: 'rgba(0, 85, 185, 0.14)',
       bar: 'left-0 bg-[#1d7ff2]',
       ring: 'border-l-[#1d7ff2]/45',
     },
-    footerNote: 'Denominaciones de $10 a $100 USD',
+    footerNote: 'Compatible con consolas PS5 y PS4',
     features: [
       { label: 'Velocidad de entrega', displayValue: 'Inmediata', progress: 98, icon: Clock },
       { label: 'Código PIN original', displayValue: '100% oficial', progress: 100, icon: ShieldCheck },
@@ -72,7 +70,6 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
     description:
       'Saldo oficial para Microsoft Store: descarga juegos completos, complementos, monedas virtuales y activa Xbox Game Pass en Xbox Series X|S, Xbox One y PC.',
     card: getGiftCardById('xbox')!,
-    amount: 50,
     colors: {
       auraRgba: 'rgba(22, 163, 74, 0.32)',
       auraSoftRgba: 'rgba(16, 124, 16, 0.13)',
@@ -186,7 +183,7 @@ function CardSpotlightVisual({ data, isLeft }: { data: ShowcaseItem; isLeft: boo
               exit="exit"
               className="w-full will-change-transform"
             >
-              <GiftCardVisual card={data.card} amount={data.amount} size="md" shine />
+              <GiftCardVisual card={data.card} size="md" shine />
             </motion.div>
           </AnimatePresence>
         </motion.div>

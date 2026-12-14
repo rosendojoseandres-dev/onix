@@ -76,9 +76,7 @@ export default function GiftCardDetailPage() {
   const card = getGiftCardById(params?.id ?? '');
   const { addItem } = useCart();
 
-  const [amount, setAmount] = useState<number>(() =>
-    card ? card.denominations[Math.min(1, card.denominations.length - 1)] : 0
-  );
+  const [amount, setAmount] = useState<number>(() => (card ? card.denominations[0] : 10));
   const [quantity, setQuantity] = useState(1);
 
   if (!card) {
@@ -138,7 +136,7 @@ export default function GiftCardDetailPage() {
                   transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
                   className="relative group will-change-transform"
                 >
-                  <GiftCardVisual card={card} amount={amount} size="lg" shine />
+                  <GiftCardVisual card={card} size="lg" shine />
                 </motion.div>
               </div>
 
@@ -196,7 +194,7 @@ export default function GiftCardDetailPage() {
               {/* Amount */}
               <div className="mb-8">
                 <h3 className="text-sm font-medium text-zinc-400 mb-3">Elige el monto</h3>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                   {card.denominations.map((value) => (
                     <button
                       key={value}

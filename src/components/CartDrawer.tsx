@@ -77,7 +77,7 @@ function CartItemRow({
       className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-zinc-900/55 border border-white/[0.05] hover:border-white/[0.1] transition-colors duration-200"
     >
       <div className="w-24 sm:w-28 shrink-0 self-start">
-        <GiftCardVisual card={item.card} amount={item.amount} size="xs" />
+        <GiftCardVisual card={item.card} size="xs" />
       </div>
 
       <div className="flex-1 min-w-0 flex flex-col justify-between">

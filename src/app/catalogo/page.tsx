@@ -13,7 +13,6 @@ import {
   CATEGORIES,
   ALL_CATEGORIES_ICON,
   isGiftCardCategory,
-  getMinDenomination,
   searchGiftCards,
   type GiftCardCategory,
 } from '@/data/giftCards';
@@ -24,14 +23,6 @@ const SORT_OPTIONS = [
   { label: 'Destacadas', value: 'featured' },
   { label: 'Más populares', value: 'popular' },
   { label: 'Nombre: A – Z', value: 'name' },
-  { label: 'Monto mínimo: menor a mayor', value: 'min_asc' },
-];
-
-const AMOUNT_FILTERS = [
-  { label: 'Cualquier monto', value: 'any', min: 0, max: Infinity },
-  { label: 'Hasta $25', value: 'low', min: 0, max: 25 },
-  { label: '$25 – $50', value: 'mid', min: 25, max: 50 },
-  { label: '$50 o más', value: 'high', min: 50, max: Infinity },
 ];
 
 const TRUST_ITEMS = [
@@ -51,7 +42,6 @@ function CatalogContent() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
-  const [amountFilter, setAmountFilter] = useState('any');
   const [showInStockOnly, setShowInStockOnly] = useState(false);
 
   const selectCategory = (cat: CategoryFilter) => {
@@ -70,11 +60,6 @@ function CatalogContent() {
   const filteredCards = useMemo(() => {
     let result = searchGiftCards(searchQuery, activeCategory === 'all' ? undefined : activeCategory);
 
-    const range = AMOUNT_FILTERS.find((f) => f.value === amountFilter) ?? AMOUNT_FILTERS[0];
-    if (range.value !== 'any') {
-      result = result.filter((card) => card.denominations.some((d) => d >= range.min && d <= range.max));
-    }
-
     if (showInStockOnly) {
       result = result.filter((card) => card.inStock);
     }
@@ -83,21 +68,17 @@ function CatalogContent() {
       result = [...result].sort((a, b) => Number(!!b.isPopular) - Number(!!a.isPopular));
     } else if (sortBy === 'name') {
       result = [...result].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-    } else if (sortBy === 'min_asc') {
-      result = [...result].sort((a, b) => getMinDenomination(a) - getMinDenomination(b));
     } else {
-      // Featured: in-stock first, keep catalog order
       result = [...result].sort((a, b) => Number(b.inStock) - Number(a.inStock));
     }
 
     return result;
-  }, [activeCategory, searchQuery, sortBy, amountFilter, showInStockOnly]);
+  }, [activeCategory, searchQuery, sortBy, showInStockOnly]);
 
   const resetFilters = () => {
     setSearchQuery('');
     setShowInStockOnly(false);
     setSortBy('featured');
-    setAmountFilter('any');
     selectCategory('all');
   };
 
@@ -188,21 +169,6 @@ function CatalogContent() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            {/* Amount filter */}
-            <div className="flex gap-1 bg-black/40 border border-white/10 rounded-xl p-1 overflow-x-auto scrollbar-hide">
-              {AMOUNT_FILTERS.map((f) => (
-                <button
-                  key={f.value}
-                  onClick={() => setAmountFilter(f.value)}
-                  className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                    amountFilter === f.value ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
             {/* In stock */}
             <label className="flex items-center gap-2 cursor-pointer group">
               <div

@@ -42,6 +42,20 @@ body {
   will-change: transform;
 }
 
+@keyframes onix-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-onix-progress {
+  animation: onix-progress 8.5s linear forwards;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-onix-marquee {
     animation-play-state: paused;

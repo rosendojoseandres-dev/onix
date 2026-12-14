@@ -29,7 +29,7 @@ export default function RootLayout({
       lang="es"
       className={`${outfit.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-black text-white selection:bg-zinc-800 overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-black text-white selection:bg-zinc-800 overflow-x-clip">
         <Providers>{children}</Providers>
       </body>
     </html>

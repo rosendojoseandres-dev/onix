@@ -2,18 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { ChevronRight, Gamepad2 } from 'lucide-react';
-import Link from 'next/link';
 import {
-  MAX_DISCOUNT_PERCENT,
-  STANDARD_DENOMINATIONS,
-  formatPrice,
-  getDiscountPercent,
-  getGiftCardById,
-  getUnitPrice,
-  type GiftCard,
-} from '@/data/giftCards';
-import { useCart } from '@/store/cart-context';
+  Clock,
+  ShieldCheck,
+  ChevronRight,
+  Globe,
+  Gamepad2,
+  Layers,
+  type LucideIcon,
+} from 'lucide-react';
+import Link from 'next/link';
+import { getGiftCardById, type GiftCard } from '@/data/giftCards';
 import GiftCardVisual from './GiftCardVisual';
 
 // =========================================
@@ -21,6 +20,13 @@ import GiftCardVisual from './GiftCardVisual';
 // =========================================
 
 type ShowcaseId = 'psn' | 'xbox';
+
+interface FeatureMetric {
+  label: string;
+  displayValue: string;
+  progress: number;
+  icon: LucideIcon;
+}
 
 interface ShowcaseItem {
   id: ShowcaseId;
@@ -34,6 +40,7 @@ interface ShowcaseItem {
     ring: string;
   };
   footerNote: string;
+  features: FeatureMetric[];
 }
 
 const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -48,10 +55,14 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
     colors: {
       auraRgba: 'rgba(0, 112, 209, 0.34)',
       auraSoftRgba: 'rgba(0, 85, 185, 0.14)',
-      bar: 'bg-[#1d7ff2]',
+      bar: 'left-0 bg-[#1d7ff2]',
       ring: 'border-l-[#1d7ff2]/45',
     },
     footerNote: 'Compatible con consolas PS5 y PS4',
+    features: [
+      { label: 'Velocidad de entrega', displayValue: 'Inmediata', progress: 98, icon: Clock },
+      { label: 'Código PIN original', displayValue: '100% oficial', progress: 100, icon: ShieldCheck },
+    ],
   },
   xbox: {
     id: 'xbox',
@@ -62,10 +73,14 @@ const SHOWCASE_DATA: Record<ShowcaseId, ShowcaseItem> = {
     colors: {
       auraRgba: 'rgba(22, 163, 74, 0.32)',
       auraSoftRgba: 'rgba(16, 124, 16, 0.13)',
-      bar: 'bg-[#22c55e]',
+      bar: 'right-0 bg-[#22c55e]',
       ring: 'border-r-[#22c55e]/45',
     },
     footerNote: 'Compatible con Xbox Series X|S, One y Windows',
+    features: [
+      { label: 'Región verificada', displayValue: 'EE. UU. (USD)', progress: 100, icon: Globe },
+      { label: 'Plataformas', displayValue: 'Consola y PC', progress: 96, icon: Layers },
+    ],
   },
 };
 
@@ -178,7 +193,6 @@ function CardSpotlightVisual({ data, isLeft }: { data: ShowcaseItem; isLeft: boo
 }
 
 function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: boolean }) {
-  const { addItem } = useCart();
   const alignClass = isLeft ? 'items-start text-left' : 'items-end text-right';
   const flexDirClass = isLeft ? 'flex-row' : 'flex-row-reverse';
 
@@ -206,54 +220,35 @@ function CardSpotlightDetails({ data, isLeft }: { data: ShowcaseItem; isLeft: bo
 
       <motion.div
         variants={itemVariants}
-        className="relative w-full text-left space-y-4 bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-white/[0.08] overflow-hidden"
+        className="w-full space-y-5 bg-zinc-900/55 p-5 sm:p-6 rounded-2xl border border-white/[0.07]"
       >
-        {/* Subtle brand-colored top accent bar */}
-        <div className={`absolute top-0 inset-x-0 h-[2px] ${data.colors.bar} opacity-80`} />
+        {data.features.map((feature, idx) => (
+          <div key={feature.label}>
+            <div className={`flex items-center justify-between mb-2.5 text-sm ${flexDirClass}`}>
+              <div className="flex items-center gap-2 text-zinc-200">
+                <feature.icon size={15} className="text-zinc-400" /> <span>{feature.label}</span>
+              </div>
+              <span className="font-mono text-xs text-zinc-400">{feature.displayValue}</span>
+            </div>
+            <div className="relative h-2 w-full bg-zinc-800/90 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: feature.progress / 100 }}
+                transition={{ duration: 0.75, delay: 0.15 + idx * 0.1, ease: EASE_SMOOTH }}
+                style={{ transformOrigin: isLeft ? 'left' : 'right' }}
+                className={`absolute inset-0 rounded-full ${data.colors.bar} will-change-transform`}
+              />
+            </div>
+          </div>
+        ))}
 
-        <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="text-xs sm:text-sm font-medium text-zinc-200">
-            Montos disponibles
-          </span>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tabular-nums">
-            Hasta {MAX_DISCOUNT_PERCENT}% dto.
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {STANDARD_DENOMINATIONS.map((value) => {
-            const pct = getDiscountPercent(value);
-            const discounted = getUnitPrice(value);
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => addItem({ card: data.card, amount: value, quantity: 1 })}
-                aria-label={`Agregar ${data.card.name} de ${formatPrice(value)} por ${formatPrice(discounted)}`}
-                className="group/tile flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-white/[0.035] hover:bg-white/[0.09] border border-white/[0.08] hover:border-white/25 active:scale-[0.97] transition-all duration-150 cursor-pointer"
-              >
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 leading-none mb-1.5 tabular-nums">
-                  -{pct}%
-                </span>
-                <span className="text-base font-bold text-white leading-none tabular-nums">
-                  {formatPrice(value)}
-                </span>
-                <span className="text-[11px] text-zinc-400 group-hover/tile:text-zinc-200 mt-1 leading-none tabular-nums transition-colors">
-                  {formatPrice(discounted)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="pt-1 flex items-center justify-between gap-2 border-t border-white/[0.06]">
-          <span className="text-[11px] text-zinc-500">Toca un monto para agregar</span>
+        <div className={`pt-2 flex ${isLeft ? 'justify-start' : 'justify-end'}`}>
           <Link
             href={`/catalogo/${data.card.id}`}
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-colors group"
+            className="flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors group"
           >
-            Ver tarjeta
-            <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-200" />
+            Elegir denominación
+            <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </div>
       </motion.div>

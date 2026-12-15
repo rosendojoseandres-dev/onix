@@ -159,7 +159,9 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             fill="#FFFFFF"
-            d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.82 17.33c-.45.75-1.26 1.24-2.18 1.24-1.26 0-2.46-.84-3.64-2.32-1.18 1.48-2.38 2.32-3.64 2.32-.92 0-1.73-.49-2.18-1.24-.53-.89-.44-2.08.24-3.57L10.3 5.5c.42-.88 1.03-1.35 1.7-1.35s1.28.47 1.7 1.35l3.88 8.26c.68 1.49.77 2.68.24 3.57zm-5.82-4.24c.88-1.16 1.44-2.19 1.44-2.97 0-.82-.64-1.46-1.44-1.46s-1.44.64-1.44 1.46c0 .78.56 1.81 1.44 2.97zm2.42 1.82L12 9.8l-2.42 5.11c-.41.88-.47 1.56-.19 2.02.21.35.6.56 1.04.56.73 0 1.57-.63 2.48-1.85l-.91-1.15.91 1.15c.91 1.22 1.75 1.85 2.48 1.85.44 0 .83-.21 1.04-.56.28-.46.22-1.14-.19-2.02z"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M12 1.2c-1.15 0-2.16.47-2.92 1.38C7.72 4.21 3.1 13.56 1.72 16.72c-.82 1.88-.55 3.92.71 5.32.87.97 2.11 1.48 3.57 1.48 1.84 0 3.86-1.01 6-3.21 2.14 2.2 4.16 3.21 6 3.21 1.46 0 2.7-.51 3.57-1.48 1.26-1.4 1.53-3.44.71-5.32-1.38-3.16-6-12.51-7.36-14.14-.76-.91-1.77-1.38-2.92-1.38zm0 1.85c.6 0 1.13.24 1.56.76 1.13 1.35 5.66 10.52 6.97 13.52.49 1.13.34 2.38-.4 3.21-.51.56-1.23.86-2.13.86-1.31 0-2.88-.81-4.69-2.69 1.33-1.79 2.09-3.39 2.09-4.91 0-2.14-1.56-3.82-3.4-3.82s-3.4 1.68-3.4 3.82c0 1.52.76 3.12 2.09 4.91-1.81 1.88-3.38 2.69-4.69 2.69-.9 0-1.62-.3-2.13-.86-.74-.83-.89-2.08-.4-3.21 1.31-3 5.84-12.17 6.97-13.52.43-.52.96-.76 1.56-.76zm0 8.75c.93 0 1.68.88 1.68 1.99 0 1.07-.64 2.36-1.68 3.74-1.04-1.38-1.68-2.67-1.68-3.74 0-1.11.75-1.99 1.68-1.99z"
           />
         </svg>
       );
@@ -229,71 +231,114 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
 
     case 'starbucks':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#00704A" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#00704A" />
+          <circle cx="32" cy="32" r="26.5" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="1.2" />
+          {/* Crown & star */}
           <path
             fill="#FFFFFF"
-            d="M12 3.2l1.1 2.2 2.1-.9-.5 2.4 2.1.4-1.5 1.8c-.9-.4-2.1-.6-3.3-.6s-2.4.2-3.3.6L7.2 7.3l2.1-.4-.5-2.4 2.1.9L12 3.2zm0 6.7c1.6 0 2.8 1.2 2.8 2.8 0 1.5-1.2 2.8-2.8 2.8s-2.8-1.3-2.8-2.8c0-1.6 1.2-2.8 2.8-2.8zm-5.8 3.2c.4 3 2.7 5.4 5.8 5.4s5.4-2.4 5.8-5.4h1.7c-.5 3.9-3.6 7-7.5 7s-7-3.1-7.5-7h1.7zm2.2 0c.4 1.9 1.8 3.4 3.6 3.4s3.2-1.5 3.6-3.4h1.4c-.4 2.7-2.5 4.8-5 4.8s-4.6-2.1-5-4.8h1.4z"
+            d="M32 8.5 33.7 13l4.6-1.4-1.5 5 4.2-.5-2.8 4.4H25.8L23 16.1l4.2.5-1.5-5L30.3 13 32 8.5z"
+          />
+          {/* Siren face */}
+          <path
+            fill="#FFFFFF"
+            d="M27.4 23.2h9.2c.2 4.8-1.8 8.6-4.6 8.6s-4.8-3.8-4.6-8.6z"
+          />
+          {/* Flowing wavy hair & twin siren tails */}
+          <path
+            d="M25.5 23.5c-3.8 3.6-4.8 9.2-3.4 15.8m3.6-14.2c-2.6 4-3.2 8.8-2 14.8M38.5 23.5c3.8 3.6 4.8 9.2 3.4 15.8m-3.6-14.2c2.6 4 3.2 8.8 2 14.8"
+            stroke="#FFFFFF"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M13.5 27.5c-.6 7.5 2.4 14.5 8.2 19.2m-10.8-15c.6 7.2 3.6 13.2 8.6 17.5M50.5 27.5c.6 7.5-2.4 14.5-8.2 19.2m10.8-15c-.6 7.2-3.6 13.2-8.6 17.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+          />
+          <path
+            fill="#FFFFFF"
+            d="M11.2 25.2c2.2-.8 4.2.2 5.4 2.2-2.4.6-4.4-.2-5.4-2.2zm41.6 0c-2.2-.8-4.2.2-5.4 2.2 2.4.6 4.4-.2 5.4-2.2zM27.2 35.8c1.5 1 3.1 1.5 4.8 1.5s3.3-.5 4.8-1.5l2.2 11.2c-2.2 1.2-4.5 1.8-7 1.8s-4.8-.6-7-1.8l2.2-11.2z"
           />
         </svg>
       );
 
     case 'under-armour':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Upper 'U' arch */}
           <path
             fill="#FFFFFF"
-            d="M18.6 4.2c0 2.7-2.7 4.7-6.6 4.7S5.4 6.9 5.4 4.2H1.8c0 3.3 2.5 5.9 6.3 6.9-3.8 1-6.3 3.6-6.3 6.9h3.6c0-2.7 2.7-4.7 6.6-4.7s6.6 2 6.6 4.7h3.6c0-3.3-2.5-5.9-6.3-6.9 3.8-1 6.3-3.6 6.3-6.9h-3.6zM12 11.7c-1.8 0-3.2-.3-4.3-.7 1.1-.4 2.5-.7 4.3-.7s3.2.3 4.3.7c-1.1.4-2.5.7-4.3.7z"
+            d="M10 13h11.5c-.4 1.6-.6 3.5-.6 5.6 0 9 4.6 14.6 11.1 14.6s11.1-5.6 11.1-14.6c0-2.1-.2-4-.6-5.6H54c.6 2.1.9 4.4.9 6.8 0 11.6-9.8 19.4-22.9 19.4S9.1 31.4 9.1 19.8c0-2.4.3-4.7.9-6.8z"
+          />
+          {/* Interlocking lower inverted 'U' arch */}
+          <path
+            fill="#FFFFFF"
+            d="M32 24.8c13.1 0 22.9 7.8 22.9 19.4 0 2.4-.3 4.7-.9 6.8H42.5c.4-1.6.6-3.5.6-5.6 0-9-4.6-14.6-11.1-14.6s-11.1 5.6-11.1 14.6c0 2.1.2 4 .6 5.6H10c-.6-2.1-.9-4.4-.9-6.8 0-11.6 9.8-19.4 22.9-19.4z"
           />
         </svg>
       );
 
     case 'taco-bell':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Rounded bell crest arch */}
           <path
+            d="M14 26c0-11 8-19 18-19s18 8 18 19v24a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V26z"
             fill="#FFFFFF"
-            d="M12 2C7.8 2 5 5.4 5 9.8v3.6l-2.2 2.4c-.5.5-.1 1.4.6 1.4h17.2c.7 0 1.1-.9.6-1.4L19 13.4V9.8C19 5.4 16.2 2 12 2zm0 20c1.8 0 3.3-1.3 3.6-3H8.4c.3 1.7 1.8 3 3.6 3z"
+            fillOpacity="0.14"
+            stroke="#FFFFFF"
+            strokeWidth="3"
           />
-          <circle cx="12" cy="14.5" r="2.2" fill="#F472B6" />
+          {/* Tilted iconic Taco Bell silhouette */}
+          <g transform="rotate(-14 32 31)">
+            <path
+              fill="#FFFFFF"
+              d="M32 14c-7.8 0-12.5 6.4-12.5 14.8v6.2l-4.2 4.5c-.8.9-.2 2.3 1.1 2.3h31.2c1.3 0 1.9-1.4 1.1-2.3l-4.2-4.5v-6.2C44.5 20.4 39.8 14 32 14z"
+            />
+            <ellipse cx="32" cy="42.2" rx="14" ry="3.2" fill="#F472B6" />
+            <circle cx="33.5" cy="45.8" r="4.2" fill="#FFFFFF" />
+          </g>
         </svg>
       );
 
     case 'southwest-airlines':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <clipPath id="swHeartClip">
+              <path d="M32 55.5 10.6 34.4C4.4 28.2 4.4 18.2 10.6 12c6-6 15.8-5.8 21.4.6 5.6-6.4 15.4-6.6 21.4-.6 6.2 6.2 6.2 16.2 0 22.4L32 55.5z" />
+            </clipPath>
+          </defs>
+          {/* Silver outer heart rim */}
           <path
-            fill="#FFBF27"
-            d="M12 21.6 3.4 13C1 10.6 1 6.7 3.4 4.3c2.3-2.3 6.1-2.3 8.6.2 2.5-2.5 6.3-2.5 8.6-.2 2.4 2.4 2.4 6.3 0 8.7L12 21.6z"
+            fill="#E2E8F0"
+            d="M32 58.2 8.8 35.3C1.6 28.2 1.6 16.6 8.8 9.5c6.9-6.8 17.7-6.6 23.2.2 5.5-6.8 16.3-7 23.2-.2 7.2 7.1 7.2 18.7 0 25.8L32 58.2z"
           />
-          <path
-            fill="#E51D2E"
-            d="M12 20.3 4.3 12.6c-2-2-2-5.3 0-7.3 1.9-1.9 5-2 7.2-.2l.5.5.5-.5c2.2-1.8 5.3-1.7 7.2.2 2 2 2 5.3 0 7.3L12 20.3z"
-          />
-          <path
-            fill="#304CB2"
-            d="M4.2 5.4C6.1 3.6 9.1 3.6 11.2 5.3L12 6l.8-.7c2.1-1.7 5.1-1.7 7 .1L4.6 12.9c-1.9-2-1.9-5.5-.4-7.5z"
-          />
-        </svg>
-      );
-
-    case 'staples':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            fill="#CC0000"
-            d="M3 7.5C3 5.6 4.6 4 6.5 4h11C19.4 4 21 5.6 21 7.5V19h-3.4V7.8c0-.4-.3-.7-.7-.7H7.1c-.4 0-.7.3-.7.7V19H3V7.5z"
-          />
+          <g clipPath="url(#swHeartClip)">
+            {/* Warm Red base */}
+            <rect x="0" y="0" width="64" height="64" fill="#D5152E" />
+            {/* Bold Blue upper-left diagonal band */}
+            <polygon points="-6,-6 52,-6 4,42 -6,42" fill="#304CB2" />
+            {/* Sunrise Yellow lower-right diagonal tip */}
+            <polygon points="68,18 68,68 18,68" fill="#FFBF27" />
+            {/* Crisp white separating pinstripes */}
+            <line x1="53" y1="-6" x2="3" y2="44" stroke="#F8FAFC" strokeWidth="2.4" />
+            <line x1="68" y1="17" x2="17" y2="68" stroke="#F8FAFC" strokeWidth="2.4" />
+          </g>
         </svg>
       );
 
     case 'wayfair':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path fill="#FFFFFF" d="M12 1.5 15.5 8.5 12 11.2 8.5 8.5 12 1.5z" />
-          <path fill="#F6C544" d="M22.5 12 15.5 15.5 12.8 12 15.5 8.5 22.5 12z" />
-          <path fill="#FFFFFF" d="M12 22.5 8.5 15.5 12 12.8 15.5 15.5 12 22.5z" />
-          <path fill="#C4E538" d="M1.5 12 8.5 8.5 11.2 12 8.5 15.5 1.5 12z" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* 4-petal Wayfair pinwheel star */}
+          <path fill="#C4D600" d="M32 4 41 23 32 28 23 23 32 4z" />
+          <path fill="#F6B221" d="M60 32 41 41 36 32 41 23 60 32z" />
+          <path fill="#48B8A0" d="M32 60 23 41 32 36 41 41 32 60z" />
+          <path fill="#E877A6" d="M4 32 23 23 28 32 23 41 4 32z" />
+          <path fill="#FFFFFF" d="M23 23 32 28 28 32 23 23zm18 0-5 9-4-4 9-5zm0 18-9-5 4-4 5 9zm-18 0 5-9 4 4-9 5z" />
         </svg>
       );
 
@@ -313,168 +358,119 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
 
     case 'chevron-texaco':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path fill="#0054A4" d="M3 3.5 12 8l9-4.5v5.6L12 13.6 3 9.1V3.5z" />
-          <path fill="#E31837" d="M3 10.6 12 15.1l9-4.5v5.6l-9 4.5-9-4.5v-5.6z" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Upper Blue 3D Chevron */}
+          <polygon points="8,8 32,20 32,34 8,22" fill="#0066B2" />
+          <polygon points="56,8 32,20 32,34 56,22" fill="#004B87" />
+          {/* Lower Red 3D Chevron */}
+          <polygon points="8,26 32,38 32,54 8,42" fill="#E21836" />
+          <polygon points="56,26 32,38 32,54 56,42" fill="#B30E26" />
         </svg>
       );
 
     case 'hotels-com':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D32F2F" />
-          <path fill="#FFFFFF" d="M6.5 5.5h3.4v5h4.2v-5h3.4v13h-3.4v-5H9.9v5H6.5v-13z" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          <rect x="6" y="6" width="52" height="52" rx="12" fill="#D32F2F" />
+          <path fill="#FFFFFF" d="M17 15h9.5v13h11V15H47v34h-9.5V36h-11v13H17V15z" />
+          <path fill="#FCA5A5" d="M17 15h9.5v5L17 24v-9zm20.5 0H47v5l-9.5 4v-9z" />
         </svg>
       );
 
     case 'hollister':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Soaring California seagull silhouette */}
           <path
             fill="#0F2438"
-            d="M1.2 13.8c3.6-3.2 7.4-4 10.6-1.9 2.4-3.7 6.5-5.4 11-4.7-3.8 1.4-6.9 3.6-9.3 6.8-.9 1.2-2.1 1.4-3.2.3-2.1-2-5.2-1.8-9.1-.5z"
+            d="M4 35.5c10.2-8.8 20.6-10.6 27.6-3.2 5.8-10.2 16.4-15.4 28.4-14.2-9.6 3.5-17.5 9.2-23.4 17.6-2.4 3.4-5.4 3.8-8.2 1-5.5-5.4-13.8-4.8-24.4-1.2z"
           />
         </svg>
       );
 
     case 'zwilling':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="2.5" stroke="#FFFFFF" strokeWidth="1.8" />
-          <circle cx="8.3" cy="6.6" r="1.5" fill="#FFFFFF" />
-          <circle cx="15.7" cy="6.6" r="1.5" fill="#FFFFFF" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          <rect x="6" y="6" width="52" height="52" rx="5" fill="#E31837" stroke="#FFFFFF" strokeWidth="2.5" />
+          {/* Symmetric ZWILLING twin figures */}
+          <circle cx="22.5" cy="17.5" r="4" fill="#FFFFFF" />
+          <circle cx="41.5" cy="17.5" r="4" fill="#FFFFFF" />
           <path
             fill="#FFFFFF"
-            d="M5.5 9.4h5.6v4.2H9.8v5.2H6.8v-5.2H5.5V9.4zm7.4 0h5.6v4.2h-1.3v5.2h-3v-5.2h-1.3V9.4z"
+            d="M13.5 24.5h18.5v5h-4.5v19h-4v-11h-1.5v11h-4v-19h-4.5v-5zm18.5 0h18.5v5H46v19h-4v-11h-1.5v11h-4v-19H32v-5z"
           />
         </svg>
       );
 
     case 'guess':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M2.2 3.5h19.6L12 21.2 2.2 3.5z"
-            fill="#E31837"
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
+        <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
+          <polygon
+            points="7,14 93,14 50,90"
+            fill="#FFFFFF"
+            stroke="#E31837"
+            strokeWidth="5"
             strokeLinejoin="round"
           />
+          <polygon points="14,19 86,19 50,83" fill="none" stroke="#111111" strokeWidth="1.8" />
           <text
-            x="12"
-            y="14"
+            x="50"
+            y="38"
             textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="9.5"
-            fontWeight="800"
+            fill="#111111"
+            fontSize="16.5"
+            fontWeight="900"
+            letterSpacing="0.8"
             fontFamily="ui-sans-serif, system-ui, sans-serif"
           >
-            ?
+            GUESS
           </text>
-        </svg>
-      );
-
-    case 'fanatics':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          {/* Vector '?' mark immune to font clamping */}
           <path
-            fill="#FFFFFF"
-            d="M5 3.5c4.5-1.5 9.2 1.2 13.8-.3v4.4C14.2 9 9.5 6.4 5 7.9V3.5zm0 6.8c3.6-1.1 7.4.9 11-.2v4.2c-3.6 1.1-7.4-.9-11 .2v-4.2zM5 16h3.8v5H5v-5z"
+            d="M44.5 49c0-3.4 2.5-5.8 5.8-5.8 3.2 0 5.6 2.2 5.6 5.2 0 2.3-1.3 3.8-3.2 5-1.4.9-2.2 1.8-2.2 3.6v1"
+            stroke="#E31837"
+            strokeWidth="4.2"
+            strokeLinecap="round"
           />
-          <circle cx="17.5" cy="17.8" r="2.2" fill="#E31837" />
+          <circle cx="50.5" cy="65.5" r="2.7" fill="#E31837" />
         </svg>
       );
 
     case 'fandango':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            fill="#FF7300"
-            d="M5.2 2.5h14.3l-1.8 19-14.2-1.8L5.2 2.5zm4.4 4.3-.9 10.2h2.9l.4-4h3.5l.3-2.6h-3.5l.2-1.2h4.2l.3-2.4H9.6z"
-          />
-        </svg>
-      );
-
-    case 'auntie-annes':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <ellipse cx="12" cy="4.2" rx="5.5" ry="1.5" stroke="#FDB913" strokeWidth="1.8" />
-          <path
-            d="M12 18.8c-4.6 0-8.5-2.6-8.5-6.2 0-2.6 2-4.6 4.6-4.6 1.8 0 3.1.9 3.9 2.3.8-1.4 2.1-2.3 3.9-2.3 2.6 0 4.6 2 4.6 4.6 0 3.6-3.9 6.2-8.5 6.2z"
-            stroke="#FDB913"
-            strokeWidth="2.4"
-          />
-          <path d="M7.5 17.5 15.2 10M16.5 17.5 8.8 10" stroke="#FDB913" strokeWidth="2.2" strokeLinecap="round" />
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          <g transform="rotate(-7 32 32)">
+            <path
+              fill="#FF7300"
+              d="M15 8h34c0 3.2 2.4 5.6 5.5 5.6v36.8c-3.1 0-5.5 2.4-5.5 5.6H15c0-3.2-2.4-5.6-5.5-5.6V13.6C12.6 13.6 15 11.2 15 8z"
+            />
+            <path
+              fill="#FFFFFF"
+              d="M23.5 18.5h18.5v6.2H31v5.5h9.5v5.8H31v10.5h-7.5V18.5z"
+            />
+          </g>
         </svg>
       );
 
     case 'applebees':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Stem & Green Leaf */}
+          <path
+            d="M32 17c-.5-4.5 1.8-8.5 5.8-10.5"
+            stroke="#FFFFFF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            fill="#86EFAC"
+            d="M34.5 14.5c4.5-6.2 11.2-7.8 16.5-5.8-2.5 6.2-8.2 8.8-16.5 5.8z"
+          />
+          {/* Plump Apple Silhouette */}
           <path
             fill="#FFFFFF"
-            d="M14.8 2.2c.2 1.8-.8 3.5-2.5 4.1-.3-1.8.8-3.5 2.5-4.1zM16.2 7c-1.6 0-2.7.8-4.2.8S9.4 7 7.8 7C4.8 7 2.8 9.6 2.8 13.1c0 4.3 3.1 8.7 6 8.7 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c2.9 0 6-4.4 6-8.7 0-3.5-2-6.1-5-6.1z"
+            d="M42.8 18.5c-4.2 0-7.2 2.1-10.8 2.1s-6.6-2.1-10.8-2.1c-7.8 0-13.2 6.8-13.2 16 0 11.2 8.1 22.5 15.6 22.5 3.4 0 5.5-1.8 8.4-1.8s5 1.8 8.4 1.8C47.9 57 56 45.7 56 34.5c0-9.2-5.4-16-13.2-16z"
           />
-        </svg>
-      );
-
-    case 'bonefish-grill':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M2 12h15.5M17.5 12c1.8-2.2 3.2-3.5 4.8-3.8-.7 1.8-.7 5.8 0 7.6-1.6-.3-3-1.6-4.8-3.8zM6.5 8.5v7M9.5 7.2v9.6M12.5 8v8M15.2 9.4v5.2M2 12l2.8-2.5v5L2 12z"
-            stroke="#FFFFFF"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case 'build-a-bear':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="6.2" cy="7.5" r="2.1" fill="#FFFFFF" />
-          <circle cx="10" cy="5.2" r="2.1" fill="#FFFFFF" />
-          <circle cx="14.2" cy="5.2" r="2.1" fill="#FFFFFF" />
-          <circle cx="18" cy="7.5" r="2.1" fill="#FFFFFF" />
-          <path
-            fill="#E31837"
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-            d="M12 20.4s-6-3.5-6-7.4c0-2 1.6-3.5 3.5-3.5 1.1 0 2 .5 2.5 1.3.5-.8 1.4-1.3 2.5-1.3 1.9 0 3.5 1.5 3.5 3.5 0 3.9-6 7.4-6 7.4z"
-          />
-        </svg>
-      );
-
-    case 'california-pizza-kitchen':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path fill="#111111" d="M12 1.5 22.5 12 12 22.5 1.5 12 12 1.5z" />
-          <path
-            d="M12 18.5v-8m0 0c-2-1.8-4.5-1.6-5.8-.2m5.8.2c2-1.8 4.5-1.6 5.8-.2m-5.8.2c-1.2-2.6-3.4-3.4-5-3m5 3c1.2-2.6 3.4-3.4 5-3"
-            stroke="#FFD100"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-
-    case 'longhorn-steakhouse':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            fill="#F59E0B"
-            d="M12 10.5c-2.6 0-4.7-2.4-7.6-2.9-1.6-.3-3 .2-3.9 1.1 1.4-.2 2.7.2 4 1.3 2.4 2 4.3 3.7 7.5 3.7s5.1-1.7 7.5-3.7c1.3-1.1 2.6-1.5 4-1.3-.9-.9-2.3-1.4-3.9-1.1-2.9.5-5 2.9-7.6 2.9zm-2.4 3.6L12 18l2.4-3.9H9.6z"
-          />
-        </svg>
-      );
-
-    case 'regal-cinemas':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="#F58220" strokeWidth="2.2" />
-          <path fill="#F58220" d="M6.2 15.8V8.4l3.5 3.1L12 7.6l2.3 3.9 3.5-3.1v7.4H6.2z" />
         </svg>
       );
 
@@ -488,37 +484,50 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
         </svg>
       );
 
-    case 'zaxbys':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="10.5" fill="#D3112B" />
-          <path
-            fill="#FFFFFF"
-            d="M14.8 5.2c-.8 0-1.5.5-1.8 1.2-.8-.3-1.7.1-2 .9-.9.2-1.6 1-1.6 2v1.6l-2.6 2.1c1.3.4 2.4.2 3.3-.3v4.5h4.8v-4.2c1.6-1.2 2.4-3 2.1-4.8l1.4-.9-1.6-.6c-.3-.9-1.1-1.5-2-1.5z"
-          />
-        </svg>
-      );
-
     case 'panda-express':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="10.5" fill="#D11920" />
-          <circle cx="12" cy="12" r="7.6" fill="#FFFFFF" />
-          <circle cx="8.8" cy="8.4" r="2" fill="#111111" />
-          <circle cx="15.2" cy="8.4" r="2" fill="#111111" />
-          <ellipse cx="10" cy="12" rx="1.4" ry="1.8" fill="#111111" />
-          <ellipse cx="14" cy="12" rx="1.4" ry="1.8" fill="#111111" />
-          <circle cx="12" cy="14.3" r="1" fill="#111111" />
+        <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <clipPath id="pandaInnerClip">
+              <circle cx="50" cy="50" r="33" />
+            </clipPath>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="#D11920" stroke="#111111" strokeWidth="3.2" />
+          <circle cx="50" cy="50" r="34" fill="#FFFFFF" stroke="#111111" strokeWidth="2.8" />
+          <g clipPath="url(#pandaInnerClip)">
+            {/* Panda Black Shoulders inside lower seal */}
+            <ellipse cx="50" cy="82" rx="30" ry="20" fill="#111111" />
+            {/* Cute Panda Ears */}
+            <circle cx="31" cy="32" r="8.2" fill="#111111" />
+            <circle cx="69" cy="32" r="8.2" fill="#111111" />
+            {/* Panda White Head */}
+            <circle cx="50" cy="51" r="21" fill="#FFFFFF" stroke="#111111" strokeWidth="3" />
+            {/* Angled Black Eye Patches + White Pupils */}
+            <ellipse cx="41.5" cy="48.5" rx="5.8" ry="7.2" transform="rotate(18 41.5 48.5)" fill="#111111" />
+            <ellipse cx="58.5" cy="48.5" rx="5.8" ry="7.2" transform="rotate(-18 58.5 48.5)" fill="#111111" />
+            <circle cx="42.5" cy="47" r="2" fill="#FFFFFF" />
+            <circle cx="57.5" cy="47" r="2" fill="#FFFFFF" />
+            {/* Nose & Smile */}
+            <ellipse cx="50" cy="57.5" rx="4" ry="2.7" fill="#111111" />
+            <path d="M45.2 62.5q4.8 3.6 9.6 0" stroke="#111111" strokeWidth="2.3" strokeLinecap="round" />
+          </g>
         </svg>
       );
 
     case 'poshmark':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+          {/* Authentic Interlocking Monochrome White Poshmark 'P' Monogram */}
           <path
-            d="M7.5 19.5V5.5h5.2c2.6 0 4.6 1.8 4.6 4.3s-2 4.3-4.6 4.3H5.2"
+            d="M21 52V14"
             stroke="#FFFFFF"
-            strokeWidth="2.4"
+            strokeWidth="5.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M14 20h21.5c7.8 0 13.5 5.2 13.5 11.8S43.3 43.5 35.5 43.5H14"
+            stroke="#FFFFFF"
+            strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -535,15 +544,15 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
 
     case 'chilis':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
           <path
             fill="#EE2722"
-            d="M17.8 8.2c-1.5-.3-2.9.8-3.8 2.4-1.5 2.7-3.8 4.8-7.4 5.2-1.7.2-3-.3-4.1-1.1.8 2.8 3.6 4.8 7.3 4.6 4.8-.2 8.7-3.4 9.9-7.9.4-1.7-.3-2.9-1.9-3.2z"
+            d="M47.5 21.8c-4-.8-7.7 2.1-10.1 6.4-4 7.2-10.1 12.8-19.7 13.9-4.5.5-8-.8-10.9-2.9 2.1 7.5 9.6 12.8 19.5 12.3 12.8-.5 23.2-9.1 26.4-21.1 1.1-4.5-.8-7.7-5.2-8.6z"
           />
           <path
-            d="M17.8 8.4c.7-1.8 1.9-3 3.5-3.3"
+            d="M47.5 22.4c1.9-4.8 5.1-8 9.3-8.8"
             stroke="#54B948"
-            strokeWidth="2.3"
+            strokeWidth="6"
             strokeLinecap="round"
           />
         </svg>
@@ -551,16 +560,16 @@ export function renderIconicSquareLogo(cardId: string, className: string): React
 
     case 'jd-sports':
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="#FFFFFF" strokeWidth="1.8" />
+        <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
+          <circle cx="50" cy="50" r="44" stroke="#FFFFFF" strokeWidth="6.5" />
           <text
-            x="12"
-            y="15.6"
+            x="50"
+            y="65"
             textAnchor="middle"
             fill="#FFFFFF"
-            fontSize="10.2"
+            fontSize="43"
             fontWeight="900"
-            letterSpacing="-0.4"
+            letterSpacing="-1.5"
             fontFamily="ui-sans-serif, system-ui, sans-serif"
           >
             JD
